@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jacksonbennett2.github.io/project-dyson-observatory/schemas/dashboard-v1.schema.json",
+  "title": "Project Dyson public dashboard snapshot v1",
+  "type": "object",
+  "required": [
+    "project",
+    "version",
+    "generated_utc",
+    "state",
+    "metrics",
+    "notes",
+    "sources"
+  ],
+  "properties": {
+    "project": {
+      "const": "Project Dyson"
+    },
+    "version": {
+      "const": 1
+    },
+    "generated_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "state": {
+      "type": "object",
+      "required": [
+        "phase",
+        "current_experiment",
+        "run_status",
+        "last_completed",
+        "last_completed_summary"
+      ],
+      "properties": {
+        "phase": {
+          "type": "string"
+        },
+        "current_experiment": {
+          "type": "string"
+        },
+        "run_status": {
+          "enum": [
+            "completed",
+            "in_progress",
+            "queued",
+            "failed",
+            "unknown"
+          ]
+        },
+        "run_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "last_completed": {
+          "type": "string"
+        },
+        "last_completed_summary": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "metrics": {
+      "type": "object",
+      "required": [
+        "sources"
+      ],
+      "properties": {
+        "sources": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "simbad_matches": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "openalex_queries_successful": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unverified_source_work_pairs": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": true
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "role",
+          "ra",
+          "dec",
+          "w2w3",
+          "pixel"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "enum": [
+              "reddest_strict_quality",
+              "typical_color_control"
+            ]
+          },
+          "ra": {
+            "type": "number",
+            "minimum": 0,
+            "exclusiveMaximum": 360
+          },
+          "dec": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90
+          },
+          "w2w3": {
+            "type": "number"
+          },
+          "pixel": {
+            "type": [
+              "integer",
+              "string"
+            ]
+          },
+          "simbad": {
+            "type": "string"
+          },
+          "simbadName": {
+            "type": "string"
+          },
+          "simbadType": {
+            "type": "string"
+          },
+          "gaiaCount": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "openalex": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}
