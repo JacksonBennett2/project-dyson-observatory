@@ -24,6 +24,7 @@ PUBLIC_PATHS = {
     "docs/CATALOGUE_INGESTION_PIPELINE.md",
     "docs/IPHONE_GAIA_PREVIEW_GUIDE.md",
     "index.html",
+    "observatory-cinematic.css",
     "methodology/index.html",
     "research/index.html",
     "schemas/dashboard-v1.schema.json",
