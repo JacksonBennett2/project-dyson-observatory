@@ -21,7 +21,13 @@ def stage(preview_path: Path, manifest_path: Path, output_dir: Path) -> Path:
     if manifest.get("processing", {}).get("scientific_selection_cuts_applied") is not False: raise ValueError("scientific selection cuts are outside this preview")
     if manifest.get("result", {}).get("integrity_state") != "passed": raise ValueError("only integrity-passed previews can enter staging")
     if manifest.get("result", {}).get("payload_sha256") != sha256(raw): raise ValueError("preview checksum does not match manifest")
-    records = preview.get("records", [])\n    if not isinstance(records, list): raise ValueError("preview records must be a list")\n    if manifest.get("result", {}).get("row_count") != len(records): raise ValueError("preview row count does not match manifest")\n    if any(record.get("distance_pc") is not None for record in records if isinstance(record, dict)): raise ValueError("preview contains a distance value despite the no-inference contract")\n    query_text = manifest.get("query", {}).get("query_text")\n    query_hash = manifest.get("query", {}).get("query_sha256")\n    if not isinstance(query_text, str) or hashlib.sha256(query_text.encode("utf-8")).hexdigest() != query_hash: raise ValueError("query checksum does not match manifest")
+    records = preview.get("records", [])
+    if not isinstance(records, list): raise ValueError("preview records must be a list")
+    if manifest.get("result", {}).get("row_count") != len(records): raise ValueError("preview row count does not match manifest")
+    if any(record.get("distance_pc") is not None for record in records if isinstance(record, dict)): raise ValueError("preview contains a distance value despite the no-inference contract")
+    query_text = manifest.get("query", {}).get("query_text")
+    query_hash = manifest.get("query", {}).get("query_sha256")
+    if not isinstance(query_text, str) or hashlib.sha256(query_text.encode("utf-8")).hexdigest() != query_hash: raise ValueError("query checksum does not match manifest")
     batch_id = manifest.get("batch_id")
     if not isinstance(batch_id, str) or not batch_id.startswith("PDI-GAIA-DR3-"): raise ValueError("invalid Gaia batch identifier")
     target = output_dir / batch_id
@@ -30,7 +36,8 @@ def stage(preview_path: Path, manifest_path: Path, output_dir: Path) -> Path:
     shutil.copyfile(preview_path, target / "preview.json")
     shutil.copyfile(manifest_path, target / "manifest.json")
     status = {"batch_id":batch_id,"staging_state":"quarantined_unreviewed","public_map_eligible":False,"publication_approved":False,"scientific_review_state":"unreviewed","note":"Engineering integrity passed. Scientific review and explicit publication approval are still required."}
-    (target / "STAGING.json").write_text(json.dumps(status, indent=2) + "\n", encoding="utf-8")
+    (target / "STAGING.json").write_text(json.dumps(status, indent=2) + "
+", encoding="utf-8")
     return target
 
 def main() -> int:
