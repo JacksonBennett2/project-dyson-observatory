@@ -1,0 +1,87 @@
+# Starship Observatory — experience and data architecture
+
+## Product intent
+
+The public observatory should feel like an original deep-space science vessel: a calm, immersive science deck with a navigable universe window, instrument readouts, object dossiers, mission status, and guided investigations. The visual language may evoke classic science-fiction exploration, but must remain original and must not use protected franchise names, insignia, interfaces, or copied assets.
+
+The experience serves two audiences at once:
+- **Curious explorers:** wonder, immediate visual feedback, plain-language explanations, guided discovery, and safe experimentation.
+- **Researchers and professionals:** stable identifiers, coordinates and reference frames, units, uncertainties, catalogue cross-identifications, data provenance, method versions, and explicit review state.
+
+## Current implementation (honest scope)
+
+The current public snapshot contains 48 audited AllWISE source positions. It includes 9 SIMBAD positional match rows and 98 deduplicated source/work pairs that remain unverified literature leads. Verified W1–W4 photometry is present for 24 of 48 sources. The existing 3D view is a celestial-direction sphere; the illustrative background starfield is not an astronomical catalogue. This interface update does not create new astronomical records or imply physical distances.
+
+## Interaction model
+
+1. **Universe window:** the map is the primary surface, designed to occupy most of the viewport on phones and desktops. Provide full-screen mode, 3D directional navigation, 2D celestial projection, search/jump-to-object, population focus, and responsive object dossiers.
+2. **Instrument readout:** selecting an object reveals its identifiers, coordinates, measured properties, uncertainties, available cross-identifications, data completeness, and provenance.
+3. **Mission overlays:** distinguish catalogue coverage, collected measurements, reviewed records, and research leads. A research lead is never presented as a discovery or an artificial object.
+4. **Mission briefing:** teach controls and explain the difference between sky direction, physical distance, measured data, derived values, and illustrative rendering.
+5. **Progressive disclosure:** beginner-friendly summaries are visible first; technical metadata and source records remain one step away.
+
+## Navigation levels
+
+The long-term explorer should move through a hierarchy without pretending that all scales share one coordinate system:
+
+- **All-sky view:** angular positions and survey imagery on a celestial sphere or projection.
+- **Galactic view:** Milky Way structure and stellar positions only where distance and coordinate transformations support them.
+- **Local stellar neighbourhood:** measured 3D positions with uncertainty-aware distance estimates.
+- **Planetary system:** host star, confirmed planets, moons, rings, and small bodies, each with its own source provenance.
+- **Object dossier:** catalogue identifiers, observations, measurements, imagery, literature, and research history.
+
+Use logarithmic/semantic scale transitions and level-of-detail loading. Do not linearly interpolate a single physical scale across the observable universe and planetary surfaces. Do not imply a 1:1 physical scale where rendering requires compression.
+
+## Object registry contract
+
+A persistent registry should separate object identity from observations and research interpretation:
+
+- Stable Project Dyson object ID.
+- One or more external identifiers with catalogue name, release, and exact identifier.
+- Position with coordinate system, reference frame, epoch, units, and uncertainty.
+- Distance/parallax as a distinct optional measurement with method and uncertainty.
+- Physical properties as individually sourced measurements, not timeless object facts.
+- Observation records with instrument/survey, observation epoch, bandpass, units, uncertainty, quality flags, and source URI/DOI.
+- Cross-identifications with angular separation, matching method, and confidence; positional proximity is not proof of physical association.
+- Research annotations linked to experiment IDs, method versions, review status, and reviewer decisions.
+- Explicit null/unknown states. Missing values must never be silently imputed.
+
+A machine-readable starting contract lives in `schemas/object-registry-v1.schema.json`.
+
+## Data ingestion architecture (future phase)
+
+Build adapters around standards rather than one-off page scraping:
+
+- **Gaia Archive:** astrometry, parallax, proper motion, radial velocity, and stellar parameters.
+- **IRSA / AllWISE and other infrared archives:** infrared measurements, image products, quality and contamination flags.
+- **SIMBAD / VizieR / IVOA TAP:** cross-identification and catalogue federation.
+- **NASA Exoplanet Archive:** confirmed and candidate exoplanet records with their status kept distinct.
+- **JPL SBDB / Horizons:** solar-system small-body and ephemeris data.
+- **NED:** extragalactic object context.
+
+Every adapter should emit the same normalized registry/observation format and preserve the original query, archive release, retrieval timestamp, source record, and transformation version. Prefer public TAP/ADQL or documented APIs. Use bounded retries, caching, rate limits, and incremental sync. No paid services or compute are assumed.
+
+## Rendering and performance
+
+- Load data by spatial/sky tiles and current view, not by downloading an entire catalogue to a phone.
+- Use a spatial index and level-of-detail thresholds; cluster dense star fields at wide zoom and reveal individual objects as the camera approaches.
+- Keep imagery, object positions, labels, and research overlays as separate layers.
+- Only place an object in physical 3D when a defensible distance is available; otherwise keep it in angular sky coordinates.
+- Use actual survey/spacecraft imagery where licensed and available. Otherwise label renderings as schematic or illustrative.
+- Provide keyboard and touch navigation, reduced-motion behavior, screen-reader alternatives, and a 2D fallback.
+
+## Dyson mission overlay
+
+The Dyson investigation is one scientific layer over the general universe, not the identity of the universe itself. Each marker should state its exact state:
+
+- **Catalogued:** identity/position record imported.
+- **Data collected:** one or more observations ingested.
+- **Reviewed:** defined QC and human review completed.
+- **Research lead:** selected for follow-up under a documented method; not a discovery.
+- **Ruled out / explained:** a documented natural or data-quality explanation is sufficient under the experiment's criteria.
+
+Do not display an artificial-origin probability unless a validated, calibrated statistical method exists and is explicitly approved. Natural explanations and selection effects remain first-class parts of every dossier.
+
+## Governance and release boundaries
+
+This document is a product architecture, not authorization for new scientific experiments or publication of new research. The public observatory remains separate from the private research workspace. Public data exports require scientific QC and explicit publication approval. No merges, paid APIs, or paid compute are implied by this design.
