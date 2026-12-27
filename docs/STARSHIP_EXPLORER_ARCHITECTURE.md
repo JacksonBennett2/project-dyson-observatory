@@ -69,6 +69,12 @@ The adapter is dry-run by default; an operator must explicitly pass `--fetch` be
 
 **Important:** this is not yet a production ingestion pipeline and has not created a public Gaia layer. It does not calculate distances from inverse parallax, apply a scientific quality cut, modify the public dashboard, or promote research candidates. A distance-aware 3D layer still requires a separately reviewed uncertainty-aware distance method, validation, scientific QC, and publication approval.
 
+## Catalogue ingestion manifest and reproducibility contract
+
+The ingestion contract is defined in `schemas/ingestion-manifest-v1.schema.json` and explained in `docs/CATALOGUE_INGESTION_PIPELINE.md`. Each future batch must preserve the archive/catalogue release, exact query and query hash, retrieval timestamps, adapter/code version, cache policy, response and payload checksums, normalization transformations, row counts, integrity state, null summary, and scientific review state.
+
+Manifest v1 deliberately fixes `publication_approved` to false. It records provenance; it does not certify scientific correctness or authorize publication. The current implementation is a schema and contract with offline tests, not yet a persistent ingestion ledger or cache service.
+
 ## Rendering and performance
 
 - Load data by spatial/sky tiles and current view, not by downloading an entire catalogue to a phone.
