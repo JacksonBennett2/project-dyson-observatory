@@ -20,7 +20,7 @@ The adapter retrieves source ID, RA/Dec, parallax and uncertainty, proper motion
 - Request timeout is 30 seconds with at most two exponential-backoff retries.
 - The output is explicitly marked `unreviewed_preview_not_for_publication`.
 - The command-line preview writes a local file only.
-- A manually triggered GitHub Actions workflow (`.github/workflows/gaia-preview.yml`) runs the same bounded query and uploads a temporary JSON preview plus an integrity report with a seven-day retention. It is not scheduled.
+- A manually triggered GitHub Actions workflow (`.github/workflows/gaia-preview.yml`) runs the same bounded query, performs the integrity audit, builds a reproducibility manifest, and uploads the preview, audit, and manifest with a seven-day retention. It is not scheduled.
 - The workflow has read-only repository permissions. It does not write to the repository, update the dashboard, merge code, or deploy Pages.
 - The artifact contains public-catalogue measurements and is available to people with access to the public repository's workflow artifacts. It is not a private research store.
 
@@ -37,6 +37,10 @@ python scripts/gaia_dr3_preview.py --ra 180 --dec 0 --radius 0.25 --limit 250 --
 python scripts/gaia_dr3_preview_audit.py /tmp/gaia-preview.json --report /tmp/gaia-audit.json
 ```
 
+## Reproducibility manifest
+
+`scripts/build_ingestion_manifest.py` combines the preview and its engineering audit into a v1 manifest. It records the exact ADQL query and SHA-256 hash, source release and endpoint, retrieval start/end times, adapter and code versions, row counts, payload checksum, null fractions, and integrity result. The manifest remains scientifically unreviewed and hard-sets `publication_approved` to false. It is provenance metadata, not a scientific verdict.
+
 ## Engineering integrity audit
 
 `scripts/gaia_dr3_preview_audit.py` checks that the preview has the expected catalogue/state/provenance labels, consistent row counts, unique source IDs, finite in-range coordinates, numeric measurement fields, non-negative reported uncertainties, and no inferred distances or altered review states. It reports null counts/fractions for important astrometric and photometric fields.
@@ -51,4 +55,4 @@ A future distance-aware view requires a separately reviewed inference method, ex
 
 ## Validation
 
-Offline unit tests cover ADQL bounds, invalid input rejection, preservation of negative parallaxes, the no-invented-distance rule, duplicate detection, field/range integrity, null-rate reporting, and explicit unreviewed-state enforcement. CI runs these tests without contacting Gaia. A successful offline test does not mean a live archive query has been performed or that records are ready for scientific use. The manual workflow creates a small, auditable real-data preview; its artifact remains explicitly unreviewed and is not wired into the public sky map.
+Offline unit tests cover ADQL bounds, invalid input rejection, preservation of negative parallaxes, the no-invented-distance rule, duplicate detection, field/range integrity, null-rate reporting, explicit unreviewed-state enforcement, and manifest provenance/publication safeguards. CI runs these tests without contacting Gaia. A successful offline test does not mean a live archive query has been performed or that records are ready for scientific use. The manual workflow creates a small, auditable real-data preview; its artifact remains explicitly unreviewed and is not wired into the public sky map.
