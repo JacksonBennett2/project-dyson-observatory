@@ -54,9 +54,9 @@ The observatory is a research and education interface, not a claim that any cand
 ## First release milestones
 - [ ] Mobile 3D sky explorer is useful on first load and supports population focus.
 - [ ] Data and decorative layers are unmistakably differentiated.
-- [ ] A 2D coordinate map is available as an alternate view.
+- [x] A 2D coordinate map is available as an alternate view.
 - [ ] Source detail view exposes provenance and measured values without overstating associations.
-- [ ] Experiment archive lists completed, approved public research.
-- [ ] Snapshot schema is versioned and validated before deployment.
+- [x] Initial experiment archive lists the reviewed E019 public record.
+- [x] Dashboard snapshot schema is versioned and a validation workflow checks it on pull requests.
 - [ ] Public/private data boundary is documented and tested.
 - [ ] Accessibility and mobile performance checks pass.
