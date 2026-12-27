@@ -52,7 +52,7 @@ The observatory is a research and education interface, not a claim that any cand
 **We are deliberately prioritizing the observatory product before expanding automated research/data collection.** Existing approved research is preserved; this roadmap does not authorize new scientific experiments, candidate promotion, or publication of additional results. Product engineering may use already-public, already-approved data.
 
 ## First release milestones
-- [ ] Mobile 3D sky explorer is useful on first load and supports population focus.
+- [x] Immersive mobile-first science-deck interface, full-screen mode, mission briefing, and responsive source dossier implemented; hands-on iPhone/Safari and desktop usability testing remains a release gate.
 - [ ] Data and decorative layers are unmistakably differentiated.
 - [x] A 2D coordinate map is available as an alternate view.
 - [x] Initial source detail view exposes available catalogue fields, snapshot provenance, and scientific caveats without overstating associations.
