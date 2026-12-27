@@ -25,7 +25,7 @@ function renderPhotometry(photometry){
  }
  const fmt=v=>v===null||v===undefined||v===""?"—":Number.isFinite(Number(v))?Number(v).toFixed(3):String(v);
  let rows=bands.map(b=>{const x=(photometry.bands||{})[b]||{};return '<tr><th>'+b+'</th><td class="num">'+fmt(x.magnitude)+'</td><td class="num">'+fmt(x.uncertainty)+'</td><td class="num">'+fmt(x.snr)+'</td><td>'+esc(x.ph_qual||"—")+'</td><td>'+esc(x.cc_flags||"—")+'</td></tr>';}).join("");
- root.innerHTML='<div class="table-wrap"><table><thead><tr><th>Band</th><th>Magnitude</th><th>Uncertainty</th><th>SNR</th><th>Quality</th><th>Contamination</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+ root.innerHTML='<div class="table-wrap"><table aria-label="AllWISE WISE-band photometry measurements"><thead><tr><th>Band</th><th>Magnitude</th><th>Uncertainty</th><th>SNR</th><th>Quality</th><th>Contamination</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
  source.textContent="Catalogue: "+(photometry.catalogue||"Not specified")+" · Release: "+(photometry.release||"Not specified")+" · Units: "+(photometry.magnitude_system||"Not specified")+" · AllWISE catalog reference: "+(photometry.source_record_url||"Not supplied");
 }
 
