@@ -56,6 +56,18 @@ jobs:
           Path("/tmp/comparison-lab.js").write_text("\n".join(scripts), encoding="utf-8")
           PY
           node --check /tmp/comparison-lab.js
+      - name: Validate object registry schema JSON
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          schema = json.loads(Path("schemas/object-registry-v1.schema.json").read_text(encoding="utf-8"))
+          assert schema.get("$schema", "").endswith("2020-12/schema")
+          assert "project_object_id" in schema.get("required", [])
+          assert "identity" in schema.get("required", [])
+          assert "record_state" in schema.get("required", [])
+          print("Object registry schema JSON and required identity contract are valid.")
+          PY
       - name: Check public pages exist
         run: |
           test -s index.html
