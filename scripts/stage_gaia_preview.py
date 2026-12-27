@@ -36,8 +36,7 @@ def stage(preview_path: Path, manifest_path: Path, output_dir: Path) -> Path:
     shutil.copyfile(preview_path, target / "preview.json")
     shutil.copyfile(manifest_path, target / "manifest.json")
     status = {"batch_id":batch_id,"staging_state":"quarantined_unreviewed","public_map_eligible":False,"publication_approved":False,"scientific_review_state":"unreviewed","note":"Engineering integrity passed. Scientific review and explicit publication approval are still required."}
-    (target / "STAGING.json").write_text(json.dumps(status, indent=2) + "
-", encoding="utf-8")
+    (target / "STAGING.json").write_text(json.dumps(status, indent=2) + "\n", encoding="utf-8")
     return target
 
 def main() -> int:
