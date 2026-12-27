@@ -19,6 +19,17 @@ jobs:
           python-version: "3.12"
       - name: Validate public snapshot
         run: python scripts/validate_snapshot.py data/dashboard.json
+      - name: Check embedded JavaScript syntax
+        run: |
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          html = Path("index.html").read_text(encoding="utf-8")
+          match = re.search(r'<script type="module">(.*?)</script>', html, re.S)
+          assert match, "module script not found"
+          Path("/tmp/observatory.mjs").write_text(match.group(1), encoding="utf-8")
+          PY
+          node --check /tmp/observatory.mjs
       - name: Check public pages exist
         run: |
           test -s index.html
