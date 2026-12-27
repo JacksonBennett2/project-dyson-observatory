@@ -170,20 +170,258 @@
                 "type": "string",
                 "format": "uri"
               },
-              "W1": {
-                "$ref": "#/$defs/wiseBand"
+              "source_experiment": {
+                "type": "string"
               },
-              "W2": {
-                "$ref": "#/$defs/wiseBand"
-              },
-              "W3": {
-                "$ref": "#/$defs/wiseBand"
-              },
-              "W4": {
-                "$ref": "#/$defs/wiseBand"
+              "bands": {
+                "type": "object",
+                "properties": {
+                  "W1": {
+                    "type": "object",
+                    "required": [
+                      "wavelength_um",
+                      "magnitude",
+                      "uncertainty",
+                      "flux_jy",
+                      "flux_error_jy",
+                      "snr",
+                      "quality_usable",
+                      "origin"
+                    ],
+                    "properties": {
+                      "wavelength_um": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "magnitude": {
+                        "type": "number"
+                      },
+                      "uncertainty": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "flux_jy": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "flux_error_jy": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "snr": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "quality_usable": {
+                        "type": "boolean"
+                      },
+                      "ph_qual": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "cc_flags": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "origin": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "W2": {
+                    "type": "object",
+                    "required": [
+                      "wavelength_um",
+                      "magnitude",
+                      "uncertainty",
+                      "flux_jy",
+                      "flux_error_jy",
+                      "snr",
+                      "quality_usable",
+                      "origin"
+                    ],
+                    "properties": {
+                      "wavelength_um": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "magnitude": {
+                        "type": "number"
+                      },
+                      "uncertainty": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "flux_jy": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "flux_error_jy": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "snr": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "quality_usable": {
+                        "type": "boolean"
+                      },
+                      "ph_qual": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "cc_flags": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "origin": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "W3": {
+                    "type": "object",
+                    "required": [
+                      "wavelength_um",
+                      "magnitude",
+                      "uncertainty",
+                      "flux_jy",
+                      "flux_error_jy",
+                      "snr",
+                      "quality_usable",
+                      "origin"
+                    ],
+                    "properties": {
+                      "wavelength_um": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "magnitude": {
+                        "type": "number"
+                      },
+                      "uncertainty": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "flux_jy": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "flux_error_jy": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "snr": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "quality_usable": {
+                        "type": "boolean"
+                      },
+                      "ph_qual": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "cc_flags": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "origin": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "W4": {
+                    "type": "object",
+                    "required": [
+                      "wavelength_um",
+                      "magnitude",
+                      "uncertainty",
+                      "flux_jy",
+                      "flux_error_jy",
+                      "snr",
+                      "quality_usable",
+                      "origin"
+                    ],
+                    "properties": {
+                      "wavelength_um": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "magnitude": {
+                        "type": "number"
+                      },
+                      "uncertainty": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "flux_jy": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "flux_error_jy": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "snr": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "quality_usable": {
+                        "type": "boolean"
+                      },
+                      "ph_qual": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "cc_flags": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "origin": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "W1",
+                  "W2",
+                  "W3",
+                  "W4"
+                ]
               }
             },
-            "additionalProperties": false
+            "additionalProperties": false,
+            "required": [
+              "catalogue",
+              "release",
+              "magnitude_system",
+              "source_experiment",
+              "source_record_url",
+              "bands"
+            ]
           }
         },
         "additionalProperties": true
