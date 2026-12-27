@@ -152,11 +152,67 @@
           },
           "openalex": {
             "type": "string"
+          },
+          "photometry": {
+            "type": "object",
+            "description": "Optional original AllWISE band measurements. Omit bands/fields not present in the source catalogue; never synthesize values.",
+            "properties": {
+              "catalogue": {
+                "type": "string"
+              },
+              "release": {
+                "type": "string"
+              },
+              "magnitude_system": {
+                "type": "string"
+              },
+              "source_record_url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "W1": {
+                "$ref": "#/$defs/wiseBand"
+              },
+              "W2": {
+                "$ref": "#/$defs/wiseBand"
+              },
+              "W3": {
+                "$ref": "#/$defs/wiseBand"
+              },
+              "W4": {
+                "$ref": "#/$defs/wiseBand"
+              }
+            },
+            "additionalProperties": false
           }
         },
         "additionalProperties": true
       }
     }
   },
-  "additionalProperties": true
+  "additionalProperties": true,
+  "$defs": {
+    "wiseBand": {
+      "type": "object",
+      "properties": {
+        "magnitude": {
+          "type": "number"
+        },
+        "uncertainty": {
+          "type": "number",
+          "minimum": 0
+        },
+        "snr": {
+          "type": "number"
+        },
+        "ph_qual": {
+          "type": "string"
+        },
+        "cc_flags": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
 }
