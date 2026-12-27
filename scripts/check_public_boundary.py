@@ -19,6 +19,7 @@ PUBLIC_PATHS = {
     "docs/RELEASE_CHECKLIST.md",
     "docs/ROADMAP.md",
     "docs/STARSHIP_EXPLORER_ARCHITECTURE.md",
+    "docs/GAIA_DR3_PREVIEW_ADAPTER.md",
     "index.html",
     "methodology/index.html",
     "research/index.html",
@@ -26,8 +27,10 @@ PUBLIC_PATHS = {
     "schemas/object-registry-v1.schema.json",
     "scripts/check_accessibility.py",
     "scripts/check_public_boundary.py",
+    "scripts/gaia_dr3_preview.py",
     "scripts/validate_snapshot.py",
     "source/index.html",
+    "tests/test_gaia_dr3_preview.py",
 }
 ERRORS = []
 
