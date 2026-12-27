@@ -57,5 +57,5 @@ jobs:
           test -s index.html
           test -s research/index.html
           test -s source/index.html
-          test -s compare/index.html
+          test -s compare/index.html\n          test -s methodology/index.html
           test -s schemas/dashboard-v1.schema.json
