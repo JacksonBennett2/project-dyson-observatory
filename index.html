@@ -6,6 +6,7 @@
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
 /* Starship observatory experience layer */
+#sky:fullscreen{background:#050c15;overflow:auto;padding:10px}#sky:fullscreen .viewer{height:calc(100svh - 135px)}#sky:fullscreen .side{position:absolute;top:75px;right:14px;max-height:calc(100svh - 180px)}
 :root{--cyan:#8cecff;--amber:#ffd08b;--green:#8de6bd;--panel:#0b1a2b}
 html{scroll-behavior:smooth}
 body{background:radial-gradient(ellipse at 50% -18%,#234966 0,#0a1a2b 42%,#030811 100%);letter-spacing:.012em}
@@ -102,7 +103,7 @@ const guideDialog=document.getElementById("missionGuide");
 document.getElementById("openGuide")?.addEventListener("click",()=>guideDialog?.showModal());
 document.getElementById("closeGuide")?.addEventListener("click",()=>guideDialog?.close());
 document.getElementById("fullscreenMap")?.addEventListener("click",async()=>{
- const target=document.querySelector("#sky .panel");
+ const target=document.querySelector("#sky");
  try{
   if(!document.fullscreenElement){await target.requestFullscreen();document.getElementById("fullscreenMap").textContent="⛶ Exit full screen";}
   else{await document.exitFullscreen();document.getElementById("fullscreenMap").textContent="⛶ Full screen";}
