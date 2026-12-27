@@ -4,11 +4,11 @@ This checklist is deliberately stricter than automated CI. A passing workflow do
 
 ## Automated checks
 
-- [ ] Public dashboard schema and snapshot validator pass.
-- [ ] Public/private boundary scanner passes against the exact reviewed file allowlist.
-- [ ] Accessibility and mobile smoke tests pass for all public pages.
-- [ ] Embedded JavaScript syntax checks pass.
-- [ ] All required public pages exist.
+- [x] Public dashboard schema and snapshot validator pass.
+- [x] Public/private boundary scanner passes against the exact reviewed file allowlist.
+- [x] Accessibility and mobile smoke tests pass for all public pages.
+- [x] Embedded JavaScript syntax checks pass.
+- [x] All required public pages exist.
 - [ ] Review the complete pull-request diff, including data and outbound links.
 
 ## Hands-on browser and device checks
@@ -36,4 +36,4 @@ This checklist is deliberately stricter than automated CI. A passing workflow do
 
 ## Current status
 
-The automated checks are being run in the draft pull request. Hands-on iPhone/browser, screen-reader, and deployed-site checks cannot be truthfully marked complete until a person tests the rendered preview and deployed release. No merge or deployment is authorized by this checklist.
+The automated checks passed in [GitHub Actions run 52114682932](https://github.com/JacksonBennett2/project-dyson-observatory/actions/runs/52114682932) on the current draft branch. The full human review and device checks remain outstanding. Hands-on iPhone/browser, screen-reader, and deployed-site checks cannot be truthfully marked complete until a person tests the rendered preview and deployed release. No merge or deployment is authorized by this checklist.
