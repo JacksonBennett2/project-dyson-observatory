@@ -52,7 +52,7 @@ class StageGaiaPreviewTests(unittest.TestCase):
     def test_rejects_checksum_mismatch(self):
         with tempfile.TemporaryDirectory() as temp:
             root=Path(temp); preview,manifest=self.fixtures(root)
-            preview.write_text('{"catalogue":"Gaia DR3"}')
+            payload=json.loads(preview.read_text())\n            payload["records"][0]["source_id"]="tampered"\n            preview.write_text(json.dumps(payload,separators=(",",":")))
             with self.assertRaisesRegex(ValueError,"checksum"): stage(preview,manifest,root/"out")
 
 if __name__ == "__main__":
