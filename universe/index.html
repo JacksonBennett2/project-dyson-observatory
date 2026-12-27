@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050b16"><meta name="description" content="Explore the real sky with Gaia DR3 and Project Dyson's audited AllWISE sources.">
+<title>Deep Sky Atlas | Project Dyson</title>
+<link rel="stylesheet" href="https://aladin.cds.unistra.fr/AladinLite/api/v3/latest/aladin.css">
+<style>
+:root{color-scheme:dark;--bg:#050b16;--panel:#0b1b2c;--line:#27435b;--cyan:#8cecff;--muted:#a8bdcd;--text:#eef7ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#173c55,#050b16 65%);color:var(--text);font:14px/1.5 Inter,system-ui,sans-serif}
+a{color:var(--cyan);text-decoration:none}.shell{max-width:1600px;margin:auto;padding:12px clamp(10px,2vw,26px) 34px}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 0 16px;border-bottom:1px solid var(--line)}
+.brand{letter-spacing:.19em;font-size:12px;font-weight:800}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:.14em;font-weight:500}
+.status{color:#8de6bd;font-size:9px;letter-spacing:.14em}.hero{padding:20px 0 14px}.eyebrow{font-size:9px;letter-spacing:.22em;color:var(--cyan)}h1{font-size:clamp(25px,4vw,42px);line-height:1.08;margin:6px 0}.hero p{color:var(--muted);max-width:850px;margin:7px 0;font-size:12px}
+.instrument{border:1px solid #3b6079;border-radius:12px;overflow:hidden;background:#071321;box-shadow:0 18px 70px #0008}
+.instrument-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 15px;background:linear-gradient(90deg,#102b40,#091827);border-bottom:1px solid var(--line)}
+.instrument-head b{font-size:10px;letter-spacing:.16em}.instrument-head span{font-size:9px;color:var(--muted)}
+#aladin-lite-div{width:100%;height:min(72vh,820px);min-height:480px;background:#030812}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:11px 13px;background:#091725;border-top:1px solid var(--line)}
+button{background:linear-gradient(#193b53,#10263a);border:1px solid #42647c;color:var(--text);border-radius:6px;padding:8px 11px;font-size:10px;cursor:pointer}
+button[aria-pressed=true]{border-color:var(--cyan);color:#dffaff;background:#17445a}button:focus-visible,a:focus-visible{outline:3px solid white;outline-offset:3px}
+.readout{margin-left:auto;color:var(--muted);font-size:9px}
+.below{display:grid;grid-template-columns:1.1fr .9fr;gap:12px;margin-top:12px}.card{background:linear-gradient(145deg,#102337,#091725);border:1px solid var(--line);border-radius:10px;padding:14px}.card h2{font-size:10px;letter-spacing:.15em;margin:0 0 8px}.card p,.card li{font-size:10px;color:var(--muted);line-height:1.65}.legend{display:flex;gap:15px;flex-wrap:wrap;font-size:9px;color:var(--muted)}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}.dot.gaia{background:#ffcf77}.dot.wise{background:#ff79d0}.dot.image{background:#79c9ff}
+.notice{border-left:2px solid #e6bd79;padding-left:10px}.foot{font-size:9px;color:#8199aa;margin-top:14px;line-height:1.6}
+#loadState{color:#9cecff}
+@media(max-width:650px){.shell{padding:8px 8px 24px}.hero{padding:15px 0 11px}.hero p{font-size:10px}#aladin-lite-div{height:68svh;min-height:440px}.instrument-head{padding:10px}.toolbar{padding:9px;gap:6px}.toolbar button{font-size:9px;padding:7px 8px}.readout{width:100%;margin:0}.below{grid-template-columns:1fr;gap:8px}.card{padding:11px}}
+</style>
+</head>
+<body><main class="shell">
+<header><div class="brand">PROJECT DYSON <small>DEEP-SPACE SCIENCE OBSERVATORY / NAVIGATION ARRAY</small></div><div class="status">● LIVE SKY SERVICES</div></header>
+<section class="hero"><div class="eyebrow">MISSION 001 / CELESTIAL CARTOGRAPHY</div><h1>Deep Sky Atlas</h1><p>Navigate the real sky through survey imagery and the Gaia Data Release 3 source catalogue. Our audited infrared research targets are overlaid as a separate, selectable layer.</p><a href="../">← Return to Observatory</a></section>
+<section class="instrument" aria-label="Interactive astronomical sky atlas">
+<div class="instrument-head"><b>OBSERVATION WINDOW / ICRS EQUATORIAL</b><span id="loadState">Initializing sky services…</span></div>
+<div id="aladin-lite-div" aria-label="Interactive sky map with zoom and pan"></div>
+<div class="toolbar">
+<button id="allSky">All-sky view</button><button id="galactic">Galactic plane</button><button id="wiseToggle" aria-pressed="true">AllWISE targets: ON</button><button id="gaiaToggle" aria-pressed="true">Gaia DR3 catalogue: ON</button>
+<span class="readout" id="sourceCount">Gaia DR3 HiPS · AllWISE audited sample loading</span>
+</div>
+</section>
+<section class="below">
+<article class="card"><h2>ASTRONOMICAL DATA LAYERS</h2><div class="legend"><span><i class="dot image"></i>Survey image background</span><span><i class="dot gaia"></i>Gaia DR3 catalogue sources</span><span><i class="dot wise"></i>Project Dyson AllWISE targets</span></div><p>The background is served as progressive HiPS survey imagery. Gaia DR3 is a real, all-sky catalogue containing approximately 1.8 billion sources; the catalogue layer streams sky tiles as you navigate rather than downloading the entire catalogue.</p><p>Project Dyson markers are the 48 audited AllWISE sources currently in the public Observatory snapshot. Select a marker to inspect its catalogue identity and coordinates.</p></article>
+<article class="card"><h2>SCIENCE & PROVENANCE</h2><p class="notice">Gaia DR3 positions are catalogue measurements at reference epoch J2016.0. This map does not infer stellar distances or promote candidates. AllWISE markers retain their separate infrared-survey provenance.</p><ul><li>Gaia DR3: Gaia Collaboration (2022), VizieR I/355.</li><li>Gaia HiPS catalogue: CDS HiPSCat service.</li><li>Optical survey imagery: CDS/DSS2 colour HiPS.</li><li>Infrared candidates: Project Dyson public AllWISE snapshot.</li></ul></article>
+</section>
+<p class="foot">Powered by <a href="https://cds-astro.github.io/aladin-lite/">Aladin Lite</a> and CDS HiPS services. Gaia DR3 catalogue data © ESA/Gaia/DPAC; acknowledge Gaia Collaboration. Aladin Lite attribution is retained. Survey imagery and catalogue tiles load from their source services; availability depends on network access. Background imagery is not a candidate classification.</p>
+</main>
+<script src="https://aladin.cds.unistra.fr/AladinLite/api/v3/latest/aladin.js" charset="utf-8"></script>
+<script>
+(async function(){
+ const state=document.getElementById('loadState'), count=document.getElementById('sourceCount');
+ let aladin,gaia,wise;
+ const setState=t=>state.textContent=t;
+ try{
+  await A.init;
+  aladin=A.aladin('#aladin-lite-div',{survey:'P/DSS2/color',target:'galactic center',fov:180,projection:'AIT',cooFrame:'equatorial',showCooGridControl:true,showCooGrid:true,showReticle:true,showFullscreenControl:true,showLayersControl:true,showGotoControl:true,showShareControl:true});
+  gaia=A.catalogHiPS('https://hipscat.cds.unistra.fr/HiPSCatService/I/355/gaiadr3',{name:'Gaia DR3',color:'#ffd078',sourceSize:7,onClick:'showTable'});
+  aladin.addCatalog(gaia);
+  setState('Survey imagery + Gaia DR3 catalogue connected');
+  try{
+   const response=await fetch('../data/dashboard.json',{cache:'no-store'});
+   if(!response.ok)throw new Error('Public AllWISE snapshot unavailable');
+   const dashboard=await response.json();
+   wise=A.catalog({name:'Project Dyson · AllWISE audited sources',color:'#ff79d0',sourceSize:12,onClick:'showTable'});
+   const markers=(dashboard.sources||[]).filter(s=>Number.isFinite(+s.ra)&&Number.isFinite(+s.dec)).map(s=>A.source(+s.ra,+s.dec,{id:s.id,role:s.role,w2w3:s.w2w3,ra_deg:s.ra,dec_deg:s.dec,simbad:s.simbad,gaiaCount:s.gaiaCount,photometry_catalogue:s.photometry?.catalogue||'AllWISE'}));
+   wise.addSources(markers);aladin.addCatalog(wise);
+   count.textContent='Gaia DR3 all-sky catalogue · '+markers.length+' audited AllWISE markers';
+   setState('All astronomical layers online');
+  }catch(e){count.textContent='Gaia DR3 online · AllWISE layer unavailable';setState('Partial connection: '+e.message);}
+ }catch(e){setState('Sky service unavailable: '+e.message);count.textContent='Check network access and reload this page.';}
+ document.getElementById('allSky').addEventListener('click',()=>aladin?.gotoRaDec(266.4,-28.9,180));
+ document.getElementById('galactic').addEventListener('click',()=>aladin?.gotoRaDec(266.4,-28.9,65));
+ document.getElementById('wiseToggle').addEventListener('click',e=>{if(!wise)return;const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',String(on));e.currentTarget.textContent='AllWISE targets: '+(on?'ON':'OFF');on?aladin.addCatalog(wise):aladin.removeCatalog(wise);});
+ document.getElementById('gaiaToggle').addEventListener('click',e=>{if(!gaia)return;const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',String(on));e.currentTarget.textContent='Gaia DR3 catalogue: '+(on?'ON':'OFF');on?aladin.addCatalog(gaia):aladin.removeCatalog(gaia);});
+})();
+</script>
+</body></html>
