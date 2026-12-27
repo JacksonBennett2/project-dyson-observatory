@@ -36,12 +36,17 @@ jobs:
         with:
           python-version: "3.12"
       - name: Run bounded Gaia DR3 preview
+        env:
+          GAIA_RA: ${{ inputs.ra }}
+          GAIA_DEC: ${{ inputs.dec }}
+          GAIA_RADIUS: ${{ inputs.radius }}
+          GAIA_LIMIT: ${{ inputs.limit }}
         run: |
           python scripts/gaia_dr3_preview.py \
-            --ra "${{ inputs.ra }}" \
-            --dec "${{ inputs.dec }}" \
-            --radius "${{ inputs.radius }}" \
-            --limit "${{ inputs.limit }}" \
+            --ra "$GAIA_RA" \
+            --dec "$GAIA_DEC" \
+            --radius "$GAIA_RADIUS" \
+            --limit "$GAIA_LIMIT" \
             --fetch \
             --output gaia-dr3-preview.json
       - name: Summarize preview metadata
@@ -58,7 +63,7 @@ jobs:
           assert payload["dataset_state"] == "unreviewed_preview_not_for_publication"
           assert all(row["distance_pc"] is None for row in payload["records"])
           PY
-      - name: Upload private-to-run preview artifact
+      - name: Upload temporary preview artifact
         uses: actions/upload-artifact@v4
         with:
           name: gaia-dr3-unreviewed-preview
