@@ -17,7 +17,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout observatory feature branch
+      - name: Checkout main branch for public deployment
         uses: actions/checkout@v4
         with:
           ref: main
