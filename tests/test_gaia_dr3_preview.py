@@ -1,6 +1,6 @@
 import unittest
 
-from scripts.gaia_dr3_preview import build_adql, normalize_record, validate_parameters
+from scripts.gaia_dr3_preview import build_adql, normalize_record, parse_tap_payload, validate_parameters
 
 
 class GaiaPreviewTests(unittest.TestCase):
@@ -14,6 +14,13 @@ class GaiaPreviewTests(unittest.TestCase):
         for args in ((360, 0, 1, 10), (0, 91, 1, 10), (0, 0, 5.1, 10), (0, 0, 1, 1001)):
             with self.subTest(args=args), self.assertRaises(ValueError):
                 validate_parameters(*args)
+
+    def test_tap_metadata_and_data_rows_are_normalized(self):
+        rows = parse_tap_payload({
+            "metadata": [{"name": "source_id"}, {"name": "ra"}],
+            "data": [[123, 45.0]],
+        })
+        self.assertEqual(rows, [{"source_id": 123, "ra": 45.0}])
 
     def test_normalizer_preserves_parallax_and_does_not_invent_distance(self):
         record = normalize_record({
