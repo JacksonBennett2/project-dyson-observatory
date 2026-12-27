@@ -41,7 +41,64 @@
       "simbadName": "",
       "simbadType": "",
       "gaiaCount": 0,
-      "openalex": "success"
+      "openalex": "success",
+      "photometry": {
+        "catalogue": "AllWISE",
+        "release": "AllWISE Source Catalog (as used in E018)",
+        "magnitude_system": "Vega",
+        "source_experiment": "E018 run 51615130730",
+        "source_record_url": "https://github.com/JacksonBennett2/project-dyson/tree/experiment/018-sed-natural-source-screen/results/experiment-018/run-51615130730-20261224T153022Z",
+        "bands": {
+          "W1": {
+            "wavelength_um": 3.4,
+            "magnitude": 17.298,
+            "uncertainty": 0.119,
+            "flux_jy": 0.000037283508853854095,
+            "flux_error_jy": 0.000004086386300986448,
+            "snr": 9.12383365342966,
+            "quality_usable": true,
+            "ph_qual": "B",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W2": {
+            "wavelength_um": 4.6,
+            "magnitude": 16.597,
+            "uncertainty": 0.155,
+            "flux_jy": 0.000039463017988781144,
+            "flux_error_jy": 0.000005633751330622446,
+            "snr": 7.004749708116965,
+            "quality_usable": true,
+            "ph_qual": "B",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W3": {
+            "wavelength_um": 12,
+            "magnitude": 10.736,
+            "uncertainty": 0.057,
+            "flux_jy": 0.0016080624558384381,
+            "flux_error_jy": 0.00008442157457870724,
+            "snr": 19.048003592247884,
+            "quality_usable": true,
+            "ph_qual": "A",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W4": {
+            "wavelength_um": 22,
+            "magnitude": 7.712,
+            "uncertainty": 0.103,
+            "flux_jy": 0.00687958271704445,
+            "flux_error_jy": 0.0006526419739437843,
+            "snr": 10.541128201535239,
+            "quality_usable": true,
+            "ph_qual": "A",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          }
+        }
+      }
     },
     {
       "id": "J185423.33+530728.9",
@@ -54,7 +111,64 @@
       "simbadName": "",
       "simbadType": "",
       "gaiaCount": 0,
-      "openalex": "success"
+      "openalex": "success",
+      "photometry": {
+        "catalogue": "AllWISE",
+        "release": "AllWISE Source Catalog (as used in E018)",
+        "magnitude_system": "Vega",
+        "source_experiment": "E018 run 51615130730",
+        "source_record_url": "https://github.com/JacksonBennett2/project-dyson/tree/experiment/018-sed-natural-source-screen/results/experiment-018/run-51615130730-20261224T153022Z",
+        "bands": {
+          "W1": {
+            "wavelength_um": 3.4,
+            "magnitude": 18.051,
+            "uncertainty": 0.144,
+            "flux_jy": 0.00001863445855048876,
+            "flux_error_jy": 0.000002471467764923761,
+            "snr": 7.539834755264789,
+            "quality_usable": true,
+            "ph_qual": "B",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W2": {
+            "wavelength_um": 4.6,
+            "magnitude": 16.537,
+            "uncertainty": 0.139,
+            "flux_jy": 0.00004170520837695758,
+            "flux_error_jy": 0.000005339256385660008,
+            "snr": 7.811051832792296,
+            "quality_usable": true,
+            "ph_qual": "B",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W3": {
+            "wavelength_um": 12,
+            "magnitude": 11.115,
+            "uncertainty": 0.087,
+            "flux_jy": 0.0011342346548788877,
+            "flux_error_jy": 0.00009088617892819179,
+            "snr": 12.479726491472752,
+            "quality_usable": true,
+            "ph_qual": "A",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W4": {
+            "wavelength_um": 22,
+            "magnitude": 8.386,
+            "uncertainty": 0.18,
+            "flux_jy": 0.003697959042944109,
+            "flux_error_jy": 0.0006130703064085657,
+            "snr": 6.0318678042118306,
+            "quality_usable": true,
+            "ph_qual": "B",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          }
+        }
+      }
     },
     {
       "id": "J190030.14+533848.1",
@@ -67,7 +181,64 @@
       "simbadName": "",
       "simbadType": "",
       "gaiaCount": 0,
-      "openalex": "success"
+      "openalex": "success",
+      "photometry": {
+        "catalogue": "AllWISE",
+        "release": "AllWISE Source Catalog (as used in E018)",
+        "magnitude_system": "Vega",
+        "source_experiment": "E018 run 51615130730",
+        "source_record_url": "https://github.com/JacksonBennett2/project-dyson/tree/experiment/018-sed-natural-source-screen/results/experiment-018/run-51615130730-20261224T153022Z",
+        "bands": {
+          "W1": {
+            "wavelength_um": 3.4,
+            "magnitude": 17.467,
+            "uncertainty": 0.09,
+            "flux_jy": 0.00003190926334789855,
+            "flux_error_jy": 0.0000026450565880785296,
+            "snr": 12.06373560842366,
+            "quality_usable": true,
+            "ph_qual": "A",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W2": {
+            "wavelength_um": 4.6,
+            "magnitude": 17.038,
+            "uncertainty": 0.211,
+            "flux_jy": 0.000026289982405516496,
+            "flux_error_jy": 0.000005109147381522323,
+            "snr": 5.145669216863173,
+            "quality_usable": true,
+            "ph_qual": "B",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W3": {
+            "wavelength_um": 12,
+            "magnitude": 11.616,
+            "uncertainty": 0.115,
+            "flux_jy": 0.0007149948479089333,
+            "flux_error_jy": 0.00007573147800468214,
+            "snr": 9.441184389201124,
+            "quality_usable": true,
+            "ph_qual": "B",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W4": {
+            "wavelength_um": 22,
+            "magnitude": 8.757,
+            "uncertainty": 0.214,
+            "flux_jy": 0.002627617204545328,
+            "flux_error_jy": 0.000517906724772033,
+            "snr": 5.073533667094062,
+            "quality_usable": true,
+            "ph_qual": "B",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          }
+        }
+      }
     },
     {
       "id": "J190246.58+545541.2",
@@ -80,7 +251,64 @@
       "simbadName": "",
       "simbadType": "",
       "gaiaCount": 0,
-      "openalex": "success"
+      "openalex": "success",
+      "photometry": {
+        "catalogue": "AllWISE",
+        "release": "AllWISE Source Catalog (as used in E018)",
+        "magnitude_system": "Vega",
+        "source_experiment": "E018 run 51615130730",
+        "source_record_url": "https://github.com/JacksonBennett2/project-dyson/tree/experiment/018-sed-natural-source-screen/results/experiment-018/run-51615130730-20261224T153022Z",
+        "bands": {
+          "W1": {
+            "wavelength_um": 3.4,
+            "magnitude": 18.03,
+            "uncertainty": 0.14,
+            "flux_jy": 0.000018998389107871015,
+            "flux_error_jy": 0.0000024497428228383184,
+            "snr": 7.755258605415209,
+            "quality_usable": true,
+            "ph_qual": "B",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W2": {
+            "wavelength_um": 4.6,
+            "magnitude": 16.282,
+            "uncertainty": 0.107,
+            "flux_jy": 0.00005274609291319652,
+            "flux_error_jy": 0.000005198161318539902,
+            "snr": 10.147067334188126,
+            "quality_usable": true,
+            "ph_qual": "A",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W3": {
+            "wavelength_um": 12,
+            "magnitude": 11.044,
+            "uncertainty": 0.071,
+            "flux_jy": 0.0012108850363508929,
+            "flux_error_jy": 0.00007918390968648378,
+            "snr": 15.292059221945488,
+            "quality_usable": true,
+            "ph_qual": "A",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W4": {
+            "wavelength_um": 22,
+            "magnitude": 8.205,
+            "uncertainty": 0.142,
+            "flux_jy": 0.004368799328599638,
+            "flux_error_jy": 0.0005713814294323444,
+            "snr": 7.646029610972743,
+            "quality_usable": true,
+            "ph_qual": "B",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          }
+        }
+      }
     },
     {
       "id": "J190642.72+550647.2",
@@ -197,7 +425,64 @@
       "simbadName": "WISE J185431.91+540125.6",
       "simbadType": "AGN",
       "gaiaCount": 1,
-      "openalex": "success"
+      "openalex": "success",
+      "photometry": {
+        "catalogue": "AllWISE",
+        "release": "AllWISE Source Catalog (as used in E018)",
+        "magnitude_system": "Vega",
+        "source_experiment": "E018 run 51615130730",
+        "source_record_url": "https://github.com/JacksonBennett2/project-dyson/tree/experiment/018-sed-natural-source-screen/results/experiment-018/run-51615130730-20261224T153022Z",
+        "bands": {
+          "W1": {
+            "wavelength_um": 3.4,
+            "magnitude": 14.852,
+            "uncertainty": 0.027,
+            "flux_jy": 0.0003547454045804238,
+            "flux_error_jy": 0.000008821779988266277,
+            "snr": 40.212452028078864,
+            "quality_usable": true,
+            "ph_qual": "A",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W2": {
+            "wavelength_um": 4.6,
+            "magnitude": 13.871,
+            "uncertainty": 0.029,
+            "flux_jy": 0.00048594855544322396,
+            "flux_error_jy": 0.000012979679636816476,
+            "snr": 37.43917947441825,
+            "quality_usable": true,
+            "ph_qual": "A",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W3": {
+            "wavelength_um": 12,
+            "magnitude": 10.732,
+            "uncertainty": 0.054,
+            "flux_jy": 0.001613997703278142,
+            "flux_error_jy": 0.00008027352831660936,
+            "snr": 20.106226014039432,
+            "quality_usable": true,
+            "ph_qual": "A",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W4": {
+            "wavelength_um": 22,
+            "magnitude": 8.214,
+            "uncertainty": 0.143,
+            "flux_jy": 0.004332734694557071,
+            "flux_error_jy": 0.0005706552462802746,
+            "snr": 7.592560872434474,
+            "quality_usable": true,
+            "ph_qual": "B",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          }
+        }
+      }
     },
     {
       "id": "J185252.29+543203.9",
@@ -210,7 +495,64 @@
       "simbadName": "",
       "simbadType": "",
       "gaiaCount": 0,
-      "openalex": "success"
+      "openalex": "success",
+      "photometry": {
+        "catalogue": "AllWISE",
+        "release": "AllWISE Source Catalog (as used in E018)",
+        "magnitude_system": "Vega",
+        "source_experiment": "E018 run 51615130730",
+        "source_record_url": "https://github.com/JacksonBennett2/project-dyson/tree/experiment/018-sed-natural-source-screen/results/experiment-018/run-51615130730-20261224T153022Z",
+        "bands": {
+          "W1": {
+            "wavelength_um": 3.4,
+            "magnitude": 14.315,
+            "uncertainty": 0.025,
+            "flux_jy": 0.0005817237274732838,
+            "flux_error_jy": 0.000013394683831209143,
+            "snr": 43.429448190325175,
+            "quality_usable": true,
+            "ph_qual": "A",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W2": {
+            "wavelength_um": 4.6,
+            "magnitude": 12.883,
+            "uncertainty": 0.023,
+            "flux_jy": 0.0012072307678129435,
+            "flux_error_jy": 0.000025573714441882527,
+            "snr": 47.20592194600563,
+            "quality_usable": true,
+            "ph_qual": "A",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W3": {
+            "wavelength_um": 12,
+            "magnitude": 9.741,
+            "uncertainty": 0.032,
+            "flux_jy": 0.004020711502773816,
+            "flux_error_jy": 0.00011850278872981349,
+            "snr": 33.92925639869154,
+            "quality_usable": true,
+            "ph_qual": "A",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W4": {
+            "wavelength_um": 22,
+            "magnitude": 7.448,
+            "uncertainty": 0.08,
+            "flux_jy": 0.008773282154634398,
+            "flux_error_jy": 0.0006464393185885391,
+            "snr": 13.57170255947662,
+            "quality_usable": true,
+            "ph_qual": "A",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          }
+        }
+      }
     },
     {
       "id": "J190157.31+525340.9",
@@ -223,7 +565,64 @@
       "simbadName": "",
       "simbadType": "",
       "gaiaCount": 2,
-      "openalex": "success"
+      "openalex": "success",
+      "photometry": {
+        "catalogue": "AllWISE",
+        "release": "AllWISE Source Catalog (as used in E018)",
+        "magnitude_system": "Vega",
+        "source_experiment": "E018 run 51615130730",
+        "source_record_url": "https://github.com/JacksonBennett2/project-dyson/tree/experiment/018-sed-natural-source-screen/results/experiment-018/run-51615130730-20261224T153022Z",
+        "bands": {
+          "W1": {
+            "wavelength_um": 3.4,
+            "magnitude": 15.106,
+            "uncertainty": 0.027,
+            "flux_jy": 0.0002807480692673026,
+            "flux_error_jy": 0.000006981620247162909,
+            "snr": 40.21245202807887,
+            "quality_usable": true,
+            "ph_qual": "A",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W2": {
+            "wavelength_um": 4.6,
+            "magnitude": 13.801,
+            "uncertainty": 0.028,
+            "flux_jy": 0.0005183108443531901,
+            "flux_error_jy": 0.000013366694025941904,
+            "snr": 38.77629302707605,
+            "quality_usable": true,
+            "ph_qual": "A",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W3": {
+            "wavelength_um": 12,
+            "magnitude": 10.665,
+            "uncertainty": 0.056,
+            "flux_jy": 0.0017167336202581034,
+            "flux_error_jy": 0.00008854552543531543,
+            "snr": 19.388146513538025,
+            "quality_usable": true,
+            "ph_qual": "A",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W4": {
+            "wavelength_um": 22,
+            "magnitude": 7.668,
+            "uncertainty": 0.095,
+            "flux_jy": 0.007164107546429384,
+            "flux_error_jy": 0.0006268467551585491,
+            "snr": 11.42880215534873,
+            "quality_usable": true,
+            "ph_qual": "A",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          }
+        }
+      }
     },
     {
       "id": "J190548.55+551040.9",
@@ -236,7 +635,64 @@
       "simbadName": "",
       "simbadType": "",
       "gaiaCount": 1,
-      "openalex": "success"
+      "openalex": "success",
+      "photometry": {
+        "catalogue": "AllWISE",
+        "release": "AllWISE Source Catalog (as used in E018)",
+        "magnitude_system": "Vega",
+        "source_experiment": "E018 run 51615130730",
+        "source_record_url": "https://github.com/JacksonBennett2/project-dyson/tree/experiment/018-sed-natural-source-screen/results/experiment-018/run-51615130730-20261224T153022Z",
+        "bands": {
+          "W1": {
+            "wavelength_um": 3.4,
+            "magnitude": 14.992,
+            "uncertainty": 0.034,
+            "flux_jy": 0.0003118291983684744,
+            "flux_error_jy": 0.000009764980386640041,
+            "snr": 31.933417787003805,
+            "quality_usable": true,
+            "ph_qual": "A",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W2": {
+            "wavelength_um": 4.6,
+            "magnitude": 13.936,
+            "uncertainty": 0.03,
+            "flux_jy": 0.00045770988881727606,
+            "flux_error_jy": 0.000012646991602879462,
+            "snr": 36.19120682527099,
+            "quality_usable": true,
+            "ph_qual": "A",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W3": {
+            "wavelength_um": 12,
+            "magnitude": 10.808,
+            "uncertainty": 0.062,
+            "flux_jy": 0.0015048836105382886,
+            "flux_error_jy": 0.00008593503969424971,
+            "snr": 17.51187427029241,
+            "quality_usable": true,
+            "ph_qual": "A",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W4": {
+            "wavelength_um": 22,
+            "magnitude": 8.363,
+            "uncertainty": 0.171,
+            "flux_jy": 0.003777131428922162,
+            "flux_error_jy": 0.0005948861901400582,
+            "snr": 6.349334530749295,
+            "quality_usable": true,
+            "ph_qual": "B",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          }
+        }
+      }
     },
     {
       "id": "J025605.16-552046.2",
@@ -249,7 +705,64 @@
       "simbadName": "",
       "simbadType": "",
       "gaiaCount": 0,
-      "openalex": "success"
+      "openalex": "success",
+      "photometry": {
+        "catalogue": "AllWISE",
+        "release": "AllWISE Source Catalog (as used in E018)",
+        "magnitude_system": "Vega",
+        "source_experiment": "E018 run 51615130730",
+        "source_record_url": "https://github.com/JacksonBennett2/project-dyson/tree/experiment/018-sed-natural-source-screen/results/experiment-018/run-51615130730-20261224T153022Z",
+        "bands": {
+          "W1": {
+            "wavelength_um": 3.4,
+            "magnitude": 17.136,
+            "uncertainty": 0.085,
+            "flux_jy": 0.00004328294255541153,
+            "flux_error_jy": 0.0000033885303825062798,
+            "snr": 12.77336711480152,
+            "quality_usable": true,
+            "ph_qual": "A",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W2": {
+            "wavelength_um": 4.6,
+            "magnitude": 15.491,
+            "uncertainty": 0.074,
+            "flux_jy": 0.00010929248368188282,
+            "flux_error_jy": 0.000007448995213585072,
+            "snr": 14.672110875109858,
+            "quality_usable": true,
+            "ph_qual": "A",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W3": {
+            "wavelength_um": 12,
+            "magnitude": 10.138,
+            "uncertainty": 0.047,
+            "flux_jy": 0.0027893493616913756,
+            "flux_error_jy": 0.00012074702807640076,
+            "snr": 23.100770314002755,
+            "quality_usable": true,
+            "ph_qual": "A",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W4": {
+            "wavelength_um": 22,
+            "magnitude": 7.527,
+            "uncertainty": 0.103,
+            "flux_jy": 0.008157594186302224,
+            "flux_error_jy": 0.0007738824564446652,
+            "snr": 10.541128201535235,
+            "quality_usable": true,
+            "ph_qual": "A",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          }
+        }
+      }
     },
     {
       "id": "J030353.33-535202.0",
@@ -262,7 +775,64 @@
       "simbadName": "",
       "simbadType": "",
       "gaiaCount": 0,
-      "openalex": "success"
+      "openalex": "success",
+      "photometry": {
+        "catalogue": "AllWISE",
+        "release": "AllWISE Source Catalog (as used in E018)",
+        "magnitude_system": "Vega",
+        "source_experiment": "E018 run 51615130730",
+        "source_record_url": "https://github.com/JacksonBennett2/project-dyson/tree/experiment/018-sed-natural-source-screen/results/experiment-018/run-51615130730-20261224T153022Z",
+        "bands": {
+          "W1": {
+            "wavelength_um": 3.4,
+            "magnitude": 17.136,
+            "uncertainty": 0.087,
+            "flux_jy": 0.00004328294255541153,
+            "flux_error_jy": 0.000003468260509153486,
+            "snr": 12.479726491472752,
+            "quality_usable": true,
+            "ph_qual": "A",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W2": {
+            "wavelength_um": 4.6,
+            "magnitude": 16.673,
+            "uncertainty": 0.192,
+            "flux_jy": 0.00003679512608541814,
+            "flux_error_jy": 0.000006506796197308429,
+            "snr": 5.65487606644859,
+            "quality_usable": true,
+            "ph_qual": "B",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W3": {
+            "wavelength_um": 12,
+            "magnitude": 11.628,
+            "uncertainty": 0.144,
+            "flux_jy": 0.0007071359427284868,
+            "flux_error_jy": 0.00009378666319374173,
+            "snr": 7.5398347552647875,
+            "quality_usable": true,
+            "ph_qual": "B",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W4": {
+            "wavelength_um": 22,
+            "magnitude": 7.916,
+            "uncertainty": 0.143,
+            "flux_jy": 0.005701145131495848,
+            "flux_error_jy": 0.000750885666546897,
+            "snr": 7.592560872434473,
+            "quality_usable": true,
+            "ph_qual": "B",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          }
+        }
+      }
     },
     {
       "id": "J030550.50-532646.2",
@@ -275,7 +845,64 @@
       "simbadName": "",
       "simbadType": "",
       "gaiaCount": 0,
-      "openalex": "success"
+      "openalex": "success",
+      "photometry": {
+        "catalogue": "AllWISE",
+        "release": "AllWISE Source Catalog (as used in E018)",
+        "magnitude_system": "Vega",
+        "source_experiment": "E018 run 51615130730",
+        "source_record_url": "https://github.com/JacksonBennett2/project-dyson/tree/experiment/018-sed-natural-source-screen/results/experiment-018/run-51615130730-20261224T153022Z",
+        "bands": {
+          "W1": {
+            "wavelength_um": 3.4,
+            "magnitude": 16.617,
+            "uncertainty": 0.061,
+            "flux_jy": 0.00006980986180103229,
+            "flux_error_jy": 0.000003922132789899566,
+            "snr": 17.79895417636278,
+            "quality_usable": true,
+            "ph_qual": "A",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W2": {
+            "wavelength_um": 4.6,
+            "magnitude": 15.74,
+            "uncertainty": 0.098,
+            "flux_jy": 0.00008689410121152892,
+            "flux_error_jy": 0.00000784317763505627,
+            "snr": 11.07894086487887,
+            "quality_usable": true,
+            "ph_qual": "A",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W3": {
+            "wavelength_um": 12,
+            "magnitude": 10.981,
+            "uncertainty": 0.089,
+            "flux_jy": 0.0012832252965541693,
+            "flux_error_jy": 0.0001051885816212264,
+            "snr": 12.199283199529543,
+            "quality_usable": true,
+            "ph_qual": "A",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W4": {
+            "wavelength_um": 22,
+            "magnitude": 8.012,
+            "uncertainty": 0.15,
+            "flux_jy": 0.005218697174708255,
+            "flux_error_jy": 0.0007209896591600024,
+            "snr": 7.238241365054196,
+            "quality_usable": true,
+            "ph_qual": "B",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          }
+        }
+      }
     },
     {
       "id": "J025302.02-534356.8",
@@ -288,7 +915,64 @@
       "simbadName": "",
       "simbadType": "",
       "gaiaCount": 0,
-      "openalex": "success"
+      "openalex": "success",
+      "photometry": {
+        "catalogue": "AllWISE",
+        "release": "AllWISE Source Catalog (as used in E018)",
+        "magnitude_system": "Vega",
+        "source_experiment": "E018 run 51615130730",
+        "source_record_url": "https://github.com/JacksonBennett2/project-dyson/tree/experiment/018-sed-natural-source-screen/results/experiment-018/run-51615130730-20261224T153022Z",
+        "bands": {
+          "W1": {
+            "wavelength_um": 3.4,
+            "magnitude": 17.139,
+            "uncertainty": 0.089,
+            "flux_jy": 0.00004316351244022721,
+            "flux_error_jy": 0.000003538200706898236,
+            "snr": 12.199283199529544,
+            "quality_usable": true,
+            "ph_qual": "A",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W2": {
+            "wavelength_um": 4.6,
+            "magnitude": 16.322,
+            "uncertainty": 0.155,
+            "flux_jy": 0.00005083821523250543,
+            "flux_error_jy": 0.000007257677626024971,
+            "snr": 7.004749708116964,
+            "quality_usable": true,
+            "ph_qual": "B",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W3": {
+            "wavelength_um": 12,
+            "magnitude": 11.678,
+            "uncertainty": 0.156,
+            "flux_jy": 0.0006753095826149829,
+            "flux_error_jy": 0.00009702936535252214,
+            "snr": 6.959847466398266,
+            "quality_usable": true,
+            "ph_qual": "B",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W4": {
+            "wavelength_um": 22,
+            "magnitude": 8.347,
+            "uncertainty": 0.191,
+            "flux_jy": 0.0038332054485355725,
+            "flux_error_jy": 0.0006743279237274716,
+            "snr": 5.68448274742476,
+            "quality_usable": true,
+            "ph_qual": "B",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          }
+        }
+      }
     },
     {
       "id": "J030133.31-535831.9",
@@ -405,7 +1089,64 @@
       "simbadName": "",
       "simbadType": "",
       "gaiaCount": 1,
-      "openalex": "success"
+      "openalex": "success",
+      "photometry": {
+        "catalogue": "AllWISE",
+        "release": "AllWISE Source Catalog (as used in E018)",
+        "magnitude_system": "Vega",
+        "source_experiment": "E018 run 51615130730",
+        "source_record_url": "https://github.com/JacksonBennett2/project-dyson/tree/experiment/018-sed-natural-source-screen/results/experiment-018/run-51615130730-20261224T153022Z",
+        "bands": {
+          "W1": {
+            "wavelength_um": 3.4,
+            "magnitude": 14.896,
+            "uncertainty": 0.029,
+            "flux_jy": 0.00034065657703851376,
+            "flux_error_jy": 0.000009098932770983413,
+            "snr": 37.439179474418246,
+            "quality_usable": true,
+            "ph_qual": "A",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W2": {
+            "wavelength_um": 4.6,
+            "magnitude": 14.259,
+            "uncertainty": 0.037,
+            "flux_jy": 0.00033993062710579747,
+            "flux_error_jy": 0.000011584244080463719,
+            "snr": 29.344221750219717,
+            "quality_usable": true,
+            "ph_qual": "A",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W3": {
+            "wavelength_um": 12,
+            "magnitude": 10.708,
+            "uncertainty": 0.074,
+            "flux_jy": 0.0016500720666884662,
+            "flux_error_jy": 0.00011246316775643309,
+            "snr": 14.672110875109857,
+            "quality_usable": true,
+            "ph_qual": "A",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W4": {
+            "wavelength_um": 22,
+            "magnitude": 7.867,
+            "uncertainty": 0.143,
+            "flux_jy": 0.005964335936802661,
+            "flux_error_jy": 0.0007855499662118957,
+            "snr": 7.592560872434472,
+            "quality_usable": true,
+            "ph_qual": "B",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          }
+        }
+      }
     },
     {
       "id": "J030113.50-541240.3",
@@ -418,7 +1159,64 @@
       "simbadName": "",
       "simbadType": "",
       "gaiaCount": 1,
-      "openalex": "success"
+      "openalex": "success",
+      "photometry": {
+        "catalogue": "AllWISE",
+        "release": "AllWISE Source Catalog (as used in E018)",
+        "magnitude_system": "Vega",
+        "source_experiment": "E018 run 51615130730",
+        "source_record_url": "https://github.com/JacksonBennett2/project-dyson/tree/experiment/018-sed-natural-source-screen/results/experiment-018/run-51615130730-20261224T153022Z",
+        "bands": {
+          "W1": {
+            "wavelength_um": 3.4,
+            "magnitude": 15.148,
+            "uncertainty": 0.032,
+            "flux_jy": 0.00027009514531506145,
+            "flux_error_jy": 0.000007960538307744271,
+            "snr": 33.92925639869154,
+            "quality_usable": true,
+            "ph_qual": "A",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W2": {
+            "wavelength_um": 4.6,
+            "magnitude": 14.451,
+            "uncertainty": 0.038,
+            "flux_jy": 0.0002848329943357355,
+            "flux_error_jy": 0.000009968953542604897,
+            "snr": 28.572005388371824,
+            "quality_usable": true,
+            "ph_qual": "A",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W3": {
+            "wavelength_um": 12,
+            "magnitude": 10.891,
+            "uncertainty": 0.068,
+            "flux_jy": 0.0013941288430500587,
+            "flux_error_jy": 0.00008731472793478676,
+            "snr": 15.966708893501902,
+            "quality_usable": true,
+            "ph_qual": "A",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W4": {
+            "wavelength_um": 22,
+            "magnitude": 8.297,
+            "uncertainty": 0.18,
+            "flux_jy": 0.004013858855705848,
+            "flux_error_jy": 0.0006654421127901905,
+            "snr": 6.0318678042118306,
+            "quality_usable": true,
+            "ph_qual": "B",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          }
+        }
+      }
     },
     {
       "id": "J030456.35-543950.2",
@@ -431,7 +1229,64 @@
       "simbadName": "",
       "simbadType": "",
       "gaiaCount": 2,
-      "openalex": "success"
+      "openalex": "success",
+      "photometry": {
+        "catalogue": "AllWISE",
+        "release": "AllWISE Source Catalog (as used in E018)",
+        "magnitude_system": "Vega",
+        "source_experiment": "E018 run 51615130730",
+        "source_record_url": "https://github.com/JacksonBennett2/project-dyson/tree/experiment/018-sed-natural-source-screen/results/experiment-018/run-51615130730-20261224T153022Z",
+        "bands": {
+          "W1": {
+            "wavelength_um": 3.4,
+            "magnitude": 14.341,
+            "uncertainty": 0.026,
+            "flux_jy": 0.0005679587285046502,
+            "flux_error_jy": 0.000013600842337582862,
+            "snr": 41.7590847983896,
+            "quality_usable": true,
+            "ph_qual": "A",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W2": {
+            "wavelength_um": 4.6,
+            "magnitude": 14.194,
+            "uncertainty": 0.036,
+            "flux_jy": 0.0003609028365540014,
+            "flux_error_jy": 0.000011966536677146547,
+            "snr": 30.15933902105915,
+            "quality_usable": true,
+            "ph_qual": "A",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W3": {
+            "wavelength_um": 12,
+            "magnitude": 10.634,
+            "uncertainty": 0.078,
+            "flux_jy": 0.001766456358582715,
+            "flux_error_jy": 0.00012690338165534967,
+            "snr": 13.91969493279653,
+            "quality_usable": true,
+            "ph_qual": "A",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W4": {
+            "wavelength_um": 22,
+            "magnitude": 7.479,
+            "uncertainty": 0.102,
+            "flux_jy": 0.008526329202356044,
+            "flux_error_jy": 0.0008010100195876375,
+            "snr": 10.644472595667937,
+            "quality_usable": true,
+            "ph_qual": "A",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          }
+        }
+      }
     },
     {
       "id": "J025931.90-554447.7",
@@ -444,7 +1299,64 @@
       "simbadName": "",
       "simbadType": "",
       "gaiaCount": 1,
-      "openalex": "success"
+      "openalex": "success",
+      "photometry": {
+        "catalogue": "AllWISE",
+        "release": "AllWISE Source Catalog (as used in E018)",
+        "magnitude_system": "Vega",
+        "source_experiment": "E018 run 51615130730",
+        "source_record_url": "https://github.com/JacksonBennett2/project-dyson/tree/experiment/018-sed-natural-source-screen/results/experiment-018/run-51615130730-20261224T153022Z",
+        "bands": {
+          "W1": {
+            "wavelength_um": 3.4,
+            "magnitude": 14.595,
+            "uncertainty": 0.029,
+            "flux_jy": 0.00044948663010810873,
+            "flux_error_jy": 0.000012005782082249895,
+            "snr": 37.43917947441825,
+            "quality_usable": true,
+            "ph_qual": "A",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W2": {
+            "wavelength_um": 4.6,
+            "magnitude": 13.005,
+            "uncertainty": 0.026,
+            "flux_jy": 0.0010789226128546324,
+            "flux_error_jy": 0.000025836835698473935,
+            "snr": 41.759084798389594,
+            "quality_usable": true,
+            "ph_qual": "A",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W3": {
+            "wavelength_um": 12,
+            "magnitude": 9.455,
+            "uncertainty": 0.036,
+            "flux_jy": 0.0052324237997105815,
+            "flux_error_jy": 0.0001734926549967482,
+            "snr": 30.159339021059157,
+            "quality_usable": true,
+            "ph_qual": "A",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W4": {
+            "wavelength_um": 22,
+            "magnitude": 6.975,
+            "uncertainty": 0.081,
+            "flux_jy": 0.013563197844212728,
+            "flux_error_jy": 0.001011865516288988,
+            "snr": 13.40415067602629,
+            "quality_usable": true,
+            "ph_qual": "A",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          }
+        }
+      }
     },
     {
       "id": "J102812.68+672203.6",
@@ -457,7 +1369,64 @@
       "simbadName": "NVSS J102813+672158",
       "simbadType": "Rad",
       "gaiaCount": 0,
-      "openalex": "success"
+      "openalex": "success",
+      "photometry": {
+        "catalogue": "AllWISE",
+        "release": "AllWISE Source Catalog (as used in E018)",
+        "magnitude_system": "Vega",
+        "source_experiment": "E018 run 51615130730",
+        "source_record_url": "https://github.com/JacksonBennett2/project-dyson/tree/experiment/018-sed-natural-source-screen/results/experiment-018/run-51615130730-20261224T153022Z",
+        "bands": {
+          "W1": {
+            "wavelength_um": 3.4,
+            "magnitude": 16.575,
+            "uncertainty": 0.066,
+            "flux_jy": 0.00007256325874941289,
+            "flux_error_jy": 0.000004410993256440354,
+            "snr": 16.45054855694135,
+            "quality_usable": true,
+            "ph_qual": "A",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W2": {
+            "wavelength_um": 4.6,
+            "magnitude": 15.774,
+            "uncertainty": 0.105,
+            "flux_jy": 0.000084215163365702,
+            "flux_error_jy": 0.000008144328350336795,
+            "snr": 10.34034480722028,
+            "quality_usable": true,
+            "ph_qual": "A",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W3": {
+            "wavelength_um": 12,
+            "magnitude": 9.933,
+            "uncertainty": 0.041,
+            "flux_jy": 0.0033690147499971083,
+            "flux_error_jy": 0.00012722206751929465,
+            "snr": 26.48137084775925,
+            "quality_usable": true,
+            "ph_qual": "A",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W4": {
+            "wavelength_um": 22,
+            "magnitude": 7.367,
+            "uncertainty": 0.097,
+            "flux_jy": 0.009452835423789718,
+            "flux_error_jy": 0.0008445191678137572,
+            "snr": 11.19315675008381,
+            "quality_usable": true,
+            "ph_qual": "A",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          }
+        }
+      }
     },
     {
       "id": "J103334.07+663441.6",
@@ -470,7 +1439,64 @@
       "simbadName": "",
       "simbadType": "",
       "gaiaCount": 0,
-      "openalex": "success"
+      "openalex": "success",
+      "photometry": {
+        "catalogue": "AllWISE",
+        "release": "AllWISE Source Catalog (as used in E018)",
+        "magnitude_system": "Vega",
+        "source_experiment": "E018 run 51615130730",
+        "source_record_url": "https://github.com/JacksonBennett2/project-dyson/tree/experiment/018-sed-natural-source-screen/results/experiment-018/run-51615130730-20261224T153022Z",
+        "bands": {
+          "W1": {
+            "wavelength_um": 3.4,
+            "magnitude": 18.409,
+            "uncertainty": 0.22,
+            "flux_jy": 0.000013400369640360494,
+            "flux_error_jy": 0.0000027152832409563572,
+            "snr": 4.935164567082406,
+            "quality_usable": true,
+            "ph_qual": "B",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W2": {
+            "wavelength_um": 4.6,
+            "magnitude": 16.619,
+            "uncertainty": 0.164,
+            "flux_jy": 0.00003867143566826252,
+            "flux_error_jy": 0.000005841304196913921,
+            "snr": 6.620342711939814,
+            "quality_usable": true,
+            "ph_qual": "B",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W3": {
+            "wavelength_um": 12,
+            "magnitude": 10.846,
+            "uncertainty": 0.069,
+            "flux_jy": 0.0014531247919309974,
+            "flux_error_jy": 0.00009234804016282676,
+            "snr": 15.735307315335206,
+            "quality_usable": true,
+            "ph_qual": "A",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W4": {
+            "wavelength_um": 22,
+            "magnitude": 8.147,
+            "uncertainty": 0.158,
+            "flux_jy": 0.004608526581356003,
+            "flux_error_jy": 0.0006706483551558996,
+            "snr": 6.871748131380565,
+            "quality_usable": true,
+            "ph_qual": "B",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          }
+        }
+      }
     },
     {
       "id": "J102145.92+655749.0",
@@ -483,7 +1509,64 @@
       "simbadName": "",
       "simbadType": "",
       "gaiaCount": 0,
-      "openalex": "success"
+      "openalex": "success",
+      "photometry": {
+        "catalogue": "AllWISE",
+        "release": "AllWISE Source Catalog (as used in E018)",
+        "magnitude_system": "Vega",
+        "source_experiment": "E018 run 51615130730",
+        "source_record_url": "https://github.com/JacksonBennett2/project-dyson/tree/experiment/018-sed-natural-source-screen/results/experiment-018/run-51615130730-20261224T153022Z",
+        "bands": {
+          "W1": {
+            "wavelength_um": 3.4,
+            "magnitude": 17.044,
+            "uncertainty": 0.09,
+            "flux_jy": 0.000047110398540071605,
+            "flux_error_jy": 0.000003905125250521584,
+            "snr": 12.063735608423661,
+            "quality_usable": true,
+            "ph_qual": "A",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W2": {
+            "wavelength_um": 4.6,
+            "magnitude": 16.129,
+            "uncertainty": 0.132,
+            "flux_jy": 0.000060728184163617264,
+            "flux_error_jy": 0.000007383119651410388,
+            "snr": 8.225274278470678,
+            "quality_usable": true,
+            "ph_qual": "B",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W3": {
+            "wavelength_um": 12,
+            "magnitude": 10.97,
+            "uncertainty": 0.102,
+            "flux_jy": 0.001296292213628834,
+            "flux_error_jy": 0.00012178078359245304,
+            "snr": 10.644472595667937,
+            "quality_usable": true,
+            "ph_qual": "A",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W4": {
+            "wavelength_um": 22,
+            "magnitude": 8.003,
+            "uncertainty": 0.181,
+            "flux_jy": 0.005262136345821425,
+            "flux_error_jy": 0.0008772358096005977,
+            "snr": 5.9985425677244715,
+            "quality_usable": true,
+            "ph_qual": "B",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          }
+        }
+      }
     },
     {
       "id": "J104226.91+671817.6",
@@ -496,7 +1579,64 @@
       "simbadName": "",
       "simbadType": "",
       "gaiaCount": 0,
-      "openalex": "success"
+      "openalex": "success",
+      "photometry": {
+        "catalogue": "AllWISE",
+        "release": "AllWISE Source Catalog (as used in E018)",
+        "magnitude_system": "Vega",
+        "source_experiment": "E018 run 51615130730",
+        "source_record_url": "https://github.com/JacksonBennett2/project-dyson/tree/experiment/018-sed-natural-source-screen/results/experiment-018/run-51615130730-20261224T153022Z",
+        "bands": {
+          "W1": {
+            "wavelength_um": 3.4,
+            "magnitude": 16.553,
+            "uncertainty": 0.051,
+            "flux_jy": 0.00007404858743588803,
+            "flux_error_jy": 0.0000034782647411776958,
+            "snr": 21.288945191335873,
+            "quality_usable": true,
+            "ph_qual": "A",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W2": {
+            "wavelength_um": 4.6,
+            "magnitude": 15.994,
+            "uncertainty": 0.096,
+            "flux_jy": 0.00006876861780551603,
+            "flux_error_jy": 0.000006080470818231788,
+            "snr": 11.30975213289718,
+            "quality_usable": true,
+            "ph_qual": "A",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W3": {
+            "wavelength_um": 12,
+            "magnitude": 10.852,
+            "uncertainty": 0.07,
+            "flux_jy": 0.0014451166751932134,
+            "flux_error_jy": 0.00009317011519023633,
+            "snr": 15.510517210830422,
+            "quality_usable": true,
+            "ph_qual": "A",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W4": {
+            "wavelength_um": 22,
+            "magnitude": 7.908,
+            "uncertainty": 0.132,
+            "flux_jy": 0.005743307863722564,
+            "flux_error_jy": 0.0006982512277743055,
+            "snr": 8.225274278470676,
+            "quality_usable": true,
+            "ph_qual": "B",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          }
+        }
+      }
     },
     {
       "id": "J103412.19+665733.6",
@@ -613,7 +1753,64 @@
       "simbadName": "",
       "simbadType": "",
       "gaiaCount": 1,
-      "openalex": "success"
+      "openalex": "success",
+      "photometry": {
+        "catalogue": "AllWISE",
+        "release": "AllWISE Source Catalog (as used in E018)",
+        "magnitude_system": "Vega",
+        "source_experiment": "E018 run 51615130730",
+        "source_record_url": "https://github.com/JacksonBennett2/project-dyson/tree/experiment/018-sed-natural-source-screen/results/experiment-018/run-51615130730-20261224T153022Z",
+        "bands": {
+          "W1": {
+            "wavelength_um": 3.4,
+            "magnitude": 15.709,
+            "uncertainty": 0.039,
+            "flux_jy": 0.00016110787829332356,
+            "flux_error_jy": 0.000005787047743184852,
+            "snr": 27.83938986559306,
+            "quality_usable": true,
+            "ph_qual": "A",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W2": {
+            "wavelength_um": 4.6,
+            "magnitude": 14.188,
+            "uncertainty": 0.036,
+            "flux_jy": 0.00036290278029261716,
+            "flux_error_jy": 0.000012032849262353382,
+            "snr": 30.15933902105915,
+            "quality_usable": true,
+            "ph_qual": "A",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W3": {
+            "wavelength_um": 12,
+            "magnitude": 10.871,
+            "uncertainty": 0.084,
+            "flux_jy": 0.0014200476333686364,
+            "flux_error_jy": 0.00010986462520105285,
+            "snr": 12.925431009025349,
+            "quality_usable": true,
+            "ph_qual": "A",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W4": {
+            "wavelength_um": 22,
+            "magnitude": 8.178,
+            "uncertainty": 0.187,
+            "flux_jy": 0.0044788044061358665,
+            "flux_error_jy": 0.0007713995538483364,
+            "snr": 5.806075961273419,
+            "quality_usable": true,
+            "ph_qual": "B",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          }
+        }
+      }
     },
     {
       "id": "J103819.74+672702.2",
@@ -626,7 +1823,64 @@
       "simbadName": "",
       "simbadType": "",
       "gaiaCount": 1,
-      "openalex": "success"
+      "openalex": "success",
+      "photometry": {
+        "catalogue": "AllWISE",
+        "release": "AllWISE Source Catalog (as used in E018)",
+        "magnitude_system": "Vega",
+        "source_experiment": "E018 run 51615130730",
+        "source_record_url": "https://github.com/JacksonBennett2/project-dyson/tree/experiment/018-sed-natural-source-screen/results/experiment-018/run-51615130730-20261224T153022Z",
+        "bands": {
+          "W1": {
+            "wavelength_um": 3.4,
+            "magnitude": 14.139,
+            "uncertainty": 0.025,
+            "flux_jy": 0.0006840955702922671,
+            "flux_error_jy": 0.00001575188262338235,
+            "snr": 43.429448190325175,
+            "quality_usable": true,
+            "ph_qual": "A",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W2": {
+            "wavelength_um": 4.6,
+            "magnitude": 13.66,
+            "uncertainty": 0.028,
+            "flux_jy": 0.0005901878919587571,
+            "flux_error_jy": 0.000015220327831405926,
+            "snr": 38.77629302707605,
+            "quality_usable": true,
+            "ph_qual": "A",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W3": {
+            "wavelength_um": 12,
+            "magnitude": 10.348,
+            "uncertainty": 0.052,
+            "flux_jy": 0.0022988091250570487,
+            "flux_error_jy": 0.00011009863535829695,
+            "snr": 20.879542399194797,
+            "quality_usable": true,
+            "ph_qual": "A",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W4": {
+            "wavelength_um": 22,
+            "magnitude": 8.566,
+            "uncertainty": 0.217,
+            "flux_jy": 0.0031330122775513687,
+            "flux_error_jy": 0.0006261775754084767,
+            "snr": 5.003392648654975,
+            "quality_usable": true,
+            "ph_qual": "B",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          }
+        }
+      }
     },
     {
       "id": "J101915.65+653928.3",
@@ -639,7 +1893,64 @@
       "simbadName": "SDSS J101915.66+653928.3",
       "simbadType": "G",
       "gaiaCount": 1,
-      "openalex": "success"
+      "openalex": "success",
+      "photometry": {
+        "catalogue": "AllWISE",
+        "release": "AllWISE Source Catalog (as used in E018)",
+        "magnitude_system": "Vega",
+        "source_experiment": "E018 run 51615130730",
+        "source_record_url": "https://github.com/JacksonBennett2/project-dyson/tree/experiment/018-sed-natural-source-screen/results/experiment-018/run-51615130730-20261224T153022Z",
+        "bands": {
+          "W1": {
+            "wavelength_um": 3.4,
+            "magnitude": 14.273,
+            "uncertainty": 0.026,
+            "flux_jy": 0.0006046677112415161,
+            "flux_error_jy": 0.000014479908124443248,
+            "snr": 41.7590847983896,
+            "quality_usable": true,
+            "ph_qual": "A",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W2": {
+            "wavelength_um": 4.6,
+            "magnitude": 13.8,
+            "uncertainty": 0.031,
+            "flux_jy": 0.0005187884461927006,
+            "flux_error_jy": 0.000014812476328498615,
+            "snr": 35.02374854058482,
+            "quality_usable": true,
+            "ph_qual": "A",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W3": {
+            "wavelength_um": 12,
+            "magnitude": 10.497,
+            "uncertainty": 0.064,
+            "flux_jy": 0.0020040239727241536,
+            "flux_error_jy": 0.00011812955457529199,
+            "snr": 16.96462819934577,
+            "quality_usable": true,
+            "ph_qual": "A",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W4": {
+            "wavelength_um": 22,
+            "magnitude": 8.025,
+            "uncertainty": 0.168,
+            "flux_jy": 0.005156584000567571,
+            "flux_error_jy": 0.0007978974158721545,
+            "snr": 6.462715504512675,
+            "quality_usable": true,
+            "ph_qual": "B",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          }
+        }
+      }
     },
     {
       "id": "J103038.09+653252.1",
@@ -652,7 +1963,64 @@
       "simbadName": "",
       "simbadType": "",
       "gaiaCount": 1,
-      "openalex": "success"
+      "openalex": "success",
+      "photometry": {
+        "catalogue": "AllWISE",
+        "release": "AllWISE Source Catalog (as used in E018)",
+        "magnitude_system": "Vega",
+        "source_experiment": "E018 run 51615130730",
+        "source_record_url": "https://github.com/JacksonBennett2/project-dyson/tree/experiment/018-sed-natural-source-screen/results/experiment-018/run-51615130730-20261224T153022Z",
+        "bands": {
+          "W1": {
+            "wavelength_um": 3.4,
+            "magnitude": 14.295,
+            "uncertainty": 0.025,
+            "flux_jy": 0.000592538779031027,
+            "flux_error_jy": 0.000013643709596177358,
+            "snr": 43.429448190325175,
+            "quality_usable": true,
+            "ph_qual": "A",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W2": {
+            "wavelength_um": 4.6,
+            "magnitude": 13.111,
+            "uncertainty": 0.024,
+            "flux_jy": 0.000978566390281618,
+            "flux_error_jy": 0.000021631030874567493,
+            "snr": 45.23900853158872,
+            "quality_usable": true,
+            "ph_qual": "A",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W3": {
+            "wavelength_um": 12,
+            "magnitude": 9.782,
+            "uncertainty": 0.035,
+            "flux_jy": 0.0038717108218454537,
+            "flux_error_jy": 0.00012480921071871098,
+            "snr": 31.021034421660833,
+            "quality_usable": true,
+            "ph_qual": "A",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          },
+          "W4": {
+            "wavelength_um": 22,
+            "magnitude": 7.16,
+            "uncertainty": 0.072,
+            "flux_jy": 0.011438316168458078,
+            "flux_error_jy": 0.0007585256533951971,
+            "snr": 15.079669510529575,
+            "quality_usable": true,
+            "ph_qual": "A",
+            "cc_flags": "0",
+            "origin": "AllWISE"
+          }
+        }
+      }
     }
   ]
 }
