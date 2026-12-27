@@ -58,6 +58,6 @@ The observatory is a research and education interface, not a claim that any cand
 - [x] Initial source detail view exposes available catalogue fields, snapshot provenance, and scientific caveats without overstating associations.
 - [x] Initial experiment archive lists the reviewed E019 public record.
 - [x] Dashboard snapshot schema is versioned and a validation workflow checks it on pull requests.
-- [x] Object dossier supports provenance-aware WISE W1–W4 photometry fields, uncertainties, SNR, quality flags, and contamination flags; actual measurements await verified catalogue extraction.
+- [x] Object dossier displays verified WISE W1–W4 magnitudes, uncertainties, fluxes, SNR, quality flags, and contamination flags for 24 of 48 audited sources; the remaining records remain explicitly incomplete.\n- [x] Object dossier includes logarithmic infrared flux-versus-wavelength plots with measurement uncertainty bars and clear non-model-fit caveats.
 - [ ] Public/private data boundary is documented and tested.
 - [ ] Accessibility and mobile performance checks pass.
