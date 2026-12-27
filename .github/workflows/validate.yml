@@ -30,6 +30,17 @@ jobs:
           Path("/tmp/observatory.mjs").write_text(match.group(1), encoding="utf-8")
           PY
           node --check /tmp/observatory.mjs
+      - name: Check object record JavaScript syntax
+        run: |
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          html = Path("source/index.html").read_text(encoding="utf-8")
+          scripts = re.findall(r'<script>(.*?)</script>', html, re.S)
+          assert scripts, "object record script not found"
+          Path("/tmp/object-record.js").write_text("\n".join(scripts), encoding="utf-8")
+          PY
+          node --check /tmp/object-record.js
       - name: Check public pages exist
         run: |
           test -s index.html
