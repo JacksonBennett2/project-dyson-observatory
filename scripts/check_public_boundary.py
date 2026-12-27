@@ -16,6 +16,7 @@ PUBLIC_PATHS = {
     "data/dashboard.json",
     "docs/PUBLIC_DATA_MODEL.md",
     "docs/PUBLIC_RELEASE_POLICY.md",
+    "docs/RELEASE_CHECKLIST.md",
     "docs/ROADMAP.md",
     "index.html",
     "methodology/index.html",
