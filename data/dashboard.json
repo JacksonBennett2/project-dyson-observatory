@@ -21,13 +21,16 @@
     "openalex_literature_records": 98,
     "alternate_identifier_queries": 75,
     "alternate_identifier_queries_with_records": 20,
-    "unverified_source_work_pairs": 98
+    "unverified_source_work_pairs": 98,
+    "sources_with_wise_w1_w4_photometry": 24,
+    "sources_without_public_wise_w1_w4_photometry": 24
   },
   "notes": [
     "Catalog proximity is not proof of physical association.",
     "All 98 deduplicated source/work pairs are unverified literature leads requiring human relevance review.",
     "OpenAlex is not a complete astronomy literature index; zero results do not prove no literature exists.",
-    "No candidate has been promoted or classified as artificial."
+    "No candidate has been promoted or classified as artificial.",
+    "WISE W1-W4 magnitudes, uncertainties, nominal Jy fluxes, propagated flux errors, derived flux/error SNR, ph_qual and cc_flags are populated for 24 of 48 audited sources from E018 run 51615130730. Remaining 24 records have no imported four-band photometry in this public snapshot; missing values are not inferred."
   ],
   "sources": [
     {
