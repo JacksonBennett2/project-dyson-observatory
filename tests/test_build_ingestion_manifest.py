@@ -10,6 +10,7 @@ def preview():
         "catalogue": "Gaia DR3",
         "archive": "ESA Gaia Archive",
         "tap_endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+        "retrieval_started_at_utc": "2026-12-27T00:00:00Z",
         "retrieved_at_utc": "2026-12-27T00:00:10Z",
         "query": {
             "coordinate_system": "ICRS",
@@ -41,6 +42,8 @@ class BuildIngestionManifestTests(unittest.TestCase):
         self.assertEqual(manifest["source"]["catalogue"], "Gaia DR3")
         self.assertEqual(manifest["query"]["coordinate_system"], "ICRS")
         self.assertEqual(manifest["retrieval"]["code_commit"], "abc123")
+        self.assertEqual(manifest["retrieval"]["started_at_utc"], "2026-12-27T00:00:00Z")
+        self.assertEqual(manifest["retrieval"]["completed_at_utc"], "2026-12-27T00:00:10Z")
         self.assertEqual(manifest["result"]["row_count"], 2)
         self.assertEqual(manifest["result"]["integrity_state"], "passed")
         self.assertEqual(manifest["result"]["null_summary"]["parallax_mas"], 0.5)
