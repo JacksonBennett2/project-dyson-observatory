@@ -6,7 +6,6 @@ import argparse
 import hashlib
 import json
 import os
-import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -68,7 +67,7 @@ def build_manifest(preview: dict, audit: dict, payload_bytes: bytes, code_commit
             "query_sha256": query_hash
         },
         "retrieval": {
-            "started_at_utc": retrieval_time,
+            "started_at_utc": preview.get("retrieval_started_at_utc", retrieval_time),
             "completed_at_utc": retrieval_time,
             "adapter_version": "0.1.0",
             "code_commit": code_commit,
