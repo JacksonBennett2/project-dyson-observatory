@@ -29,9 +29,11 @@ PUBLIC_PATHS = {
     "scripts/check_accessibility.py",
     "scripts/check_public_boundary.py",
     "scripts/gaia_dr3_preview.py",
+    "scripts/gaia_dr3_preview_audit.py",
     "scripts/validate_snapshot.py",
     "source/index.html",
     "tests/test_gaia_dr3_preview.py",
+    "tests/test_gaia_dr3_preview_audit.py",
 }
 ERRORS = []
 
@@ -54,16 +56,16 @@ for path in sorted(PUBLIC_PATHS - tracked):
 
 private_slug = "project" + "-" + "dyson"
 private_url = re.compile(
-    r"https?://github\.com/JacksonBennett2/" + re.escape(private_slug) + r"(?:/|$)",
+    r"https?://github\\.com/JacksonBennett2/" + re.escape(private_slug) + r"(?:/|$)",
     re.IGNORECASE,
 )
 credential_patterns = [
     re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"),
-    re.compile(r"\bAKIA[0-9A-Z]{16}\b"),
-    re.compile(r"\bgh[pousr]_[A-Za-z0-9]{20,}\b"),
-    re.compile(r"\bgithub_pat_[A-Za-z0-9_]{20,}\b"),
-    re.compile(r"\bsk-[A-Za-z0-9_-]{20,}\b"),
-    re.compile(r"(?i)\b(?:password|passwd|client_secret|access_token|api_key)\s*[:=]\s*['\"][^'\"\s]{8,}"),
+    re.compile(r"\\bAKIA[0-9A-Z]{16}\\b"),
+    re.compile(r"\\bgh[pousr]_[A-Za-z0-9]{20,}\\b"),
+    re.compile(r"\\bgithub_pat_[A-Za-z0-9_]{20,}\\b"),
+    re.compile(r"\\bsk-[A-Za-z0-9_-]{20,}\\b"),
+    re.compile(r"(?i)\\b(?:password|passwd|client_secret|access_token|api_key)\\s*[:=]\\s*['\\"][^'\\\"\\s]{8,}"),
 ]
 internal_run_ids = {"516151" + "30730", "520891" + "53535"}
 
