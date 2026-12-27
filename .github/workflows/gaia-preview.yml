@@ -1,0 +1,72 @@
+name: Gaia DR3 bounded preview
+on:
+  workflow_dispatch:
+    inputs:
+      ra:
+        description: "ICRS right ascension in degrees"
+        required: true
+        default: "180"
+        type: string
+      dec:
+        description: "ICRS declination in degrees"
+        required: true
+        default: "0"
+        type: string
+      radius:
+        description: "Cone radius in degrees (maximum 5)"
+        required: true
+        default: "0.25"
+        type: string
+      limit:
+        description: "Maximum returned rows (maximum 1000)"
+        required: true
+        default: "250"
+        type: string
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout selected branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run bounded Gaia DR3 preview
+        env:
+          GAIA_RA: ${{ inputs.ra }}
+          GAIA_DEC: ${{ inputs.dec }}
+          GAIA_RADIUS: ${{ inputs.radius }}
+          GAIA_LIMIT: ${{ inputs.limit }}
+        run: |
+          python scripts/gaia_dr3_preview.py \
+            --ra "$GAIA_RA" \
+            --dec "$GAIA_DEC" \
+            --radius "$GAIA_RADIUS" \
+            --limit "$GAIA_LIMIT" \
+            --fetch \
+            --output gaia-dr3-preview.json
+      - name: Summarize preview metadata
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          payload = json.loads(Path("gaia-dr3-preview.json").read_text(encoding="utf-8"))
+          print("Dataset state:", payload["dataset_state"])
+          print("Catalogue:", payload["catalogue"])
+          print("Retrieved UTC:", payload["retrieved_at_utc"])
+          print("Rows:", payload["returned_rows"])
+          print("Distance policy:", payload["distance_policy"])
+          assert payload["dataset_state"] == "unreviewed_preview_not_for_publication"
+          assert all(row["distance_pc"] is None for row in payload["records"])
+          PY
+      - name: Upload temporary preview artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: gaia-dr3-unreviewed-preview
+          path: gaia-dr3-preview.json
+          if-no-files-found: error
+          retention-days: 7

@@ -1,0 +1,82 @@
+name: Validate public observatory
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test bounded Gaia DR3 preview adapter (offline)
+        run: |
+          python -m unittest discover -s tests -v
+          python scripts/gaia_dr3_preview.py --ra 180 --dec 0 --radius 0.25 --limit 250
+      - name: Validate public snapshot
+        run: python scripts/validate_snapshot.py data/dashboard.json
+      - name: Check public/private publication boundary
+        run: python scripts/check_public_boundary.py
+      - name: Check accessibility and mobile readiness
+        run: python scripts/check_accessibility.py
+      - name: Check embedded JavaScript syntax
+        run: |
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          html = Path("index.html").read_text(encoding="utf-8")
+          match = re.search(r'<script type="module">(.*?)</script>', html, re.S)
+          assert match, "module script not found"
+          Path("/tmp/observatory.mjs").write_text(match.group(1), encoding="utf-8")
+          PY
+          node --check /tmp/observatory.mjs
+      - name: Check object record JavaScript syntax
+        run: |
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          html = Path("source/index.html").read_text(encoding="utf-8")
+          scripts = re.findall(r'<script>(.*?)</script>', html, re.S)
+          assert scripts, "object record script not found"
+          Path("/tmp/object-record.js").write_text("\n".join(scripts), encoding="utf-8")
+          PY
+          node --check /tmp/object-record.js
+      - name: Check comparison lab JavaScript syntax
+        run: |
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          html = Path("compare/index.html").read_text(encoding="utf-8")
+          scripts = re.findall(r'<script>(.*?)</script>', html, re.S)
+          assert scripts, "comparison lab script not found"
+          Path("/tmp/comparison-lab.js").write_text("\n".join(scripts), encoding="utf-8")
+          PY
+          node --check /tmp/comparison-lab.js
+      - name: Validate object registry schema JSON
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          schema = json.loads(Path("schemas/object-registry-v1.schema.json").read_text(encoding="utf-8"))
+          assert schema.get("$schema", "").endswith("2020-12/schema")
+          assert "project_object_id" in schema.get("required", [])
+          assert "identity" in schema.get("required", [])
+          assert "record_state" in schema.get("required", [])
+          print("Object registry schema JSON and required identity contract are valid.")
+          PY
+      - name: Check public pages exist
+        run: |
+          test -s index.html
+          test -s research/index.html
+          test -s source/index.html
+          test -s compare/index.html
+          test -s methodology/index.html
+          test -s schemas/dashboard-v1.schema.json
