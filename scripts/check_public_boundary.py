@@ -38,6 +38,7 @@ PUBLIC_PATHS = {
     "scripts/gaia_dr3_preview_audit.py",
     "scripts/validate_snapshot.py",
     "source/index.html",
+    "universe/index.html",
     "tests/test_gaia_dr3_preview.py",
     "tests/test_gaia_dr3_preview_audit.py",
     "tests/test_build_ingestion_manifest.py",
