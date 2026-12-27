@@ -48,7 +48,7 @@ A persistent registry should separate object identity from observations and rese
 
 A machine-readable starting contract lives in `schemas/object-registry-v1.schema.json`.
 
-## Data ingestion architecture (future phase)
+## Data ingestion architecture and first adapter
 
 Build adapters around standards rather than one-off page scraping:
 
@@ -60,6 +60,14 @@ Build adapters around standards rather than one-off page scraping:
 - **NED:** extragalactic object context.
 
 Every adapter should emit the same normalized registry/observation format and preserve the original query, archive release, retrieval timestamp, source record, and transformation version. Prefer public TAP/ADQL or documented APIs. Use bounded retries, caching, rate limits, and incremental sync. No paid services or compute are assumed.
+
+### Gaia DR3 preview adapter (engineering prototype)
+
+A first, deliberately bounded ESA Gaia Archive TAP adapter is implemented in `scripts/gaia_dr3_preview.py`. It supports an ICRS cone query against `gaiadr3.gaia_source`, retaining source ID, coordinates, parallax and uncertainty, proper motions, radial velocity, G magnitude, RUWE, astrometric-solution type, and visibility-period count. The query is capped at a 5-degree radius and 1,000 rows, uses a 30-second timeout, and retries transient request failures at most twice.
+
+The adapter is dry-run by default; an operator must explicitly pass `--fetch` before it contacts the archive. It writes only a local file marked `unreviewed_preview_not_for_publication`. CI tests the query bounds and normalization offline; CI does not contact Gaia. See `docs/GAIA_DR3_PREVIEW_ADAPTER.md` for use and interpretation limits.
+
+**Important:** this is not yet a production ingestion pipeline and has not created a public Gaia layer. It does not calculate distances from inverse parallax, apply a scientific quality cut, modify the public dashboard, or promote research candidates. A distance-aware 3D layer still requires a separately reviewed uncertainty-aware distance method, validation, scientific QC, and publication approval.
 
 ## Rendering and performance
 
