@@ -15,3 +15,10 @@ The current literature inventory contains 98 deduplicated source/work pairs from
 The dashboard renders the reviewed `data/dashboard.json` source coordinates as points on an interactive celestial sphere. Visitors can drag to rotate, pinch or scroll to zoom, and select a point to inspect its catalog context. This is a directional sky sphere, not a distance-scaled 3D map: right ascension and declination specify direction, and no physical distance is inferred.
 
 The map is data-driven. When a new reviewed and publication-approved snapshot replaces `data/dashboard.json`, the website deployment workflow runs on the resulting push and the 3D explorer redraws from the updated source list. Experimental outputs must not be copied here automatically before scientific QC and the required publication approval. Only public-safe summaries and source records belong in this repository.
+
+## Observatory interface and 3D visualization
+The public site uses a responsive research-console layout and a WebGL celestial sphere rendered with Three.js. The initial camera is centered on the current E019 sample field. The highlighted markers are plotted from the reviewed WISE right ascension and declination values; amber denotes the infrared-selected sample and cyan denotes comparison sources.
+
+The distant starfield and diffuse galactic haze are procedural visual context only. They are not real star-catalogue records, survey measurements, or evidence. The celestial sphere represents sky direction, not physical distance. Future distance-aware views require validated distance measurements and a separately documented coordinate model.
+
+The 3D scene and catalogue table are data-driven from `data/dashboard.json`. New reviewed and publication-approved snapshots can update the displayed source population through the existing GitHub Pages deployment workflow. Research outputs are not automatically copied to this public repository before scientific QC and the required publication approval.
