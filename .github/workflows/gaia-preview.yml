@@ -42,31 +42,40 @@ jobs:
           GAIA_RADIUS: ${{ inputs.radius }}
           GAIA_LIMIT: ${{ inputs.limit }}
         run: |
-          python scripts/gaia_dr3_preview.py \
-            --ra "$GAIA_RA" \
-            --dec "$GAIA_DEC" \
-            --radius "$GAIA_RADIUS" \
-            --limit "$GAIA_LIMIT" \
-            --fetch \
+          python scripts/gaia_dr3_preview.py \\
+            --ra "$GAIA_RA" \\
+            --dec "$GAIA_DEC" \\
+            --radius "$GAIA_RADIUS" \\
+            --limit "$GAIA_LIMIT" \\
+            --fetch \\
             --output gaia-dr3-preview.json
+      - name: Audit preview integrity (no scientific cuts)
+        run: |
+          python scripts/gaia_dr3_preview_audit.py gaia-dr3-preview.json --report gaia-preview-audit.json
       - name: Summarize preview metadata
         run: |
           python - <<'PY'
           import json
           from pathlib import Path
           payload = json.loads(Path("gaia-dr3-preview.json").read_text(encoding="utf-8"))
+          audit = json.loads(Path("gaia-preview-audit.json").read_text(encoding="utf-8"))
           print("Dataset state:", payload["dataset_state"])
           print("Catalogue:", payload["catalogue"])
           print("Retrieved UTC:", payload["retrieved_at_utc"])
           print("Rows:", payload["returned_rows"])
-          print("Distance policy:", payload["distance_policy"])
+          print("Integrity audit:", audit["status"])
+          print("Unique source IDs:", audit["unique_source_ids"])
+          print("Null rates:", audit["null_rates"])
+          assert audit["status"] == "pass"
           assert payload["dataset_state"] == "unreviewed_preview_not_for_publication"
           assert all(row["distance_pc"] is None for row in payload["records"])
           PY
-      - name: Upload temporary preview artifact
+      - name: Upload temporary preview and audit artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: gaia-dr3-unreviewed-preview
-          path: gaia-dr3-preview.json
+          name: gaia-dr3-unreviewed-preview-and-audit
+          path: |
+            gaia-dr3-preview.json
+            gaia-preview-audit.json
           if-no-files-found: error
           retention-days: 7
