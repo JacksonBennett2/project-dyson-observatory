@@ -72,6 +72,20 @@ jobs:
           assert "record_state" in schema.get("required", [])
           print("Object registry schema JSON and required identity contract are valid.")
           PY
+      - name: Validate ingestion manifest schema contract
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          schema = json.loads(Path("schemas/ingestion-manifest-v1.schema.json").read_text(encoding="utf-8"))
+          assert schema.get("$schema", "").endswith("2020-12/schema")
+          assert schema.get("additionalProperties") is False
+          assert schema.get("properties", {}).get("review", {}).get("properties", {}).get("publication_approved", {}).get("const") is False
+          assert "source" in schema.get("required", [])
+          assert "retrieval" in schema.get("required", [])
+          assert "result" in schema.get("required", [])
+          print("Ingestion manifest schema and publication safeguard are valid.")
+          PY
       - name: Check public pages exist
         run: |
           test -s index.html
@@ -80,3 +94,4 @@ jobs:
           test -s compare/index.html
           test -s methodology/index.html
           test -s schemas/dashboard-v1.schema.json
+          test -s schemas/ingestion-manifest-v1.schema.json
