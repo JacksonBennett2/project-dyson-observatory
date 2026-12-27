@@ -51,7 +51,7 @@ button[aria-pressed=true]{border-color:var(--cyan);color:#dffaff;background:#174
  const setState=t=>state.textContent=t;
  try{
   await A.init;
-  aladin=A.aladin('#aladin-lite-div',{survey:'P/DSS2/color',target:'galactic center',fov:180,projection:'AIT',cooFrame:'equatorial',showCooGridControl:true,showCooGrid:true,showReticle:true,showFullscreenControl:true,showLayersControl:true,showGotoControl:true,showShareControl:true});
+  aladin=A.aladin('#aladin-lite-div',{survey:'P/DSS2/color',target:'galactic center',fov:180,projection:'AIT',cooFrame:'equatorial',showCooGridControl:true,showCooGrid:false,showReticle:true,showFullscreenControl:true,showLayersControl:true,showGotoControl:true,showShareControl:true});
   gaia=A.catalogHiPS('https://hipscat.cds.unistra.fr/HiPSCatService/I/355/gaiadr3',{name:'Gaia DR3',color:'#ffd078',sourceSize:7,onClick:'showTable'});
   aladin.addCatalog(gaia);
   setState('Survey imagery + Gaia DR3 catalogue connected');
