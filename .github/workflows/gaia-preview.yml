@@ -52,6 +52,24 @@ jobs:
       - name: Audit preview integrity (no scientific cuts)
         run: |
           python scripts/gaia_dr3_preview_audit.py gaia-dr3-preview.json --report gaia-preview-audit.json
+      - name: Build reproducibility manifest
+        run: |
+          python scripts/build_ingestion_manifest.py gaia-dr3-preview.json gaia-preview-audit.json --output gaia-ingestion-manifest.json
+      - name: Validate manifest publication safeguards
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          manifest = json.loads(Path("gaia-ingestion-manifest.json").read_text(encoding="utf-8"))
+          assert manifest["manifest_version"] == 1
+          assert manifest["review"]["scientific_review_state"] == "unreviewed"
+          assert manifest["review"]["publication_approved"] is False
+          assert manifest["processing"]["distance_inference_performed"] is False
+          assert manifest["result"]["integrity_state"] == "passed"
+          assert len(manifest["query"]["query_sha256"]) == 64
+          assert len(manifest["result"]["payload_sha256"]) == 64
+          print("Manifest provenance and publication safeguards validated.")
+          PY
       - name: Summarize preview metadata
         run: |
           python - <<'PY'
@@ -73,9 +91,10 @@ jobs:
       - name: Upload temporary preview and audit artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: gaia-dr3-unreviewed-preview-and-audit
+          name: gaia-dr3-unreviewed-preview-audit-and-manifest
           path: |
             gaia-dr3-preview.json
             gaia-preview-audit.json
+            gaia-ingestion-manifest.json
           if-no-files-found: error
           retention-days: 7
