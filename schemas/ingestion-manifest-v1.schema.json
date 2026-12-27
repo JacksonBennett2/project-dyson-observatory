@@ -1,0 +1,284 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://project-dyson-observatory.github.io/schemas/ingestion-manifest-v1.schema.json",
+  "title": "Project Dyson Catalogue Ingestion Manifest v1",
+  "description": "Reproducibility and provenance record for a bounded catalogue ingestion batch. It does not authorize public release.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "manifest_version",
+    "batch_id",
+    "source",
+    "query",
+    "retrieval",
+    "processing",
+    "result",
+    "review"
+  ],
+  "properties": {
+    "manifest_version": {
+      "const": 1
+    },
+    "batch_id": {
+      "type": "string",
+      "pattern": "^PDI-[A-Z0-9-]+$"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "archive",
+        "catalogue",
+        "release",
+        "endpoint"
+      ],
+      "properties": {
+        "archive": {
+          "type": "string",
+          "minLength": 1
+        },
+        "catalogue": {
+          "type": "string",
+          "minLength": 1
+        },
+        "release": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "endpoint": {
+          "type": "string",
+          "format": "uri"
+        },
+        "data_license": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "documentation_uri": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        }
+      }
+    },
+    "query": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "interface",
+        "coordinate_system",
+        "parameters",
+        "query_sha256"
+      ],
+      "properties": {
+        "interface": {
+          "type": "string",
+          "enum": [
+            "TAP/ADQL",
+            "REST",
+            "file_import",
+            "other"
+          ]
+        },
+        "coordinate_system": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "parameters": {
+          "type": "object"
+        },
+        "query_text": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "query_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "retrieval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "started_at_utc",
+        "completed_at_utc",
+        "adapter_version",
+        "code_commit",
+        "cache_policy"
+      ],
+      "properties": {
+        "started_at_utc": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "completed_at_utc": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "adapter_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "code_commit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "cache_policy": {
+          "type": "string",
+          "enum": [
+            "cache_first",
+            "refresh",
+            "no_cache",
+            "not_applicable"
+          ]
+        },
+        "cache_key": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "response_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "processing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "normalization_version",
+        "transformations",
+        "distance_inference_performed",
+        "scientific_selection_cuts_applied"
+      ],
+      "properties": {
+        "normalization_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "transformations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "distance_inference_performed": {
+          "type": "boolean"
+        },
+        "scientific_selection_cuts_applied": {
+          "type": "boolean"
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "row_count",
+        "unique_object_count",
+        "payload_sha256",
+        "integrity_state",
+        "artifact_uri"
+      ],
+      "properties": {
+        "row_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unique_object_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "payload_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "integrity_state": {
+          "type": "string",
+          "enum": [
+            "not_checked",
+            "passed",
+            "failed",
+            "quarantined"
+          ]
+        },
+        "artifact_uri": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "null_summary": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scientific_review_state",
+        "publication_approved"
+      ],
+      "properties": {
+        "scientific_review_state": {
+          "type": "string",
+          "enum": [
+            "unreviewed",
+            "in_review",
+            "reviewed",
+            "rejected"
+          ]
+        },
+        "reviewed_by": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reviewed_at_utc": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "publication_approved": {
+          "const": false
+        },
+        "review_note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}
