@@ -5,11 +5,10 @@
   "state": {
     "phase": "E019 — Natural-source identification + literature discovery",
     "current_experiment": "E019 alternate-identifier literature discovery",
-    "run_id": "E019",
     "run_status": "completed",
-    "run_url": "./research/",
+    "run_url": "https://github.com/JacksonBennett2/project-dyson-observatory/tree/feature/observatory-foundation/research",
     "last_completed": "E019 alternate-identifier literature discovery",
-    "last_completed_url": "./research/",
+    "last_completed_url": "https://github.com/JacksonBennett2/project-dyson-observatory/tree/feature/observatory-foundation/research",
     "last_completed_summary": "75/75 identifier searches succeeded; 20 searches returned records, producing 98 deduplicated source/work pairs for human review. All are unverified leads.",
     "next_update": "A new reviewed snapshot will be published after a later approved research milestone."
   },
