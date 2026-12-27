@@ -41,6 +41,17 @@ jobs:
           Path("/tmp/object-record.js").write_text("\n".join(scripts), encoding="utf-8")
           PY
           node --check /tmp/object-record.js
+      - name: Check comparison lab JavaScript syntax
+        run: |
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          html = Path("compare/index.html").read_text(encoding="utf-8")
+          scripts = re.findall(r'<script>(.*?)</script>', html, re.S)
+          assert scripts, "comparison lab script not found"
+          Path("/tmp/comparison-lab.js").write_text("\n".join(scripts), encoding="utf-8")
+          PY
+          node --check /tmp/comparison-lab.js
       - name: Check public pages exist
         run: |
           test -s index.html
