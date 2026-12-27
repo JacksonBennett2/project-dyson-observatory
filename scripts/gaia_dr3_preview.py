@@ -140,14 +140,17 @@ def main() -> int:
             print("DRY RUN — no network request made.")
             print(adql)
             return 0
+        retrieval_started_at = datetime.now(timezone.utc).isoformat()
         rows = fetch_json(adql)
+        retrieval_completed_at = datetime.now(timezone.utc).isoformat()
         records = [normalize_record(row) for row in rows]
         payload = {
             "dataset_state": "unreviewed_preview_not_for_publication",
             "catalogue": RELEASE,
             "archive": "ESA Gaia Archive",
             "tap_endpoint": TAP_SYNC,
-            "retrieved_at_utc": datetime.now(timezone.utc).isoformat(),
+            "retrieval_started_at_utc": retrieval_started_at,
+            "retrieved_at_utc": retrieval_completed_at,
             "query": {
                 "adql": adql,
                 "coordinate_system": "ICRS",
