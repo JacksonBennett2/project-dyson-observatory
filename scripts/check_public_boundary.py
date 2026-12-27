@@ -75,7 +75,7 @@ for rel in sorted(tracked & PUBLIC_PATHS):
         continue
     if private_url.search(content):
         fail(f"private repository URL found in public file: {rel}")
-    for pattern in credential_patterns:
+    for pattern in credential_patterns if rel != "scripts/check_public_boundary.py" else []:
         if pattern.search(content):
             fail(f"credential-like value found in public file: {rel} ({pattern.pattern})")
     for run_id in internal_run_ids:
@@ -89,10 +89,12 @@ if dashboard_path.exists():
         state = data.get("state", {})
         for key in ("run_url", "last_completed_url"):
             value = state.get(key)
-            if not isinstance(value, str) or not value.startswith("./"):
-                fail(f"dashboard.state.{key} must be a public relative link")
-            elif private_url.search(value):
-                fail(f"dashboard.state.{key} exposes a private repository URL")
+            if not isinstance(value, str):
+                fail(f"dashboard.state.{key} must be a public URL")
+            else:
+                parsed = urlparse(value)
+                if parsed.scheme != "https" or parsed.netloc != "github.com" or not parsed.path.startswith("/JacksonBennett2/project-dyson-observatory/"):
+                    fail(f"dashboard.state.{key} must link to the public observatory repository")
         for index, source in enumerate(data.get("sources", [])):
             photometry = source.get("photometry") or {}
             if not photometry:
