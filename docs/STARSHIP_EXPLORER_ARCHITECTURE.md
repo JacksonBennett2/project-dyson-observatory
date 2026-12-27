@@ -85,3 +85,10 @@ Do not display an artificial-origin probability unless a validated, calibrated s
 ## Governance and release boundaries
 
 This document is a product architecture, not authorization for new scientific experiments or publication of new research. The public observatory remains separate from the private research workspace. Public data exports require scientific QC and explicit publication approval. No merges, paid APIs, or paid compute are implied by this design.
+
+
+## Current dossier and mission systems UI
+
+The selected-source dossier now exposes available WISE W1–W4 photometry as a compact instrument table: wavelength, Vega magnitude, flux in mJy, signal-to-noise ratio, and the catalogue photometric-quality flag. A discrete flux-versus-wavelength plot shows measured points only; it must not be described as a continuous spectrum or interpolate missing bands. The dossier links to the source record, comparison view, AllWISE provenance, and experiment archive.
+
+The landing page also includes a science-array panel that distinguishes current snapshot context (AllWISE, SIMBAD, OpenAlex) from planned catalogue expansions (Gaia, NASA Exoplanet Archive, JPL small-body/ephemeris data). These are not live streaming connections. An integration is only labelled active after validated, versioned records are actually ingested.
