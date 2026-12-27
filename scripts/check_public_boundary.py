@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PUBLIC_PATHS = {
     ".github/workflows/pages.yml",
     ".github/workflows/validate.yml",
+    ".github/workflows/gaia-preview.yml",
     "README.md",
     "compare/index.html",
     "data/dashboard.json",
