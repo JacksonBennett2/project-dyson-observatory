@@ -58,9 +58,11 @@ The observatory is a research and education interface, not a claim that any cand
 - [x] Initial source detail view exposes available catalogue fields, snapshot provenance, and scientific caveats without overstating associations.
 - [x] Initial experiment archive lists the reviewed E019 public record.
 - [x] Dashboard snapshot schema is versioned and a validation workflow checks it on pull requests.
-- [x] Object dossier displays verified WISE W1–W4 magnitudes, uncertainties, fluxes, SNR, quality flags, and contamination flags for 24 of 48 audited sources; the remaining records remain explicitly incomplete.\n- [x] Object dossier includes logarithmic infrared flux-versus-wavelength plots with measurement uncertainty bars and clear non-model-fit caveats.
+- [x] Object dossier displays verified WISE W1–W4 magnitudes, uncertainties, fluxes, SNR, quality flags, and contamination flags for 24 of 48 audited sources; the remaining records remain explicitly incomplete.
+- [x] Object dossier includes logarithmic infrared flux-versus-wavelength plots with measurement uncertainty bars and clear non-model-fit caveats.
 - [x] Population comparison lab overlays two verified W1–W4 spectra on shared logarithmic axes with uncertainty bars and source-level provenance.
 - [x] Sky-map source selection links directly to object dossiers, verified-band availability, the experiment archive, and a preselected cross-population spectrum comparison when sufficient measurements exist.
 - [x] Sky-map source finder and jump-to-source controls are available alongside the 3D/2D explorer.
-- [x] Scientific methodology and transparency guide documents sample design, AllWISE photometry, quality controls, cross-identification limits, literature discovery, and candidate-review safeguards.\n- [ ] Public/private data boundary is documented and tested.
-- [ ] Accessibility and mobile performance checks pass.
+- [x] Scientific methodology and transparency guide documents sample design, AllWISE photometry, quality controls, cross-identification limits, literature discovery, and candidate-review safeguards.
+- [x] Public/private release boundary is documented, enforced by an explicit path allowlist, and scanned for credentials and private execution links.
+- [x] Static accessibility and mobile-readiness smoke tests cover all public pages; hands-on device/browser testing remains a release checklist item.
