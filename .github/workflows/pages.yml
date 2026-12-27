@@ -1,9 +1,7 @@
 name: Deploy public observatory
 on:
   push:
-    branches:
-      - main
-      - feature/observatory-foundation
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
