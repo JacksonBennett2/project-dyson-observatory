@@ -19,7 +19,10 @@ The adapter retrieves source ID, RA/Dec, parallax and uncertainty, proper motion
 - Cone radius is limited to 5 degrees and rows to 1,000.
 - Request timeout is 30 seconds with at most two exponential-backoff retries.
 - The output is explicitly marked `unreviewed_preview_not_for_publication`.
-- The preview is a local file. There is no upload, scheduled run, automatic merge, or Pages deployment.
+- The command-line preview writes a local file only.
+- A separate manually triggered GitHub Actions workflow (`.github/workflows/gaia-preview.yml`) can run the same bounded query and upload a temporary JSON artifact with a seven-day retention. It requires an explicit manual run; it is not scheduled.
+- The workflow has read-only repository permissions. It does not write to the repository, update the dashboard, merge code, or deploy Pages.
+- The artifact contains public-catalogue measurements and is available to people with access to the public repository's workflow artifacts. It is not a private research store.
 
 Example dry run:
 
@@ -41,4 +44,4 @@ A future distance-aware view requires a separately reviewed inference method, ex
 
 ## Validation
 
-Offline unit tests cover ADQL bounds, invalid input rejection, preservation of negative parallaxes, and the no-invented-distance rule. CI runs these tests without contacting Gaia. A successful test does not mean a live archive query has been performed or that records are ready for scientific use.
+Offline unit tests cover ADQL bounds, invalid input rejection, preservation of negative parallaxes, and the no-invented-distance rule. CI runs these tests without contacting Gaia. A successful offline test does not mean a live archive query has been performed or that records are ready for scientific use. The manual workflow is the next way to produce a small, auditable real-data preview; its artifact remains explicitly unreviewed and is not wired into the public sky map.
