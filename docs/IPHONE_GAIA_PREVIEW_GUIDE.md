@@ -16,9 +16,9 @@ This is an operator guide for the **manual** GitHub Actions preview. It does not
 
 1. Open the completed workflow run.
 2. Scroll to **Artifacts**.
-3. Download `gaia-dr3-unreviewed-preview-audit-and-manifest`.
+3. Download `gaia-dr3-unreviewed-preview-audit-manifest-and-quarantine`.
 4. Open the ZIP in the iPhone Files app.
-5. Inspect `gaia-dr3-preview.json` (records and query), `gaia-preview-audit.json` (engineering checks), and `gaia-ingestion-manifest.json` (provenance, hashes, software version, review state).
+5. Inspect `gaia-dr3-preview.json` (records and query), `gaia-preview-audit.json` (engineering checks), and `gaia-ingestion-manifest.json` (provenance, hashes, software version, review state). The `staging/` folder contains the same batch copied into a quarantined package with an explicit non-public status.
 
 ## What the status means
 
