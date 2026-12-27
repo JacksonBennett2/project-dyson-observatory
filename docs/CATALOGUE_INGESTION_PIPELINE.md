@@ -60,7 +60,7 @@ A manifest is provenance, not a certificate of scientific correctness. Checksums
 ## Current implementation status
 
 Implemented:
-- Bounded, dry-run-by-default Gaia DR3 TAP preview adapter.
+- Bounded, dry-run-by-default Gaia DR3 TAP preview adapter.\n- Fail-closed local staging utility that verifies preview checksum and manifest safeguards, then creates an immutable quarantined batch with public-map eligibility fixed false.\n- iPhone operator guide for manually running the preview and inspecting artifacts.
 - Engineering-only preview integrity audit.
 - Offline unit tests and manual preview workflow with temporary artifacts.
 
