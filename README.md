@@ -27,3 +27,8 @@ The public site uses a responsive research-console layout and a WebGL celestial 
 The distant starfield and diffuse galactic haze are procedural visual context only. They are not real star-catalogue records, survey measurements, or evidence. The celestial sphere represents sky direction, not physical distance. Future distance-aware views require validated distance measurements and a separately documented coordinate model.
 
 The 3D scene and catalogue table are data-driven from `data/dashboard.json`. New reviewed and publication-approved snapshots can update the displayed source population through the existing GitHub Pages deployment workflow. Research outputs are not automatically copied to this public repository before scientific QC and the required publication approval.
+
+ 
+## Gaia DR3 integration foundation
+
+A bounded ESA Gaia Archive TAP preview adapter now exists at `scripts/gaia_dr3_preview.py`. It can query a small ICRS sky cone and preserve Gaia DR3 astrometry and quality fields in a local, explicitly unreviewed preview. It is dry-run by default, requires an explicit `--fetch` for network access, and has offline CI tests. It does **not** add Gaia stars to the public map, calculate distances by simply inverting parallax, or publish data. See `docs/GAIA_DR3_PREVIEW_ADAPTER.md`.
