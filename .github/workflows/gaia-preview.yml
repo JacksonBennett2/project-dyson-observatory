@@ -48,7 +48,7 @@ jobs:
             --radius "$GAIA_RADIUS" \
             --limit "$GAIA_LIMIT" \
             --fetch \
-            --output gaia-dr3-preview.json\
+            --output gaia-dr3-preview.json
       - name: Audit preview integrity (no scientific cuts)
         run: |
           python scripts/gaia_dr3_preview_audit.py gaia-dr3-preview.json --report gaia-preview-audit.json
