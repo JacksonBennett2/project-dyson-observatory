@@ -1,0 +1,62 @@
+# Project Dyson Observatory — Product Roadmap
+
+## Mission
+Build a public, scientifically careful, accessible virtual astronomy laboratory. Visitors should be able to explore real astronomical objects, inspect source measurements and provenance, understand research methods, and follow the experiments that produced the public findings.
+
+The observatory is a research and education interface, not a claim that any candidate is artificial. Natural explanations, survey limitations, uncertainty, and reproducibility remain visible throughout.
+
+## Product principles
+1. **Real data is distinguishable from visual context.** Every rendered layer is labelled as measured, derived, illustrative, or user-interface decoration.
+2. **Every result has provenance.** Preserve source catalogue, source identifier, coordinates and frame, units, uncertainty, retrieval/version information, processing method, and links to source material wherever available.
+3. **No invented physical distance.** Sky coordinates define direction. 3D physical placement requires validated distance/parallax and uncertainty.
+4. **Research is reproducible.** Each experiment page records question, hypothesis, inputs, methods, software/version, outputs, limitations, and review status.
+5. **Public release is governed.** Private research remains private. A curated public snapshot is prepared only after scientific QC and explicit publication approval. Never publish raw logs, credentials, private notes, or unreviewed candidate details.
+6. **Accessible by default.** Mobile-first, keyboard-operable, readable, explanatory, fast, and respectful of reduced-motion preferences.
+7. **Free infrastructure first.** No paid APIs, hosting, compute, or data services without explicit approval.
+
+## Delivery phases
+
+### Phase 1 — Observatory foundation (current)
+- Establish the public information architecture and visual system.
+- Improve the mobile 3D sky explorer and distinguish the sample from decorative background.
+- Define versioned schemas for objects, measurements, catalogue cross-matches, research runs, and provenance.
+- Create the experiment archive and object-detail page patterns.
+- Add validation and accessibility checks for public snapshots.
+- Document the boundary between the public observatory and private research repository.
+
+**Exit criteria:** a visitor can navigate the site, understand what is measured versus illustrative, inspect an audited source, and open the research record supporting its context.
+
+### Phase 2 — Scientific object explorer
+- Add catalogue-aware layers only when actual records and provenance are available.
+- Support filtering, selection, coordinate readout, source details, uncertainty, and cross-identifications.
+- Provide a clear 2D all-sky view alongside 3D navigation for precise comparison and accessibility.
+- Add survey footprints and coverage metadata.
+
+### Phase 3 — Research archive and reproducibility
+- Publish experiment pages with versioned outputs and methods.
+- Link objects to the experiments that selected or analysed them.
+- Provide downloadable, documented public tables where licensing permits.
+- Add research timeline and transparent change history.
+
+### Phase 4 — Learning experience
+- Guided tours and explainers for coordinates, infrared astronomy, parallax, uncertainty, selection effects, and natural-source identification.
+- Beginner, intermediate, and advanced explanations of the same evidence.
+- Example investigations built only from reviewed public data.
+
+### Phase 5 — Publication workflow and ongoing updates
+- Design a reviewed export pipeline from private research to the public repository.
+- Require explicit publication approval for every public snapshot or material update.
+- Only after the observatory product is complete, automate data collection and research workflows that generate new reviewed content.
+
+## Current scope boundary
+**We are deliberately prioritizing the observatory product before expanding automated research/data collection.** Existing approved research is preserved; this roadmap does not authorize new scientific experiments, candidate promotion, or publication of additional results. Product engineering may use already-public, already-approved data.
+
+## First release milestones
+- [ ] Mobile 3D sky explorer is useful on first load and supports population focus.
+- [ ] Data and decorative layers are unmistakably differentiated.
+- [ ] A 2D coordinate map is available as an alternate view.
+- [ ] Source detail view exposes provenance and measured values without overstating associations.
+- [ ] Experiment archive lists completed, approved public research.
+- [ ] Snapshot schema is versioned and validated before deployment.
+- [ ] Public/private data boundary is documented and tested.
+- [ ] Accessibility and mobile performance checks pass.
