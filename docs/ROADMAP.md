@@ -62,5 +62,5 @@ The observatory is a research and education interface, not a claim that any cand
 - [x] Population comparison lab overlays two verified W1–W4 spectra on shared logarithmic axes with uncertainty bars and source-level provenance.
 - [x] Sky-map source selection links directly to object dossiers, verified-band availability, the experiment archive, and a preselected cross-population spectrum comparison when sufficient measurements exist.
 - [x] Sky-map source finder and jump-to-source controls are available alongside the 3D/2D explorer.
-- [ ] Public/private data boundary is documented and tested.
+- [x] Scientific methodology and transparency guide documents sample design, AllWISE photometry, quality controls, cross-identification limits, literature discovery, and candidate-review safeguards.\n- [ ] Public/private data boundary is documented and tested.
 - [ ] Accessibility and mobile performance checks pass.
