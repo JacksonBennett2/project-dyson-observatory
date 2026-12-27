@@ -16,13 +16,13 @@ function value(id,v){$(id).textContent=v??"Not available";}
 function renderPhotometry(photometry){
  const root=$("photometry"), source=$("photometrySource");
  const bands=["W1","W2","W3","W4"];
- if(!photometry||!bands.some(b=>photometry[b]&&Number.isFinite(Number(photometry[b].magnitude)))){
+ if(!photometry||!bands.some(b=>photometry.bands&&photometry.bands[b]&&Number.isFinite(Number(photometry.bands[b].magnitude)))){
   root.innerHTML='<div class="empty">Full band-by-band measurements are not yet included in this public snapshot. No values are inferred from the W2−W3 colour summary.</div>';
   source.textContent="Expected provenance: AllWISE catalogue release, original source identifier, measurement units, and extraction reference.";
   return;
  }
  const fmt=v=>v===null||v===undefined||v===""?"—":Number.isFinite(Number(v))?Number(v).toFixed(3):String(v);
- let rows=bands.map(b=>{const x=photometry[b]||{};return '<tr><th>'+b+'</th><td class="num">'+fmt(x.magnitude)+'</td><td class="num">'+fmt(x.uncertainty)+'</td><td class="num">'+fmt(x.snr)+'</td><td>'+esc(x.ph_qual||"—")+'</td><td>'+esc(x.cc_flags||"—")+'</td></tr>';}).join("");
+ let rows=bands.map(b=>{const x=(photometry.bands||{})[b]||{};return '<tr><th>'+b+'</th><td class="num">'+fmt(x.magnitude)+'</td><td class="num">'+fmt(x.uncertainty)+'</td><td class="num">'+fmt(x.snr)+'</td><td>'+esc(x.ph_qual||"—")+'</td><td>'+esc(x.cc_flags||"—")+'</td></tr>';}).join("");
  root.innerHTML='<div class="table-wrap"><table><thead><tr><th>Band</th><th>Magnitude</th><th>Uncertainty</th><th>SNR</th><th>Quality</th><th>Contamination</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
  source.textContent="Catalogue: "+(photometry.catalogue||"Not specified")+" · Release: "+(photometry.release||"Not specified")+" · Units: "+(photometry.magnitude_system||"Not specified")+" · "+(photometry.source_record_url||"Source record URL not supplied");
 }
