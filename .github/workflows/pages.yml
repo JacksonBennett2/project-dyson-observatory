@@ -20,7 +20,7 @@ jobs:
       - name: Checkout observatory feature branch
         uses: actions/checkout@v4
         with:
-          ref: feature/observatory-foundation
+          ref: main
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
