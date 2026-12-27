@@ -31,11 +31,13 @@ PUBLIC_PATHS = {
     "scripts/check_accessibility.py",
     "scripts/check_public_boundary.py",
     "scripts/gaia_dr3_preview.py",
+    "scripts/build_ingestion_manifest.py",
     "scripts/gaia_dr3_preview_audit.py",
     "scripts/validate_snapshot.py",
     "source/index.html",
     "tests/test_gaia_dr3_preview.py",
     "tests/test_gaia_dr3_preview_audit.py",
+    "tests/test_build_ingestion_manifest.py",
     "tests/test_ingestion_manifest_contract.py",
 }
 ERRORS = []
