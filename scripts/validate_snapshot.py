@@ -56,20 +56,25 @@ if isinstance(sources, list):
         if photometry is not None:
             require(isinstance(photometry, dict), f"{prefix}.photometry must be an object")
             if isinstance(photometry, dict):
-                for band in ("W1", "W2", "W3", "W4"):
-                    measurement = photometry.get(band)
-                    if measurement is None:
-                        continue
-                    require(isinstance(measurement, dict), f"{prefix}.photometry.{band} must be an object")
-                    if not isinstance(measurement, dict):
-                        continue
-                    for field in ("magnitude", "uncertainty", "snr"):
-                        val = measurement.get(field)
-                        if val is not None:
-                            require(isinstance(val, (int, float)) and math.isfinite(val), f"{prefix}.photometry.{band}.{field} must be finite")
-                    if measurement.get("uncertainty") is not None:
-                        require(measurement["uncertainty"] >= 0, f"{prefix}.photometry.{band}.uncertainty cannot be negative")
-                require(bool(photometry.get("catalogue")) and bool(photometry.get("release")), f"{prefix}.photometry must identify catalogue and release")
+                for field in ("catalogue", "release", "magnitude_system", "source_experiment", "source_record_url"):
+                    require(isinstance(photometry.get(field), str) and bool(photometry[field].strip()), f"{prefix}.photometry.{field} must be non-empty")
+                bands = photometry.get("bands", {})
+                require(isinstance(bands, dict), f"{prefix}.photometry.bands must be an object")
+                if isinstance(bands, dict):
+                    for band in ("W1", "W2", "W3", "W4"):
+                        measurement = bands.get(band)
+                        require(isinstance(measurement, dict), f"{prefix}.photometry.bands.{band} is required")
+                        if not isinstance(measurement, dict):
+                            continue
+                        for field in ("wavelength_um", "magnitude", "uncertainty", "flux_jy", "flux_error_jy", "snr"):
+                            val = measurement.get(field)
+                            require(isinstance(val, (int, float)) and math.isfinite(val), f"{prefix}.photometry.bands.{band}.{field} must be finite")
+                        for field in ("uncertainty", "flux_jy", "flux_error_jy", "snr"):
+                            val = measurement.get(field)
+                            if isinstance(val, (int, float)):
+                                require(val >= 0, f"{prefix}.photometry.bands.{band}.{field} cannot be negative")
+                        require(isinstance(measurement.get("quality_usable"), bool), f"{prefix}.photometry.bands.{band}.quality_usable must be boolean")
+                        require(bool(measurement.get("origin")), f"{prefix}.photometry.bands.{band}.origin is required")
 
 
 for key, value in metrics.items():
