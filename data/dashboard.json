@@ -5,11 +5,11 @@
   "state": {
     "phase": "E019 — Natural-source identification + literature discovery",
     "current_experiment": "E019 alternate-identifier literature discovery",
-    "run_id": "52089153535",
+    "run_id": "E019",
     "run_status": "completed",
-    "run_url": "https://github.com/JacksonBennett2/project-dyson/actions/runs/52089153535",
+    "run_url": "./research/",
     "last_completed": "E019 alternate-identifier literature discovery",
-    "last_completed_url": "https://github.com/JacksonBennett2/project-dyson/actions/runs/52089153535",
+    "last_completed_url": "./research/",
     "last_completed_summary": "75/75 identifier searches succeeded; 20 searches returned records, producing 98 deduplicated source/work pairs for human review. All are unverified leads.",
     "next_update": "A new reviewed snapshot will be published after a later approved research milestone."
   },
@@ -30,7 +30,7 @@
     "All 98 deduplicated source/work pairs are unverified literature leads requiring human relevance review.",
     "OpenAlex is not a complete astronomy literature index; zero results do not prove no literature exists.",
     "No candidate has been promoted or classified as artificial.",
-    "WISE W1-W4 magnitudes, uncertainties, nominal Jy fluxes, propagated flux errors, derived flux/error SNR, ph_qual and cc_flags are populated for 24 of 48 audited sources from E018 run 51615130730. Remaining 24 records have no imported four-band photometry in this public snapshot; missing values are not inferred."
+    "WISE W1-W4 magnitudes, uncertainties, nominal Jy fluxes, propagated flux errors, derived flux/error SNR, ph_qual and cc_flags are populated for 24 of 48 audited sources from the reviewed E018 photometry import. Remaining 24 records have no imported four-band photometry in this public snapshot; missing values are not inferred."
   ],
   "sources": [
     {
@@ -49,8 +49,8 @@
         "catalogue": "AllWISE",
         "release": "AllWISE Source Catalog (as used in E018)",
         "magnitude_system": "Vega",
-        "source_experiment": "E018 run 51615130730",
-        "source_record_url": "https://github.com/JacksonBennett2/project-dyson/tree/experiment/018-sed-natural-source-screen/results/experiment-018/run-51615130730-20261224T153022Z",
+        "source_experiment": "E018 reviewed photometry import",
+        "source_record_url": "https://doi.org/10.26131/IRSA1",
         "bands": {
           "W1": {
             "wavelength_um": 3.4,
@@ -119,8 +119,8 @@
         "catalogue": "AllWISE",
         "release": "AllWISE Source Catalog (as used in E018)",
         "magnitude_system": "Vega",
-        "source_experiment": "E018 run 51615130730",
-        "source_record_url": "https://github.com/JacksonBennett2/project-dyson/tree/experiment/018-sed-natural-source-screen/results/experiment-018/run-51615130730-20261224T153022Z",
+        "source_experiment": "E018 reviewed photometry import",
+        "source_record_url": "https://doi.org/10.26131/IRSA1",
         "bands": {
           "W1": {
             "wavelength_um": 3.4,
@@ -189,8 +189,8 @@
         "catalogue": "AllWISE",
         "release": "AllWISE Source Catalog (as used in E018)",
         "magnitude_system": "Vega",
-        "source_experiment": "E018 run 51615130730",
-        "source_record_url": "https://github.com/JacksonBennett2/project-dyson/tree/experiment/018-sed-natural-source-screen/results/experiment-018/run-51615130730-20261224T153022Z",
+        "source_experiment": "E018 reviewed photometry import",
+        "source_record_url": "https://doi.org/10.26131/IRSA1",
         "bands": {
           "W1": {
             "wavelength_um": 3.4,
@@ -259,8 +259,8 @@
         "catalogue": "AllWISE",
         "release": "AllWISE Source Catalog (as used in E018)",
         "magnitude_system": "Vega",
-        "source_experiment": "E018 run 51615130730",
-        "source_record_url": "https://github.com/JacksonBennett2/project-dyson/tree/experiment/018-sed-natural-source-screen/results/experiment-018/run-51615130730-20261224T153022Z",
+        "source_experiment": "E018 reviewed photometry import",
+        "source_record_url": "https://doi.org/10.26131/IRSA1",
         "bands": {
           "W1": {
             "wavelength_um": 3.4,
@@ -433,8 +433,8 @@
         "catalogue": "AllWISE",
         "release": "AllWISE Source Catalog (as used in E018)",
         "magnitude_system": "Vega",
-        "source_experiment": "E018 run 51615130730",
-        "source_record_url": "https://github.com/JacksonBennett2/project-dyson/tree/experiment/018-sed-natural-source-screen/results/experiment-018/run-51615130730-20261224T153022Z",
+        "source_experiment": "E018 reviewed photometry import",
+        "source_record_url": "https://doi.org/10.26131/IRSA1",
         "bands": {
           "W1": {
             "wavelength_um": 3.4,
@@ -503,8 +503,8 @@
         "catalogue": "AllWISE",
         "release": "AllWISE Source Catalog (as used in E018)",
         "magnitude_system": "Vega",
-        "source_experiment": "E018 run 51615130730",
-        "source_record_url": "https://github.com/JacksonBennett2/project-dyson/tree/experiment/018-sed-natural-source-screen/results/experiment-018/run-51615130730-20261224T153022Z",
+        "source_experiment": "E018 reviewed photometry import",
+        "source_record_url": "https://doi.org/10.26131/IRSA1",
         "bands": {
           "W1": {
             "wavelength_um": 3.4,
@@ -573,8 +573,8 @@
         "catalogue": "AllWISE",
         "release": "AllWISE Source Catalog (as used in E018)",
         "magnitude_system": "Vega",
-        "source_experiment": "E018 run 51615130730",
-        "source_record_url": "https://github.com/JacksonBennett2/project-dyson/tree/experiment/018-sed-natural-source-screen/results/experiment-018/run-51615130730-20261224T153022Z",
+        "source_experiment": "E018 reviewed photometry import",
+        "source_record_url": "https://doi.org/10.26131/IRSA1",
         "bands": {
           "W1": {
             "wavelength_um": 3.4,
@@ -643,8 +643,8 @@
         "catalogue": "AllWISE",
         "release": "AllWISE Source Catalog (as used in E018)",
         "magnitude_system": "Vega",
-        "source_experiment": "E018 run 51615130730",
-        "source_record_url": "https://github.com/JacksonBennett2/project-dyson/tree/experiment/018-sed-natural-source-screen/results/experiment-018/run-51615130730-20261224T153022Z",
+        "source_experiment": "E018 reviewed photometry import",
+        "source_record_url": "https://doi.org/10.26131/IRSA1",
         "bands": {
           "W1": {
             "wavelength_um": 3.4,
@@ -713,8 +713,8 @@
         "catalogue": "AllWISE",
         "release": "AllWISE Source Catalog (as used in E018)",
         "magnitude_system": "Vega",
-        "source_experiment": "E018 run 51615130730",
-        "source_record_url": "https://github.com/JacksonBennett2/project-dyson/tree/experiment/018-sed-natural-source-screen/results/experiment-018/run-51615130730-20261224T153022Z",
+        "source_experiment": "E018 reviewed photometry import",
+        "source_record_url": "https://doi.org/10.26131/IRSA1",
         "bands": {
           "W1": {
             "wavelength_um": 3.4,
@@ -783,8 +783,8 @@
         "catalogue": "AllWISE",
         "release": "AllWISE Source Catalog (as used in E018)",
         "magnitude_system": "Vega",
-        "source_experiment": "E018 run 51615130730",
-        "source_record_url": "https://github.com/JacksonBennett2/project-dyson/tree/experiment/018-sed-natural-source-screen/results/experiment-018/run-51615130730-20261224T153022Z",
+        "source_experiment": "E018 reviewed photometry import",
+        "source_record_url": "https://doi.org/10.26131/IRSA1",
         "bands": {
           "W1": {
             "wavelength_um": 3.4,
@@ -853,8 +853,8 @@
         "catalogue": "AllWISE",
         "release": "AllWISE Source Catalog (as used in E018)",
         "magnitude_system": "Vega",
-        "source_experiment": "E018 run 51615130730",
-        "source_record_url": "https://github.com/JacksonBennett2/project-dyson/tree/experiment/018-sed-natural-source-screen/results/experiment-018/run-51615130730-20261224T153022Z",
+        "source_experiment": "E018 reviewed photometry import",
+        "source_record_url": "https://doi.org/10.26131/IRSA1",
         "bands": {
           "W1": {
             "wavelength_um": 3.4,
@@ -923,8 +923,8 @@
         "catalogue": "AllWISE",
         "release": "AllWISE Source Catalog (as used in E018)",
         "magnitude_system": "Vega",
-        "source_experiment": "E018 run 51615130730",
-        "source_record_url": "https://github.com/JacksonBennett2/project-dyson/tree/experiment/018-sed-natural-source-screen/results/experiment-018/run-51615130730-20261224T153022Z",
+        "source_experiment": "E018 reviewed photometry import",
+        "source_record_url": "https://doi.org/10.26131/IRSA1",
         "bands": {
           "W1": {
             "wavelength_um": 3.4,
@@ -1097,8 +1097,8 @@
         "catalogue": "AllWISE",
         "release": "AllWISE Source Catalog (as used in E018)",
         "magnitude_system": "Vega",
-        "source_experiment": "E018 run 51615130730",
-        "source_record_url": "https://github.com/JacksonBennett2/project-dyson/tree/experiment/018-sed-natural-source-screen/results/experiment-018/run-51615130730-20261224T153022Z",
+        "source_experiment": "E018 reviewed photometry import",
+        "source_record_url": "https://doi.org/10.26131/IRSA1",
         "bands": {
           "W1": {
             "wavelength_um": 3.4,
@@ -1167,8 +1167,8 @@
         "catalogue": "AllWISE",
         "release": "AllWISE Source Catalog (as used in E018)",
         "magnitude_system": "Vega",
-        "source_experiment": "E018 run 51615130730",
-        "source_record_url": "https://github.com/JacksonBennett2/project-dyson/tree/experiment/018-sed-natural-source-screen/results/experiment-018/run-51615130730-20261224T153022Z",
+        "source_experiment": "E018 reviewed photometry import",
+        "source_record_url": "https://doi.org/10.26131/IRSA1",
         "bands": {
           "W1": {
             "wavelength_um": 3.4,
@@ -1237,8 +1237,8 @@
         "catalogue": "AllWISE",
         "release": "AllWISE Source Catalog (as used in E018)",
         "magnitude_system": "Vega",
-        "source_experiment": "E018 run 51615130730",
-        "source_record_url": "https://github.com/JacksonBennett2/project-dyson/tree/experiment/018-sed-natural-source-screen/results/experiment-018/run-51615130730-20261224T153022Z",
+        "source_experiment": "E018 reviewed photometry import",
+        "source_record_url": "https://doi.org/10.26131/IRSA1",
         "bands": {
           "W1": {
             "wavelength_um": 3.4,
@@ -1307,8 +1307,8 @@
         "catalogue": "AllWISE",
         "release": "AllWISE Source Catalog (as used in E018)",
         "magnitude_system": "Vega",
-        "source_experiment": "E018 run 51615130730",
-        "source_record_url": "https://github.com/JacksonBennett2/project-dyson/tree/experiment/018-sed-natural-source-screen/results/experiment-018/run-51615130730-20261224T153022Z",
+        "source_experiment": "E018 reviewed photometry import",
+        "source_record_url": "https://doi.org/10.26131/IRSA1",
         "bands": {
           "W1": {
             "wavelength_um": 3.4,
@@ -1377,8 +1377,8 @@
         "catalogue": "AllWISE",
         "release": "AllWISE Source Catalog (as used in E018)",
         "magnitude_system": "Vega",
-        "source_experiment": "E018 run 51615130730",
-        "source_record_url": "https://github.com/JacksonBennett2/project-dyson/tree/experiment/018-sed-natural-source-screen/results/experiment-018/run-51615130730-20261224T153022Z",
+        "source_experiment": "E018 reviewed photometry import",
+        "source_record_url": "https://doi.org/10.26131/IRSA1",
         "bands": {
           "W1": {
             "wavelength_um": 3.4,
@@ -1447,8 +1447,8 @@
         "catalogue": "AllWISE",
         "release": "AllWISE Source Catalog (as used in E018)",
         "magnitude_system": "Vega",
-        "source_experiment": "E018 run 51615130730",
-        "source_record_url": "https://github.com/JacksonBennett2/project-dyson/tree/experiment/018-sed-natural-source-screen/results/experiment-018/run-51615130730-20261224T153022Z",
+        "source_experiment": "E018 reviewed photometry import",
+        "source_record_url": "https://doi.org/10.26131/IRSA1",
         "bands": {
           "W1": {
             "wavelength_um": 3.4,
@@ -1517,8 +1517,8 @@
         "catalogue": "AllWISE",
         "release": "AllWISE Source Catalog (as used in E018)",
         "magnitude_system": "Vega",
-        "source_experiment": "E018 run 51615130730",
-        "source_record_url": "https://github.com/JacksonBennett2/project-dyson/tree/experiment/018-sed-natural-source-screen/results/experiment-018/run-51615130730-20261224T153022Z",
+        "source_experiment": "E018 reviewed photometry import",
+        "source_record_url": "https://doi.org/10.26131/IRSA1",
         "bands": {
           "W1": {
             "wavelength_um": 3.4,
@@ -1587,8 +1587,8 @@
         "catalogue": "AllWISE",
         "release": "AllWISE Source Catalog (as used in E018)",
         "magnitude_system": "Vega",
-        "source_experiment": "E018 run 51615130730",
-        "source_record_url": "https://github.com/JacksonBennett2/project-dyson/tree/experiment/018-sed-natural-source-screen/results/experiment-018/run-51615130730-20261224T153022Z",
+        "source_experiment": "E018 reviewed photometry import",
+        "source_record_url": "https://doi.org/10.26131/IRSA1",
         "bands": {
           "W1": {
             "wavelength_um": 3.4,
@@ -1761,8 +1761,8 @@
         "catalogue": "AllWISE",
         "release": "AllWISE Source Catalog (as used in E018)",
         "magnitude_system": "Vega",
-        "source_experiment": "E018 run 51615130730",
-        "source_record_url": "https://github.com/JacksonBennett2/project-dyson/tree/experiment/018-sed-natural-source-screen/results/experiment-018/run-51615130730-20261224T153022Z",
+        "source_experiment": "E018 reviewed photometry import",
+        "source_record_url": "https://doi.org/10.26131/IRSA1",
         "bands": {
           "W1": {
             "wavelength_um": 3.4,
@@ -1831,8 +1831,8 @@
         "catalogue": "AllWISE",
         "release": "AllWISE Source Catalog (as used in E018)",
         "magnitude_system": "Vega",
-        "source_experiment": "E018 run 51615130730",
-        "source_record_url": "https://github.com/JacksonBennett2/project-dyson/tree/experiment/018-sed-natural-source-screen/results/experiment-018/run-51615130730-20261224T153022Z",
+        "source_experiment": "E018 reviewed photometry import",
+        "source_record_url": "https://doi.org/10.26131/IRSA1",
         "bands": {
           "W1": {
             "wavelength_um": 3.4,
@@ -1901,8 +1901,8 @@
         "catalogue": "AllWISE",
         "release": "AllWISE Source Catalog (as used in E018)",
         "magnitude_system": "Vega",
-        "source_experiment": "E018 run 51615130730",
-        "source_record_url": "https://github.com/JacksonBennett2/project-dyson/tree/experiment/018-sed-natural-source-screen/results/experiment-018/run-51615130730-20261224T153022Z",
+        "source_experiment": "E018 reviewed photometry import",
+        "source_record_url": "https://doi.org/10.26131/IRSA1",
         "bands": {
           "W1": {
             "wavelength_um": 3.4,
@@ -1971,8 +1971,8 @@
         "catalogue": "AllWISE",
         "release": "AllWISE Source Catalog (as used in E018)",
         "magnitude_system": "Vega",
-        "source_experiment": "E018 run 51615130730",
-        "source_record_url": "https://github.com/JacksonBennett2/project-dyson/tree/experiment/018-sed-natural-source-screen/results/experiment-018/run-51615130730-20261224T153022Z",
+        "source_experiment": "E018 reviewed photometry import",
+        "source_record_url": "https://doi.org/10.26131/IRSA1",
         "bands": {
           "W1": {
             "wavelength_um": 3.4,
