@@ -59,5 +59,6 @@ The observatory is a research and education interface, not a claim that any cand
 - [x] Initial experiment archive lists the reviewed E019 public record.
 - [x] Dashboard snapshot schema is versioned and a validation workflow checks it on pull requests.
 - [x] Object dossier displays verified WISE W1–W4 magnitudes, uncertainties, fluxes, SNR, quality flags, and contamination flags for 24 of 48 audited sources; the remaining records remain explicitly incomplete.\n- [x] Object dossier includes logarithmic infrared flux-versus-wavelength plots with measurement uncertainty bars and clear non-model-fit caveats.
+- [x] Population comparison lab overlays two verified W1–W4 spectra on shared logarithmic axes with uncertainty bars and source-level provenance.
 - [ ] Public/private data boundary is documented and tested.
 - [ ] Accessibility and mobile performance checks pass.
