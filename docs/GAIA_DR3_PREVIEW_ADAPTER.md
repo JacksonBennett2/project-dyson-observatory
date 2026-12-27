@@ -20,7 +20,7 @@ The adapter retrieves source ID, RA/Dec, parallax and uncertainty, proper motion
 - Request timeout is 30 seconds with at most two exponential-backoff retries.
 - The output is explicitly marked `unreviewed_preview_not_for_publication`.
 - The command-line preview writes a local file only.
-- A separate manually triggered GitHub Actions workflow (`.github/workflows/gaia-preview.yml`) can run the same bounded query and upload a temporary JSON artifact with a seven-day retention. It requires an explicit manual run; it is not scheduled.
+- A manually triggered GitHub Actions workflow (`.github/workflows/gaia-preview.yml`) runs the same bounded query and uploads a temporary JSON preview plus an integrity report with a seven-day retention. It is not scheduled.
 - The workflow has read-only repository permissions. It does not write to the repository, update the dashboard, merge code, or deploy Pages.
 - The artifact contains public-catalogue measurements and is available to people with access to the public repository's workflow artifacts. It is not a private research store.
 
@@ -34,14 +34,21 @@ Explicit network preview:
 
 ```bash
 python scripts/gaia_dr3_preview.py --ra 180 --dec 0 --radius 0.25 --limit 250 --fetch --output /tmp/gaia-preview.json
+python scripts/gaia_dr3_preview_audit.py /tmp/gaia-preview.json --report /tmp/gaia-audit.json
 ```
+
+## Engineering integrity audit
+
+`scripts/gaia_dr3_preview_audit.py` checks that the preview has the expected catalogue/state/provenance labels, consistent row counts, unique source IDs, finite in-range coordinates, numeric measurement fields, non-negative reported uncertainties, and no inferred distances or altered review states. It reports null counts/fractions for important astrometric and photometric fields.
+
+This is **engineering integrity QC only**. It does not judge whether a star is scientifically interesting, impose RUWE or parallax-SNR thresholds, classify a source, select candidates, or infer physical distance. Negative parallaxes are retained as valid catalogue measurements. Null rates are descriptive, not pass/fail scientific quality criteria.
 
 ## Astrometric interpretation boundary
 
-The adapter deliberately does **not** compute distance as (1/\varpi). Parallax can be noisy, zero, or negative, and inversion is biased for low signal-to-noise measurements. The preview retains parallax and its uncertainty, plus a simple signal-to-noise ratio for triage only. That ratio is not a validated quality classification.
+The adapter deliberately does **not** compute distance as (1/\\varpi). Parallax can be noisy, zero, or negative, and inversion is biased for low signal-to-noise measurements. The preview retains parallax and its uncertainty, plus a simple signal-to-noise ratio for triage only. That ratio is not a validated quality classification.
 
 A future distance-aware view requires a separately reviewed inference method, explicit quality criteria, uncertainty propagation, coordinate transformations, and scientific review. RUWE and other quality fields are retained as measurements; this adapter does not impose a candidate-selection cut.
 
 ## Validation
 
-Offline unit tests cover ADQL bounds, invalid input rejection, preservation of negative parallaxes, and the no-invented-distance rule. CI runs these tests without contacting Gaia. A successful offline test does not mean a live archive query has been performed or that records are ready for scientific use. The manual workflow is the next way to produce a small, auditable real-data preview; its artifact remains explicitly unreviewed and is not wired into the public sky map.
+Offline unit tests cover ADQL bounds, invalid input rejection, preservation of negative parallaxes, the no-invented-distance rule, duplicate detection, field/range integrity, null-rate reporting, and explicit unreviewed-state enforcement. CI runs these tests without contacting Gaia. A successful offline test does not mean a live archive query has been performed or that records are ready for scientific use. The manual workflow creates a small, auditable real-data preview; its artifact remains explicitly unreviewed and is not wired into the public sky map.
