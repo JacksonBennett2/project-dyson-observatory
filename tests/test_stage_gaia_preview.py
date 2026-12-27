@@ -18,6 +18,7 @@ class StageGaiaPreviewTests(unittest.TestCase):
             "manifest_version":1,
             "batch_id":"PDI-GAIA-DR3-ABCDEF-20261227T000000Z",
             "source":{"catalogue":"Gaia DR3"},
+            "query":{"query_text":"SELECT source_id FROM gaiadr3.gaia_source","query_sha256":hashlib.sha256(b"SELECT source_id FROM gaiadr3.gaia_source").hexdigest()},
             "processing":{"distance_inference_performed":False,"scientific_selection_cuts_applied":False},
             "result":{"integrity_state":"passed","payload_sha256":hashlib.sha256(raw).hexdigest(),"row_count":1},
             "review":{"scientific_review_state":"unreviewed","publication_approved":False}
