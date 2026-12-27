@@ -52,6 +52,25 @@ if isinstance(sources, list):
             require(ok, f"{prefix}.{key} must be finite and within [{low}, {high}{')' if high_exclusive else ']'}")
         require(isinstance(source.get("w2w3"), (int, float)) and math.isfinite(source["w2w3"]), f"{prefix}.w2w3 must be finite")
         require("pixel" in source, f"{prefix}.pixel is required")
+        photometry = source.get("photometry")
+        if photometry is not None:
+            require(isinstance(photometry, dict), f"{prefix}.photometry must be an object")
+            if isinstance(photometry, dict):
+                for band in ("W1", "W2", "W3", "W4"):
+                    measurement = photometry.get(band)
+                    if measurement is None:
+                        continue
+                    require(isinstance(measurement, dict), f"{prefix}.photometry.{band} must be an object")
+                    if not isinstance(measurement, dict):
+                        continue
+                    for field in ("magnitude", "uncertainty", "snr"):
+                        val = measurement.get(field)
+                        if val is not None:
+                            require(isinstance(val, (int, float)) and math.isfinite(val), f"{prefix}.photometry.{band}.{field} must be finite")
+                    if measurement.get("uncertainty") is not None:
+                        require(measurement["uncertainty"] >= 0, f"{prefix}.photometry.{band}.uncertainty cannot be negative")
+                require(bool(photometry.get("catalogue")) and bool(photometry.get("release")), f"{prefix}.photometry must identify catalogue and release")
+
 
 for key, value in metrics.items():
     if isinstance(value, (int, float)):
