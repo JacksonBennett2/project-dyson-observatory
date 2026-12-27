@@ -21,11 +21,13 @@ PUBLIC_PATHS = {
     "docs/ROADMAP.md",
     "docs/STARSHIP_EXPLORER_ARCHITECTURE.md",
     "docs/GAIA_DR3_PREVIEW_ADAPTER.md",
+    "docs/CATALOGUE_INGESTION_PIPELINE.md",
     "index.html",
     "methodology/index.html",
     "research/index.html",
     "schemas/dashboard-v1.schema.json",
     "schemas/object-registry-v1.schema.json",
+    "schemas/ingestion-manifest-v1.schema.json",
     "scripts/check_accessibility.py",
     "scripts/check_public_boundary.py",
     "scripts/gaia_dr3_preview.py",
@@ -34,6 +36,7 @@ PUBLIC_PATHS = {
     "source/index.html",
     "tests/test_gaia_dr3_preview.py",
     "tests/test_gaia_dr3_preview_audit.py",
+    "tests/test_ingestion_manifest_contract.py",
 }
 ERRORS = []
 
