@@ -95,6 +95,7 @@ jobs:
           path: |
             gaia-dr3-preview.json
             gaia-preview-audit.json
-            gaia-ingestion-manifest.json\n            staging/
+            gaia-ingestion-manifest.json
+            staging/
           if-no-files-found: error
           retention-days: 7
