@@ -82,6 +82,21 @@ def normalize_record(row: dict) -> dict:
     }
 
 
+def parse_tap_payload(payload) -> list[dict]:
+    """Accept row-oriented JSON or TAP JSON metadata/data table responses."""
+    if isinstance(payload, list) and all(isinstance(row, dict) for row in payload):
+        return payload
+    if isinstance(payload, dict) and isinstance(payload.get("data"), list):
+        rows = payload["data"]
+        if all(isinstance(row, dict) for row in rows):
+            return rows
+        metadata = payload.get("metadata", [])
+        names = [column.get("name") for column in metadata if isinstance(column, dict)]
+        if names and all(isinstance(row, list) and len(row) == len(names) for row in rows):
+            return [dict(zip(names, row)) for row in rows]
+    raise ValueError("Gaia TAP response did not contain a supported JSON table.")
+
+
 def fetch_json(adql: str) -> list[dict]:
     body = urlencode({
         "REQUEST": "doQuery",
@@ -101,9 +116,7 @@ def fetch_json(adql: str) -> list[dict]:
         try:
             with urlopen(request, timeout=TIMEOUT_SECONDS) as response:
                 payload = json.loads(response.read().decode("utf-8"))
-            if not isinstance(payload, list):
-                raise ValueError("Gaia TAP response was not a JSON row array.")
-            return payload
+            return parse_tap_payload(payload)
         except (HTTPError, URLError, TimeoutError, json.JSONDecodeError) as exc:
             last_error = exc
             if attempt < RETRIES:
