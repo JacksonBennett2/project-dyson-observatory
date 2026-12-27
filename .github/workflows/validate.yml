@@ -17,6 +17,10 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Test bounded Gaia DR3 preview adapter (offline)
+        run: |
+          python -m unittest discover -s tests -v
+          python scripts/gaia_dr3_preview.py --ra 180 --dec 0 --radius 0.25 --limit 250
       - name: Validate public snapshot
         run: python scripts/validate_snapshot.py data/dashboard.json
       - name: Check public/private publication boundary
