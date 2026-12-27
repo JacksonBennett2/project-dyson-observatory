@@ -65,4 +65,6 @@ The observatory is a research and education interface, not a claim that any cand
 - [x] Sky-map source finder and jump-to-source controls are available alongside the 3D/2D explorer.
 - [x] Scientific methodology and transparency guide documents sample design, AllWISE photometry, quality controls, cross-identification limits, literature discovery, and candidate-review safeguards.
 - [x] Public/private release boundary is documented, enforced by an explicit path allowlist, and scanned for credentials and private execution links.
+- [x] Gaia DR3 preview has a bounded manual query workflow and an engineering-only integrity audit; live records remain unreviewed and unpublished.
+- [x] Catalogue ingestion manifest v1 defines source/query/retrieval/cache/processing/result/review provenance, with publication approval hard-set false in v1.\n- [x] Gaia preview staging preserves integrity-passed batches in an immutable local quarantine package; it cannot mark data public or scientifically reviewed.\n- [x] Mobile guided missions connect source discovery, infrared comparison, and research-method inspection.\n- [x] iPhone operator guide documents the manual Gaia Actions workflow and artifact inspection steps.
 - [x] Static accessibility and mobile-readiness smoke tests cover all public pages; hands-on device/browser testing remains a release checklist item.

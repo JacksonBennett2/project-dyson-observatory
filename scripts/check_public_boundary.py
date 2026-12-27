@@ -21,17 +21,27 @@ PUBLIC_PATHS = {
     "docs/ROADMAP.md",
     "docs/STARSHIP_EXPLORER_ARCHITECTURE.md",
     "docs/GAIA_DR3_PREVIEW_ADAPTER.md",
+    "docs/CATALOGUE_INGESTION_PIPELINE.md",
+    "docs/IPHONE_GAIA_PREVIEW_GUIDE.md",
     "index.html",
     "methodology/index.html",
     "research/index.html",
     "schemas/dashboard-v1.schema.json",
     "schemas/object-registry-v1.schema.json",
+    "schemas/ingestion-manifest-v1.schema.json",
     "scripts/check_accessibility.py",
     "scripts/check_public_boundary.py",
     "scripts/gaia_dr3_preview.py",
+    "scripts/build_ingestion_manifest.py",
+    "scripts/stage_gaia_preview.py",
+    "scripts/gaia_dr3_preview_audit.py",
     "scripts/validate_snapshot.py",
     "source/index.html",
     "tests/test_gaia_dr3_preview.py",
+    "tests/test_gaia_dr3_preview_audit.py",
+    "tests/test_build_ingestion_manifest.py",
+    "tests/test_ingestion_manifest_contract.py",
+    "tests/test_stage_gaia_preview.py",
 }
 ERRORS = []
 
@@ -63,7 +73,7 @@ credential_patterns = [
     re.compile(r"\bgh[pousr]_[A-Za-z0-9]{20,}\b"),
     re.compile(r"\bgithub_pat_[A-Za-z0-9_]{20,}\b"),
     re.compile(r"\bsk-[A-Za-z0-9_-]{20,}\b"),
-    re.compile(r"(?i)\b(?:password|passwd|client_secret|access_token|api_key)\s*[:=]\s*['\"][^'\"\s]{8,}"),
+    re.compile(r"(?i)\b(?:password|passwd|client_secret|access_token|api_key)\s*[:=]\s*\S{8,}"),
 ]
 internal_run_ids = {"516151" + "30730", "520891" + "53535"}
 

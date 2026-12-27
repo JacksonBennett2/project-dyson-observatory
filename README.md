@@ -31,4 +31,9 @@ The 3D scene and catalogue table are data-driven from `data/dashboard.json`. New
  
 ## Gaia DR3 integration foundation
 
-A bounded ESA Gaia Archive TAP preview adapter now exists at `scripts/gaia_dr3_preview.py`. It can query a small ICRS sky cone and preserve Gaia DR3 astrometry and quality fields in a local, explicitly unreviewed preview. It is dry-run by default, requires an explicit `--fetch` for network access, and has offline CI tests. It does **not** add Gaia stars to the public map, calculate distances by simply inverting parallax, or publish data. See `docs/GAIA_DR3_PREVIEW_ADAPTER.md`.
+A bounded ESA Gaia Archive TAP preview adapter now exists at `scripts/gaia_dr3_preview.py`. It can query a small ICRS sky cone and preserve Gaia DR3 astrometry and quality fields in a local, explicitly unreviewed preview. It is dry-run by default, requires an explicit `--fetch` for network access, and has offline CI tests plus an engineering-only integrity audit for unique IDs, coordinate ranges, numeric fields, null rates, and unreviewed-state safeguards. The audit does **not** apply scientific selection cuts or infer distance. It does not add Gaia stars to the public map or publish data. See `docs/GAIA_DR3_PREVIEW_ADAPTER.md`.
+
+
+## Catalogue ingestion and provenance
+
+The ingestion contract is defined in `docs/CATALOGUE_INGESTION_PIPELINE.md` and `schemas/ingestion-manifest-v1.schema.json`. It specifies reproducible query and retrieval metadata, cache policy, checksums, adapter and normalization versions, integrity status, and scientific review state. Manifest v1 cannot mark publication as approved. This is a schema and engineering contract—not a live continuous ingestion service, not a new Gaia map layer, and not permission to publish unreviewed records.
