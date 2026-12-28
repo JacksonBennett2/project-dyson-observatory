@@ -147,7 +147,7 @@ function setEnterpriseMode(enabled){
  document.querySelector("#enterpriseBtn").classList.toggle("active",enabled);document.querySelector("#enterpriseBtn").setAttribute("aria-pressed",String(enabled));
  enterpriseHud.hidden=!enabled;flightPad.hidden=!enabled||!matchMedia("(pointer:coarse)").matches;
  warpStreaks.classList.remove("active");warpHeld=false;shipSpeed=0;flightKeys.clear();
- if(enabled){const dir=new THREE.Vector3();camera.getWorldDirection(dir);enterprise.quaternion.setFromUnitVectors(shipForward,dir.clone().normalize());enterprise.position.copy(controls.target);shipYaw=0;shipPitch=0;shipRoll=0;updateFlightCamera(0);toast("Enterprise mode engaged. W/S fly · A/D turn · hold Space to warp.");}
+ if(enabled){const dir=new THREE.Vector3();camera.getWorldDirection(dir);enterprise.quaternion.setFromUnitVectors(shipForward,dir.clone().normalize());enterprise.position.copy(controls.target);shipYaw=0;shipPitch=0;shipRoll=0;updateFlightCamera(0);if(matchMedia("(pointer:coarse)").matches){document.querySelector("#toast").classList.remove("show");}else toast("Enterprise mode engaged. W/S fly · A/D turn · hold Space to warp.");}
  else{controls.target.copy(enterprise.position);camera.position.copy(enterprise.position.clone().add(new THREE.Vector3(0,2.2,8)));controls.update();toast("Returned to Observatory navigation.");}
 }
 function updateFlightCamera(dt){
