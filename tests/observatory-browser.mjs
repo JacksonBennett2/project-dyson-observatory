@@ -14,6 +14,10 @@ try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 960 }, acceptDownloads: true });
   recordErrors(page);
   await page.goto("http://127.0.0.1:8000/explore/", { waitUntil: "domcontentloaded", timeout: 60000 });
+  const explorerSource = await (await page.request.get("http://127.0.0.1:8000/explore/")).text();
+  assert.match(explorerSource, /opacity:\.9,depthWrite:false,depthTest:true,toneMapped:false/, "illustrative background stars must depth-test against opaque planets");
+  assert.match(explorerSource, /opacity:\.09,depthWrite:false,depthTest:true/, "flight streaks must be subtle and occluded by solid objects");
+  assert.match(explorerSource, /\.warp-streaks\.active\{opacity:\.16\}/, "screen-space warp overlay must remain subdued");
   await page.locator("#space canvas").waitFor({ state: "visible", timeout: 45000 });
   await page.waitForTimeout(3500);
   await page.screenshot({ path: "artifacts/desktop-init-diagnostic.png", fullPage: false });
