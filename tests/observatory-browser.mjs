@@ -163,7 +163,7 @@ try {
   await pitchUp.evaluate(el => el.dispatchEvent(new PointerEvent("pointerup", { bubbles: true, cancelable: true, pointerType: "touch", pointerId: 45 })));
   await mobile.waitForTimeout(150);
   const mobilePitch = Number((await mobile.locator("#flightAttitude").textContent()).match(/PITCH (-?\d+)/)[1]);
-  assert(mobilePitch > -1, "touch pitch-up control should raise the ship's nose");
+  assert(mobilePitch > 2, "touch pitch-up control should raise the ship's nose");
   assert.equal(await mobile.locator("#toast").evaluate(el => el.classList.contains("show")), false, "mobile flight HUD should not be covered by a duplicate toast");
   const padBox = await mobile.locator("#flightPad").boundingBox();
   assert(padBox && padBox.x >= 0 && padBox.y >= 0 && padBox.x + padBox.width <= 390 && padBox.y + padBox.height <= 844, "touch flight pad should remain inside the mobile viewport");
