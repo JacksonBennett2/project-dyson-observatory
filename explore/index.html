@@ -141,12 +141,12 @@ const milkyWayMaterial=new THREE.ShaderMaterial({
     float noise21(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(hash21(i),hash21(i+vec2(1.0,0.0)),f.x),mix(hash21(i+vec2(0.0,1.0)),hash21(i+vec2(1.0,1.0)),f.x),f.y);}
     void main(){
       vec3 d=normalize(vSkyDirection);float latitude=asin(clamp(d.y,-1.0,1.0));float longitude=atan(d.z,d.x);
-      float width=.072+.022*(.5+.5*sin(longitude*2.0+.7));float band=exp(-pow(latitude/width,2.0));
+      float width=.042+.012*(.5+.5*sin(longitude*2.0+.7));float band=exp(-pow(latitude/width,2.0));
       float clouds=noise21(vec2(longitude*5.0,latitude*24.0))+0.48*noise21(vec2(longitude*13.0+8.0,latitude*58.0));
       float dust=noise21(vec2(longitude*9.0+2.0,latitude*45.0));float lane=smoothstep(.48,.78,dust);
       float detail=clamp(.32+clouds*.62,0.0,1.0)*(1.0-.48*lane);
-      float alpha=clamp(band*detail*.065,0.0,.065);
-      vec3 cool=vec3(.075,.13,.22);vec3 highlight=vec3(.22,.29,.38);vec3 color=mix(cool,highlight,smoothstep(.52,.92,clouds));
+      float alpha=clamp(band*detail*.018,0.0,.018);
+      vec3 cool=vec3(.025,.055,.10);vec3 highlight=vec3(.10,.16,.24);vec3 color=mix(cool,highlight,smoothstep(.52,.92,clouds));
       gl_FragColor=vec4(color*(.72+clouds*.34),alpha);
     }`
 });
