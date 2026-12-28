@@ -114,6 +114,7 @@ async function loadGaiaSky(){try{
  toast("Real Gaia DR3 background loaded: "+gaiaSkyStatus.loaded.toLocaleString()+" stars.");
  }catch(error){gaiaSkyStatus.failed=true;console.error("Gaia DR3 all-sky background failed",error);toast("Gaia DR3 background stars are unavailable in this browser session; no synthetic stars are substituted.");}}
 
+const earthVisualRadius=.18;
 sunVisual=new THREE.Mesh(new THREE.SphereGeometry(earthVisualRadius*109.1,64,48),new THREE.MeshBasicMaterial({color:0xffd68a}));sunVisual.userData={name:"Sun"};scene.add(sunVisual);syncSunLighting();
 
 // Optional starship piloting mode. The ship is a stylized original science-vessel silhouette.
@@ -176,7 +177,7 @@ const AU_KM=149597870.7;
 const planetObjects={Mercury:mercury,Venus:venus,Moon:moon,Mars:mars,Jupiter:jupiter,Saturn:saturn,Uranus:uranus,Neptune:neptune};
 // Planet radii share one common multiplier, preserving real relative diameters while remaining visible.
 // The multiplier is intentionally visual; it is not a claim of a 1:1 planet-to-orbit scale.
-const earthVisualRadius=.18,earthRadiusRatio={Mercury:.383,Venus:.949,Moon:.272,Mars:.532,Jupiter:10.97,Saturn:9.14,Uranus:3.98,Neptune:3.86};
+const earthRadiusRatio={Mercury:.383,Venus:.949,Moon:.272,Mars:.532,Jupiter:10.97,Saturn:9.14,Uranus:3.98,Neptune:3.86};
 earth.scale.setScalar(earthVisualRadius);
 for(const [name,ratio] of Object.entries(earthRadiusRatio)){const body=planetObjects[name];if(body)body.scale.setScalar(earthVisualRadius*ratio);}
 
