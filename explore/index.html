@@ -498,9 +498,9 @@ function flySelectedCourse(){
 }
 courseButton.addEventListener("click",flySelectedCourse);
 function scanAimTarget(){
- const direction=new THREE.Vector3();camera.getWorldDirection(direction);
- const origin=camera.getWorldPosition(new THREE.Vector3());
- const scanner=new THREE.Raycaster(origin,direction,0,200000);scanner.params.Points.threshold=1.5;
+ // setFromCamera supplies Raycaster.camera, which THREE.Sprite.raycast requires
+ // for billboard markers. A manually constructed ray leaves it null.
+ const scanner=new THREE.Raycaster();scanner.setFromCamera(new THREE.Vector2(0,0),camera);scanner.far=200000;scanner.params.Points.threshold=1.5;
  const roots=navigationFrame==="solar"?[earth,sunVisual,...Object.values(planetObjects)]:[...targetGroup.children,...stellarGroup.children,...resolvedGroup.children];
  const hits=scanner.intersectObjects(roots,true);
  for(const hit of hits){let obj=hit.object;while(obj.parent&&!obj.userData.row&&!obj.userData.stellar&&!obj.userData.resolved&&!obj.userData.name)obj=obj.parent;if(obj.userData.row||obj.userData.stellar||obj.userData.resolved||obj.userData.name)return {obj,hit};}
