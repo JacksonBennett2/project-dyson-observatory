@@ -81,7 +81,7 @@ This is a prototype in draft PR #8, not part of the live public site. It has pas
 
 ### Named-object resolver (draft PR #8)
 
-The same 3D prototype includes a user-entered object-name search. It calls the CDS Sesame resolver with SIMBAD selected, then places a separate waypoint from the returned J2000 coordinates. The waypoint is explicitly an angular sky position: the interface does not assign a distance, infer a Gaia cross-match, or associate the object with a Project Dyson candidate. SIMBAD supports identifier-based object lookup, while Sesame is a name-resolution service that queries astronomical databases. Browser CORS and the returned XML structure still require live runtime verification; failures are reported without disabling the other explorer layers.
+The same 3D prototype includes a user-entered object-name search. It calls the CDS Sesame resolver with SIMBAD selected, then places a separate waypoint from the returned J2000 coordinates. The waypoint is explicitly an angular sky position: the interface does not assign a distance, infer a Gaia cross-match, or associate the object with a Project Dyson candidate. SIMBAD supports identifier-based object lookup, while Sesame is a name-resolution service that queries astronomical databases. Browser CORS and the returned XML structure still require live runtime verification; failures are reported without disabling the other explorer layers. Resolved waypoints are selectable in the scene; selecting one opens a compact dossier with the entered identifier, resolver, returned coordinates, and explicit unknown-distance state. The dossier is a display of resolver metadata, not a new research record or a 3D placement.
 
 ## Catalogue ingestion manifest and reproducibility contract
 
