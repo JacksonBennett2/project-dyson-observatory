@@ -50,7 +50,7 @@ try {
   await page.waitForTimeout(1200);
   const cruise = await page.locator("#flightSpeed").textContent();
   assert.match(cruise, /CRUISE · [0-9]/, "W should produce forward cruise movement");
-  assert(Number(cruise.match(/[0-9]+\\.[0-9]+/)[0]) > 0.3, "W should build measurable forward speed");
+  assert(Number(cruise.match(/[0-9.]+/)[0]) > 0.3, "W should build measurable forward speed");
   await page.keyboard.down("Space");
   await page.waitForFunction(() => document.querySelector("#warpStreaks")?.classList.contains("active"));
   await page.waitForTimeout(350);
@@ -138,7 +138,7 @@ try {
   await mobile.waitForTimeout(1200);
   const mobileCruise = await mobile.locator("#flightSpeed").textContent();
   assert.match(mobileCruise, /CRUISE · [0-9]/, "touch forward should accelerate the ship");
-  assert(Number(mobileCruise.match(/[0-9]+\\.[0-9]+/)[0]) > 0.3, "touch forward should build measurable speed");
+  assert(Number(mobileCruise.match(/[0-9.]+/)[0]) > 0.3, "touch forward should build measurable speed");
   await forward.evaluate(el => el.dispatchEvent(new PointerEvent("pointerup", { bubbles: true, cancelable: true, pointerType: "touch", pointerId: 1 })));
   const warp = mobile.locator('[data-flight="warp"]');
   await warp.evaluate(el => el.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, cancelable: true, pointerType: "touch", pointerId: 2 })));
