@@ -49,7 +49,7 @@ nav{display:flex;gap:17px;font-size:11px}nav a{color:#b9d0df}
 <div id="space" aria-label="Interactive three-dimensional space explorer"></div><div class="scan-reticle" id="scanReticle" aria-hidden="true"><div class="scan-progress"></div><span class="scan-label" id="scanLabel">AIM AT OBJECT</span></div><div class="scan-status" id="scanStatus" role="status" aria-live="polite"></div><div class="vignette"></div><div class="warp-streaks" id="warpStreaks" aria-hidden="true"></div>
 <header><div class="brand"><div class="sigil">✳</div><div><strong>PROJECT DYSON</strong><small>DEEP-SPACE SCIENCE OBSERVATORY</small></div></div><nav><a href="../">Observatory</a><a href="../universe/">Deep Sky Atlas</a><a href="../research/">Research Archive</a></nav><div class="status">PUBLIC SCIENCE INTERFACE</div></header>
 <section class="hero"><div class="kicker">FLIGHT DECK / SOLAR NEIGHBORHOOD</div><h1>Our place<br>in the cosmos.</h1><p>Begin at Earth. Look outward. Follow the evidence to the stars.</p></section>
-<aside class="readout" aria-live="polite"><div class="eyebrow">CURRENT DESTINATION</div><h2 id="objectName">Earth</h2><p id="objectDesc">Our home world. A living planet seen from the quiet of space.</p><p class="provenance" id="objectProvenance">Planetary positions use live ephemeris calculations.</p><div class="facts"><div class="fact"><small>Object class</small><b id="objectType">Terrestrial planet</b></div><div class="fact"><small>Navigation</small><b id="objectRange">Home position</b></div></div><div class="dossier-extra" id="stellarDetails" hidden><small>Catalogue coordinates · ICRS</small><b id="stellarCoords">—</b><small>Proper motion · mas/year</small><b id="stellarMotion">—</b><small>Reference epoch</small><b id="stellarEpoch">—</b><small>Colour index · BP − RP</small><b id="stellarColor">—</b><small>Radial distance uncertainty · approximate 1σ</small><b id="stellarUncertainty">—</b><small>Navigation note</small><b>Distance and scene spacing are estimates; this is not a validated 3D orbit or Project Dyson candidate match.</b></div><section class="system-dossier" id="systemDossier" aria-label="Stellar system lookup" hidden><h3>STELLAR SYSTEM / CONFIRMED EXOPLANETS</h3><p class="system-status" id="systemStatus" role="status" aria-live="polite">Preparing archive lookup…</p><div id="systemPlanets"></div><a class="system-link" id="systemArchiveLink" href="https://exoplanetarchive.ipac.caltech.edu/" target="_blank" rel="noopener noreferrer">Open NASA Exoplanet Archive ↗</a><small class="system-foot" id="systemFoot">Exact Gaia DR3 identifier lookup. A missing result is not evidence that a star has no planets.</small></section><button id="copyCoordinates" type="button" hidden>Copy coordinates</button></aside>
+<aside class="readout" aria-live="polite"><div class="eyebrow">CURRENT DESTINATION</div><h2 id="objectName">Earth</h2><p id="objectDesc">Our home world. A living planet seen from the quiet of space.</p><p class="provenance" id="objectProvenance">Planetary positions use live ephemeris calculations.</p><div class="facts"><div class="fact"><small>Object class</small><b id="objectType">Terrestrial planet</b></div><div class="fact"><small>Navigation</small><b id="objectRange">Home position</b></div></div><div class="dossier-extra" id="stellarDetails" hidden><small>Catalogue coordinates · ICRS</small><b id="stellarCoords">—</b><small>Proper motion · mas/year</small><b id="stellarMotion">—</b><small>Reference epoch</small><b id="stellarEpoch">—</b><small>Colour index · BP − RP</small><b id="stellarColor">—</b><small>Radial distance uncertainty · approximate 1σ</small><b id="stellarUncertainty">—</b><small>Navigation note</small><b>Distance and scene spacing are estimates; this is not a validated 3D orbit or Project Dyson candidate match.</b></div><section class="system-dossier" id="systemDossier" aria-label="Stellar system lookup" hidden><h3>STELLAR SYSTEM / CONFIRMED EXOPLANETS</h3><p class="system-status" id="systemStatus" role="status" aria-live="polite">Preparing archive lookup…</p><div id="systemPlanets"></div><a class="system-link" id="systemArchiveLink" href="https://exoplanetarchive.ipac.caltech.edu/" target="_blank" rel="noopener noreferrer">Open NASA Exoplanet Archive ↗</a><small class="system-foot" id="systemFoot">Exact Gaia DR3 identifier lookup. A missing result is not evidence that a star has no planets.</small></section><button id="copyCoordinates" type="button" hidden>Copy coordinates</button><button id="courseBtn" type="button" hidden>Set course · warp to destination</button></aside>
 <a class="back" href="../">← Observatory home</a>
 <div class="legend"><span><i class="dot planet"></i>Solar System object</span><span><i class="dot research"></i>Project Dyson target</span><span><i class="dot gaia"></i>Gaia DR3 star</span></div>
 <section class="mission-panel" id="missionPanel" aria-label="Guided discovery tour" hidden><div class="mission-top"><span>GUIDED DISCOVERY / SOLAR SYSTEM → STARS</span><span id="missionProgress">1 / 10</span></div><h2 id="missionTitle">Welcome to the neighborhood</h2><p id="missionText">Begin at Earth and follow a short route through real Solar System destinations.</p><div class="mission-source" id="missionSource">Data: live planetary ephemeris · Astronomy Engine</div><div class="mission-controls"><button id="missionClose" type="button">Close tour</button><button id="missionBack" type="button" disabled>Back</button><button class="mission-next" id="missionNext" type="button">Next stop →</button></div></section>
@@ -69,7 +69,7 @@ const scene=new THREE.Scene();scene.background=new THREE.Color(0x020711);
 const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.01,3000);camera.position.set(0,1.3,5.5);
 const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:"high-performance"});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;host.appendChild(renderer.domElement);
 const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.055;controls.minDistance=1.35;controls.maxDistance=320;controls.enablePan=false;controls.rotateSpeed=.48;controls.zoomSpeed=.75;
-scene.add(new THREE.AmbientLight(0x7894b5,.62));const sun=new THREE.DirectionalLight(0xfff0d8,3.1);sun.position.set(-7,4,8);scene.add(sun);
+scene.add(new THREE.AmbientLight(0x7894b5,.22));scene.add(new THREE.HemisphereLight(0x9fc9ff,0x080b16,.24));const sun=new THREE.DirectionalLight(0xfff0d8,4.0);sun.position.set(-7,4,8);scene.add(sun);
 const loader=new THREE.TextureLoader();loader.setCrossOrigin("anonymous");
 function tex(url){const t=loader.load(url,undefined,undefined,()=>toast("Some surface imagery could not load; procedural rendering remains available."));t.colorSpace=THREE.SRGBColorSpace;return t}
 const urls={earth:"https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg",earthNormal:"https://threejs.org/examples/textures/planets/earth_normal_2048.jpg",earthSpec:"https://threejs.org/examples/textures/planets/earth_specular_2048.jpg",cloud:"https://threejs.org/examples/textures/planets/earth_clouds_1024.png",moon:"https://threejs.org/examples/textures/planets/moon_1024.jpg",mercury:"https://threejs.org/examples/textures/planets/mercury.jpg",mars:"https://threejs.org/examples/textures/planets/mars_1k_color.jpg",venus:"https://threejs.org/examples/textures/planets/venus_surface.jpg",jupiter:"https://threejs.org/examples/textures/planets/jupiter.jpg",saturn:"https://threejs.org/examples/textures/planets/saturn.jpg",uranus:"https://threejs.org/examples/textures/planets/uranus.jpg",neptune:"https://threejs.org/examples/textures/planets/neptune.jpg"};
@@ -111,7 +111,7 @@ async function loadGaiaSky(){try{
  toast("Real Gaia DR3 background loaded: "+gaiaSkyStatus.loaded.toLocaleString()+" stars.");
  }catch(error){gaiaSkyStatus.failed=true;console.error("Gaia DR3 all-sky background failed",error);toast("Gaia DR3 background stars are unavailable in this browser session; no synthetic stars are substituted.");}}
 
-const sunGlow=new THREE.PointLight(0xffd9a0,2.5,100);sunGlow.position.set(-35,12,-55);scene.add(sunGlow);
+sunGlow=new THREE.PointLight(0xffd9a0,3.2,100);scene.add(sunGlow);syncSunLighting();
 
 // Optional starship piloting mode. The ship is a stylized original science-vessel silhouette.
 const enterprise=new THREE.Group();enterprise.visible=false;scene.add(enterprise);
@@ -171,6 +171,12 @@ const bodyMeta={
 };
 const AU_KM=149597870.7;
 const planetObjects={Mercury:mercury,Venus:venus,Moon:moon,Mars:mars,Jupiter:jupiter,Saturn:saturn,Uranus:uranus,Neptune:neptune};
+// Planet radii share one common multiplier, preserving real relative diameters while remaining visible.
+// The multiplier is intentionally visual; it is not a claim of a 1:1 planet-to-orbit scale.
+const earthVisualRadius=.18,earthRadiusRatio={Mercury:.383,Venus:.949,Moon:.272,Mars:.532,Jupiter:10.97,Saturn:9.14,Uranus:3.98,Neptune:3.86};
+earth.scale.setScalar(earthVisualRadius);
+for(const [name,ratio] of Object.entries(earthRadiusRatio)){const body=planetObjects[name];if(body)body.scale.setScalar(earthVisualRadius*ratio);}
+
 // Axial tilts are shown relative to the scene reference plane; visual planet sizes and distances remain exaggerated/compressed.
 const axialTiltDeg={Earth:23.44,Moon:6.68,Mercury:0.034,Venus:177.4,Mars:25.19,Jupiter:3.13,Saturn:26.73,Uranus:97.77,Neptune:28.32};
 for(const [name,deg] of Object.entries(axialTiltDeg)){const body=name==="Earth"?earth:planetObjects[name];if(body)body.rotation.z=THREE.MathUtils.degToRad(deg);}
@@ -375,7 +381,36 @@ starCatalogBtn.addEventListener("click",()=>{const opening=starCatalog.hidden;st
 document.querySelector("#starCatalogFilter").addEventListener("input",event=>renderStarCatalog(event.target.value));
 
 let scanFrame=0,scanStarted=0,scanActive=false;
-const scanReticle=document.querySelector("#scanReticle"),scanLabel=document.querySelector("#scanLabel"),scanStatus=document.querySelector("#scanStatus"),scanButton=document.querySelector("#scanBtn");
+const scanReticle=document.querySelector("#scanReticle"),scanLabel=document.querySelector("#scanLabel"),scanStatus=document.querySelector("#scanStatus"),scanButton=document.querySelector("#scanBtn"),courseButton=document.querySelector("#courseBtn");
+let selectedCourse=null,scanLockTimer=0;
+const scanBeamGeometry=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3()]);
+const scanBeam=new THREE.Line(scanBeamGeometry,new THREE.LineBasicMaterial({color:0x8cecff,transparent:true,opacity:.9,depthWrite:false}));
+scanBeam.visible=false;scene.add(scanBeam);
+function setCourse(obj,label,kind,lightYears=null){
+ selectedCourse={position:obj.position.clone(),label,kind,lightYears};
+ courseButton.hidden=false;courseButton.textContent=kind==="physical"?"Set course · "+label:"Set survey course · "+label;
+}
+function flySelectedCourse(){
+ if(!selectedCourse)return;
+ if(!enterpriseMode)setEnterpriseMode(true);
+ const start=enterprise.position.clone(),end=selectedCourse.position.clone(),delta=end.clone().sub(start),distance=delta.length();
+ if(distance<.01){toast("Already at this navigation waypoint.");return;}
+ enterprise.quaternion.setFromUnitVectors(shipForward,delta.clone().normalize());
+ const duration=Math.max(2200,Math.min(7000,2100+Math.sqrt(distance)*170)),started=performance.now();
+ setWarp(true);scanStatus.textContent="WARP TRANSIT · "+selectedCourse.label.toUpperCase();scanStatus.classList.add("visible");
+ function transit(now){
+  const t=Math.min(1,(now-started)/duration),e=t*t*(3-2*t);
+  enterprise.position.lerpVectors(start,end,e);updateFlightCamera(1/60);
+  if(t<1){requestAnimationFrame(transit);return;}
+  setWarp(false);scanStatus.classList.remove("visible");
+  if(selectedCourse.kind==="physical"&&Number.isFinite(selectedCourse.lightYears)){
+   toast("ARRIVAL · "+selectedCourse.label+" · Gaia distance estimate "+selectedCourse.lightYears.toFixed(2)+" light-years.");
+  }else toast("ARRIVAL AT SURVEY VECTOR · "+selectedCourse.label+" · physical distance unknown; this is a catalogue sky direction, not a confirmed stellar-system location.");
+  document.querySelector("#objectName").textContent=selectedCourse.label;
+ }
+ requestAnimationFrame(transit);
+}
+courseButton.addEventListener("click",flySelectedCourse);
 function scanAimTarget(){
  const direction=new THREE.Vector3();camera.getWorldDirection(direction);
  const origin=camera.getWorldPosition(new THREE.Vector3());
@@ -388,16 +423,16 @@ function scanAimTarget(){
 function finishScan(target){
  if(!target){toast("SCAN COMPLETE · No catalogued object in the reticle. Adjust your heading and scan again.");return;}
  let obj=target.obj;
- if(obj.userData.stellar){showStellarDossier(obj.userData.stellar,obj);return;}
+ if(obj.userData.stellar){setCourse(obj.userData.stellar?obj:null,obj.userData.stellar.name,"physical",obj.userData.stellar.ly);showStellarDossier(obj.userData.stellar,obj);return;}
  if(obj.userData.resolved){const item=obj.userData.resolved;clearExtraDossier();showCoordinates(item.ra,item.dec,"J2000 / ICRS");document.querySelector("#objectName").textContent=item.name;document.querySelector("#objectDesc").textContent="Named astronomical object resolved from the entered identifier. This scan confirms a catalogue position only; distance and physical properties are not inferred.";document.querySelector("#objectProvenance").textContent="Resolver: "+item.source+" · "+item.query+" · RA "+item.ra.toFixed(6)+"°, Dec "+item.dec.toFixed(6)+"°.";document.querySelector("#objectType").textContent="Resolved sky position";document.querySelector("#objectRange").textContent="Distance not established";toast("SCAN COMPLETE · "+item.name);return;}
- if(obj.userData.row){const row=obj.userData.row;clearExtraDossier();document.querySelector("#objectName").textContent=row.id||row.source_id||"Research target";document.querySelector("#objectDesc").textContent="Public AllWISE catalogue source selected for research review. A catalogue match is not evidence of a Dyson sphere or artificial structure.";document.querySelector("#objectProvenance").textContent="Source: public AllWISE research snapshot · coordinates identify sky direction only.";document.querySelector("#objectType").textContent="AllWISE research target";document.querySelector("#objectRange").textContent="Distance not established";toast("SCAN COMPLETE · AllWISE target identified; no candidate conclusion.");return;}
+ if(obj.userData.row){const row=obj.userData.row;setCourse(obj,row.id||row.source_id||"Project Dyson survey target","direction-only");clearExtraDossier();document.querySelector("#objectName").textContent=row.id||row.source_id||"Research target";document.querySelector("#objectDesc").textContent="Public AllWISE catalogue source selected for research review. A catalogue match is not evidence of a Dyson sphere or artificial structure.";document.querySelector("#objectProvenance").textContent="Source: public AllWISE research snapshot · coordinates identify sky direction only.";document.querySelector("#objectType").textContent="AllWISE research target";document.querySelector("#objectRange").textContent="Distance not established";toast("SCAN COMPLETE · AllWISE target identified; no candidate conclusion.");return;}
  const name=obj.userData.name;
- if(name){clearExtraDossier();const p=planetPositions[name];const meta=bodyMeta[name.toLowerCase()];document.querySelector("#objectName").textContent=name;document.querySelector("#objectDesc").textContent=meta?meta.desc:"Solar System object. Surface appearance is rendered for visual exploration.";document.querySelector("#objectProvenance").textContent=p?"Source: Astronomy Engine geocentric ephemeris · updated "+(ephemerisUpdatedAt?ephemerisUpdatedAt.toISOString():"when available")+". Rendered size and scene distance are exaggerated/compressed.":"Source: Observatory Solar System scene.";document.querySelector("#objectType").textContent=meta?meta.type:"Solar System object";document.querySelector("#objectRange").textContent=p?formatDistance(p.distanceAU,name):"Home position";toast("SCAN COMPLETE · "+name+" dossier ready.");return;}
+ if(name){courseButton.hidden=true;selectedCourse=null;clearExtraDossier();const p=planetPositions[name];const meta=bodyMeta[name.toLowerCase()];document.querySelector("#objectName").textContent=name;document.querySelector("#objectDesc").textContent=meta?meta.desc:"Solar System object. Surface appearance is rendered for visual exploration.";document.querySelector("#objectProvenance").textContent=p?"Source: Astronomy Engine geocentric ephemeris · updated "+(ephemerisUpdatedAt?ephemerisUpdatedAt.toISOString():"when available")+". Rendered size and scene distance are exaggerated/compressed.":"Source: Observatory Solar System scene.";document.querySelector("#objectType").textContent=meta?meta.type:"Solar System object";document.querySelector("#objectRange").textContent=p?formatDistance(p.distanceAU,name):"Home position";toast("SCAN COMPLETE · "+name+" dossier ready.");return;}
  toast("SCAN COMPLETE · Object identity unavailable.");
 }
 function startScan(){
  if(scanActive)return;scanActive=true;const target=scanAimTarget();scanStarted=performance.now();scanReticle.classList.add("scanning");scanButton.classList.add("scanning");scanButton.textContent="◉ Scanning…";scanLabel.textContent="ANALYSING SPECTRUM";scanStatus.textContent=target?"LOCK ACQUIRED · ANALYSING OBJECT":"SWEEPING FIELD · SEARCHING CATALOGUES";scanStatus.classList.add("visible");
- const duration=2100;function tick(now){const elapsed=now-scanStarted,progress=Math.min(1,elapsed/duration);scanLabel.textContent=progress<.35?"ACQUIRING SIGNAL":progress<.78?"READING CATALOGUE":"VERIFYING DATA";if(progress<1){scanFrame=requestAnimationFrame(tick);return;}scanActive=false;scanReticle.classList.remove("scanning");scanButton.classList.remove("scanning");scanButton.textContent="◎ Scan";scanLabel.textContent="AIM AT OBJECT";scanStatus.classList.remove("visible");finishScan(target);}scanFrame=requestAnimationFrame(tick);
+ const duration=2100;function tick(now){const elapsed=now-scanStarted,progress=Math.min(1,elapsed/duration);scanLabel.textContent=progress<.35?"ACQUIRING SIGNAL":progress<.78?"READING CATALOGUE":"VERIFYING DATA";if(progress<1){scanFrame=requestAnimationFrame(tick);return;}scanActive=false;scanReticle.classList.remove("scanning");scanButton.classList.remove("scanning");scanButton.textContent="◎ Scan";scanLabel.textContent="AIM AT OBJECT";scanStatus.classList.remove("visible");scanBeam.visible=false;finishScan(target);}scanFrame=requestAnimationFrame(tick);
 }
 scanButton.addEventListener("click",startScan);
 
@@ -406,7 +441,8 @@ const destination=obj.position.clone(),direction=destination.clone().normalize()
 if(!fastTravelCamera(camEnd,destination,null,row.id||row.source_id||"Research target")){const camStart=camera.position.clone(),lookStart=controls.target.clone(),tStart=performance.now();controls.enabled=false;
 function targetFlight(now){const t=Math.min(1,(now-tStart)/1500),e=1-Math.pow(1-t,3);camera.position.lerpVectors(camStart,camEnd,e);controls.target.lerpVectors(lookStart,destination,e);if(t<1)requestAnimationFrame(targetFlight);else controls.enabled=true}requestAnimationFrame(targetFlight);}
 toast("Travelling to catalogue sky position. Distance is not established.");}}});
-let last=0;function animate(now){requestAnimationFrame(animate);const dt=Math.min(.05,(now-last)/1000||0);last=now;earth.rotation.y+=dt*.025;cloud.rotation.y+=dt*.03;Object.values(planetObjects).forEach((body,i)=>body.rotation.y+=dt*(.006+i*.0015));
+let last=0;function animate(now){requestAnimationFrame(animate);const dt=Math.min(.05,(now-last)/1000||0);last=now;
+ if(now-scanLockTimer>180&&!scanActive){scanLockTimer=now;const lock=scanAimTarget();if(lock){const obj=lock.obj,name=obj.userData.stellar?.name||obj.userData.row?.id||obj.userData.resolved?.name||obj.userData.name||"CATALOGUE OBJECT";scanLabel.textContent="LOCK · "+String(name).slice(0,30).toUpperCase();}else scanLabel.textContent="AIM AT OBJECT";}earth.rotation.y+=dt*.025;cloud.rotation.y+=dt*.03;Object.values(planetObjects).forEach((body,i)=>body.rotation.y+=dt*(.006+i*.0015));
  if(enterpriseMode){
   const yaw=((flightKeys.has("KeyA")||flightKeys.has("ArrowLeft"))?1:0)-((flightKeys.has("KeyD")||flightKeys.has("ArrowRight"))?1:0);
   const pitch=((flightKeys.has("ArrowDown")||flightKeys.has("ArrowDownPitch"))?1:0)-((flightKeys.has("ArrowUp")||flightKeys.has("ArrowUpPitch"))?1:0);
