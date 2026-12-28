@@ -64,7 +64,7 @@ const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamp
 scene.add(new THREE.AmbientLight(0x7894b5,.62));const sun=new THREE.DirectionalLight(0xfff0d8,3.1);sun.position.set(-7,4,8);scene.add(sun);
 const loader=new THREE.TextureLoader();loader.setCrossOrigin("anonymous");
 function tex(url){const t=loader.load(url,undefined,undefined,()=>toast("Some surface imagery could not load; procedural rendering remains available."));t.colorSpace=THREE.SRGBColorSpace;return t}
-const urls={earth:"https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg",earthNormal:"https://threejs.org/examples/textures/planets/earth_normal_2048.jpg",earthSpec:"https://threejs.org/examples/textures/planets/earth_specular_2048.jpg",cloud:"https://threejs.org/examples/textures/planets/earth_clouds_1024.png",moon:"https://threejs.org/examples/textures/planets/moon_1024.jpg",mars:"https://threejs.org/examples/textures/planets/mars_1k_color.jpg",venus:"https://threejs.org/examples/textures/planets/venus_surface.jpg",jupiter:"https://threejs.org/examples/textures/planets/jupiter.jpg"};
+const urls={earth:"https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg",earthNormal:"https://threejs.org/examples/textures/planets/earth_normal_2048.jpg",earthSpec:"https://threejs.org/examples/textures/planets/earth_specular_2048.jpg",cloud:"https://threejs.org/examples/textures/planets/earth_clouds_1024.png",moon:"https://threejs.org/examples/textures/planets/moon_1024.jpg",mercury:"https://threejs.org/examples/textures/planets/mercury.jpg",mars:"https://threejs.org/examples/textures/planets/mars_1k_color.jpg",venus:"https://threejs.org/examples/textures/planets/venus_surface.jpg",jupiter:"https://threejs.org/examples/textures/planets/jupiter.jpg",saturn:"https://threejs.org/examples/textures/planets/saturn.jpg",uranus:"https://threejs.org/examples/textures/planets/uranus.jpg",neptune:"https://threejs.org/examples/textures/planets/neptune.jpg"};
 const sphere=new THREE.SphereGeometry(1,64,48),objects={};
 function planet(name,radius,texture,position,opts={}){const material=new THREE.MeshStandardMaterial({map:texture?tex(texture):null,color:opts.color||0xffffff,roughness:opts.roughness??.9,metalness:0});const mesh=new THREE.Mesh(sphere,material);mesh.scale.setScalar(radius);mesh.position.set(...position);mesh.userData={name};scene.add(mesh);objects[name.toLowerCase()]=mesh;if(opts.glow){const glow=new THREE.Mesh(new THREE.SphereGeometry(radius*1.08,48,32),new THREE.MeshBasicMaterial({color:opts.glow,transparent:true,opacity:.09,side:THREE.BackSide}));mesh.add(glow)}return mesh}
 const earth=planet("Earth",1,urls.earth,[0,0,0],{glow:0x56b9ff});
@@ -75,11 +75,11 @@ const moon=planet("Moon",.27,urls.moon,[2.8,.45,-1.2],{color:0xc5cbd0});
 const mars=planet("Mars",.43,urls.mars,[-4.1,.5,-2.8],{color:0xd77b56});
 const venus=planet("Venus",.62,urls.venus,[4.7,-.3,-3.7],{color:0xd9b77e});
 const jupiter=planet("Jupiter",.88,urls.jupiter,[-7.8,1.5,-6.8],{color:0xd7b58e});
-const saturn=planet("Saturn",.74,null,[8.5,1.4,-8],{color:0xd9bd8d});
-const mercury=planet("Mercury",.22,null,[3,0,-2],{color:0x9c9a94});
-const uranus=planet("Uranus",.55,null,[-9,0,-8],{color:0x8bd6d5});
-const neptune=planet("Neptune",.53,null,[10,0,-12],{color:0x426de0});
-const ring=new THREE.Mesh(new THREE.RingGeometry(.95,1.55,96),new THREE.MeshStandardMaterial({color:0xbca77f,side:THREE.DoubleSide,transparent:true,opacity:.7,roughness:1}));ring.rotation.x=Math.PI/2.25;saturn.add(ring);
+const saturn=planet("Saturn",.74,urls.saturn,[8.5,1.4,-8],{color:0xffffff});
+const mercury=planet("Mercury",.22,urls.mercury,[3,0,-2],{color:0xffffff});
+const uranus=planet("Uranus",.55,urls.uranus,[-9,0,-8],{color:0xffffff});
+const neptune=planet("Neptune",.53,urls.neptune,[10,0,-12],{color:0xffffff});
+const ring=new THREE.Mesh(new THREE.RingGeometry(.95,1.55,128),new THREE.MeshStandardMaterial({color:0xd2c5a6,side:THREE.DoubleSide,transparent:true,opacity:.66,roughness:1}));ring.rotation.x=Math.PI/2;saturn.add(ring);
 const starGeo=new THREE.BufferGeometry(),starPos=[];for(let i=0;i<5000;i++){const v=new THREE.Vector3().randomDirection().multiplyScalar(180+Math.random()*700);starPos.push(v.x,v.y,v.z)}starGeo.setAttribute("position",new THREE.Float32BufferAttribute(starPos,3));const starMat=new THREE.PointsMaterial({color:0xc7e5ff,size:.8,sizeAttenuation:false,transparent:true,opacity:.82});scene.add(new THREE.Points(starGeo,starMat));
 const sunGlow=new THREE.PointLight(0xffd9a0,2.5,100);sunGlow.position.set(-35,12,-55);scene.add(sunGlow);
 const bodyMeta={
@@ -94,6 +94,9 @@ const bodyMeta={
 };
 const AU_KM=149597870.7;
 const planetObjects={Mercury:mercury,Venus:venus,Moon:moon,Mars:mars,Jupiter:jupiter,Saturn:saturn,Uranus:uranus,Neptune:neptune};
+// Axial tilts are shown relative to the scene reference plane; visual planet sizes and distances remain exaggerated/compressed.
+const axialTiltDeg={Earth:23.44,Moon:6.68,Mercury:0.034,Venus:177.4,Mars:25.19,Jupiter:3.13,Saturn:26.73,Uranus:97.77,Neptune:28.32};
+for(const [name,deg] of Object.entries(axialTiltDeg)){const body=name==="Earth"?earth:planetObjects[name];if(body)body.rotation.z=THREE.MathUtils.degToRad(deg);}
 const planetPositions={};
 let ephemerisUpdatedAt=null;
 function sceneVector(v){return new THREE.Vector3(v.x,v.z,-v.y);}
