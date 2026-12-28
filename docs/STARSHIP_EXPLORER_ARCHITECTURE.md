@@ -156,3 +156,12 @@ The optional guided tour now includes Earth, the Moon, all eight planets, and a 
 ### Interstellar camera transition (draft PR #8)
 
 Selecting a Gaia DR3 local-star waypoint now uses a longer, eased camera flight with a subtle arc and a temporary accessible transit notice. The notice explicitly identifies this as a visual camera transition between separately scaled map regions, not real-time spacecraft travel. The endpoint remains the star's inverse-parallax 3D waypoint; the camera approach distance is bounded for usability. The selected-star dossier and radial parallax-uncertainty cue remain visible. No additional catalogue records or external queries are introduced.
+
+
+### Exact Gaia-linked exoplanet system dossier (draft PR #8)
+
+Selecting a loaded Gaia DR3 nearby star now triggers a bounded, single-host lookup against the NASA Exoplanet Archive TAP service. The query matches the exact Gaia DR3 identifier (`gaia_dr3_id`) in the Planetary Systems Composite Parameters (`pscomppars`) table and excludes records flagged as controversial (`pl_controv_flag = 0`). The dossier displays only returned planet names and archive-supplied discovery/parameter fields (discovery year, method, orbital period, radius, mass, and semi-major axis when available). It links directly to the exact archive query.
+
+A successful empty response is worded as “no records returned for this exact identifier,” not as evidence that the star has no planets. It may reflect archive coverage or cross-identification limits. A failed request is separately labelled unavailable and is never treated as an empty result. The request is initiated only when a Gaia star dossier is opened; a sequence guard prevents a slow response for a previously selected star from overwriting the current dossier.
+
+No planetary bodies or orbits are drawn from assumptions. This is a convenience lookup, not a complete host-star census, a Gaia-to-archive independent cross-match, or a Project Dyson candidate assessment. The NASA Exoplanet Archive documents Gaia DR3 host identifiers in its Planetary Systems tables and supports TAP queries; browser CORS and live endpoint behavior still require runtime validation. The lookup uses public archive access and introduces no paid service.
