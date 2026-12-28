@@ -70,7 +70,7 @@ import {OrbitControls} from "three/addons/controls/OrbitControls.js";
 const host=document.querySelector("#space");
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x020711);
 const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.01,300000);camera.position.set(0,.25,.8);
-const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:"high-performance"});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.22;host.appendChild(renderer.domElement);
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:"high-performance"});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.setClearColor(0x020711,1);renderer.autoClear=true;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.22;host.appendChild(renderer.domElement);
 const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.055;controls.minDistance=.24;controls.maxDistance=200000;controls.enablePan=false;controls.rotateSpeed=.48;controls.zoomSpeed=.9;
 scene.add(new THREE.AmbientLight(0x7894b5,.28));scene.add(new THREE.HemisphereLight(0x9fc9ff,0x080b16,.30));const sun=new THREE.DirectionalLight(0xfff0d8,5.0);sun.position.set(-7,4,8);scene.add(sun);
 const loader=new THREE.TextureLoader();loader.setCrossOrigin("anonymous");
@@ -95,6 +95,22 @@ const ring=new THREE.Mesh(new THREE.RingGeometry(.95,1.55,128),new THREE.MeshSta
 // illustrative Milky Way haze adds galactic structure without pretending to be a survey.
 const gaiaSkyGroup=new THREE.Group();scene.add(gaiaSkyGroup);
 const milkyWayGroup=new THREE.Group();scene.add(milkyWayGroup);
+// A restrained, deterministic visual starfield guarantees that the sky never looks empty
+// while Gaia DR3 is loading or temporarily unavailable. These points are illustrative,
+// not catalogue measurements; Gaia stars are rendered as a separate, provenance-labelled layer.
+{
+ const positions=[],colors=[];let seed=0x51a7d;
+ const random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
+ for(let i=0;i<1800;i++){
+  const y=random()*2-1,phi=random()*Math.PI*2,r=Math.sqrt(1-y*y),radius=675;
+  positions.push(Math.cos(phi)*r*radius,y*radius,Math.sin(phi)*r*radius);
+  const warm=random(),brightness=.45+Math.pow(random(),3)*.55;
+  colors.push(brightness*(.72+.28*warm),brightness*(.78+.18*warm),brightness);
+ }
+ const geometry=new THREE.BufferGeometry();geometry.setAttribute("position",new THREE.Float32BufferAttribute(positions,3));geometry.setAttribute("color",new THREE.Float32BufferAttribute(colors,3));
+ const points=new THREE.Points(geometry,new THREE.PointsMaterial({size:1.8,sizeAttenuation:false,vertexColors:true,transparent:true,opacity:.82,depthWrite:false,depthTest:false}));
+ points.renderOrder=-1;milkyWayGroup.add(points);
+}
 const galacticNorthRa=192.85948*Math.PI/180,galacticNorthDec=27.12825*Math.PI/180;
 const galacticNorth=new THREE.Vector3(Math.cos(galacticNorthDec)*Math.cos(galacticNorthRa),-Math.cos(galacticNorthDec)*Math.sin(galacticNorthRa),-Math.sin(galacticNorthDec)).normalize();
 const milkyWayMaterial=new THREE.ShaderMaterial({
@@ -136,7 +152,7 @@ async function loadGaiaSky(){try{
  document.querySelector("#objectProvenance").textContent="Gaia DR3 bright-star sky: up to 4,000 measured directions on a distant reference shell. Nearby stars in the interstellar view use parallax-derived 3D distances. The diffuse Milky Way band is illustrative galactic context, not a measured map.";
  document.querySelector("#starsBtn").textContent="Local stars · "+stellarTargets.length;
  toast("Real Gaia DR3 background loaded: "+gaiaSkyStatus.loaded.toLocaleString()+" stars.");
- }catch(error){gaiaSkyStatus.failed=true;console.error("Gaia DR3 all-sky background failed",error);toast("Gaia DR3 background stars are unavailable in this browser session; no synthetic stars are substituted.");}}
+ }catch(error){gaiaSkyStatus.failed=true;console.error("Gaia DR3 all-sky background failed",error);document.querySelector("#objectProvenance").textContent="Illustrative starfield shown. Gaia DR3 measured star directions could not be loaded in this browser session; catalogue stars are not being represented by the decorative background.";toast("Gaia DR3 unavailable · illustrative background stars remain visible.");}}
 
 const earthVisualRadius=.18;
 let sunVisual=null;
