@@ -151,3 +151,8 @@ The tour copy distinguishes live ephemeris positions, compressed visual navigati
 ### Complete Solar System discovery route (draft PR #8)
 
 The optional guided tour now includes Earth, the Moon, all eight planets, and a final nearby-star stop when Gaia DR3 data has loaded. The Mercury, Venus, and Uranus stops add concise introductory science notes, with NASA Solar System Exploration named as the reference source. Planetary navigation continues to use the existing ephemeris-driven destination controls; the scene remains visually compressed and is not a physical-scale model. The final Gaia stop still selects only the nearest star in the current browser-loaded preview and explicitly describes its inverse-parallax distance estimate and incomplete sample. No additional archive query, astronomical record, or research result is created by the tour.
+
+
+### Interstellar camera transition (draft PR #8)
+
+Selecting a Gaia DR3 local-star waypoint now uses a longer, eased camera flight with a subtle arc and a temporary accessible transit notice. The notice explicitly identifies this as a visual camera transition between separately scaled map regions, not real-time spacecraft travel. The endpoint remains the star's inverse-parallax 3D waypoint; the camera approach distance is bounded for usability. The selected-star dossier and radial parallax-uncertainty cue remain visible. No additional catalogue records or external queries are introduced.
