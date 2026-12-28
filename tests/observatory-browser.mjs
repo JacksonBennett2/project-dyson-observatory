@@ -95,6 +95,9 @@ try {
   assert.equal(review.source.physical_distance, "unknown");
   assert.equal(review.evidence_checks.photometry, true);
   assert(review.interpretation_guardrails.some(item => item.includes("physical association")));
+  const investigationDesktopBox = await page.locator("#investigationPanel").boundingBox();
+  const heroDesktopBox = await page.locator(".hero").boundingBox();
+  assert(investigationDesktopBox && heroDesktopBox && investigationDesktopBox.y >= heroDesktopBox.y + heroDesktopBox.height, "desktop investigation panel should not cover the hero copy");
   await page.screenshot({ path: "artifacts/desktop-investigation.png", fullPage: false });
 
   // Mobile viewport: ensure the ship's touch controls fit and actually thrust/warp.
@@ -110,6 +113,11 @@ try {
   await mobile.locator("#flightPad").waitFor({ state: "visible", timeout: 10000 });
   const padBox = await mobile.locator("#flightPad").boundingBox();
   assert(padBox && padBox.x >= 0 && padBox.y >= 0 && padBox.x + padBox.width <= 390 && padBox.y + padBox.height <= 844, "touch flight pad should remain inside the mobile viewport");
+  assert.equal(await mobile.locator(".hero").isVisible(), false, "mobile flight mode should clear the hero from the flight deck");
+  assert.equal(await mobile.locator(".name-search").isVisible(), false, "mobile flight mode should hide the object search overlay");
+  assert.equal(await mobile.locator(".hint").isVisible(), false, "mobile flight mode should hide the non-flight navigation hint");
+  const mobileReadoutBox = await mobile.locator(".readout").boundingBox();
+  assert(mobileReadoutBox && mobileReadoutBox.y + mobileReadoutBox.height <= padBox.y, "mobile destination readout should not overlap the touch flight pad");
   const forward = mobile.locator('[data-flight="forward"]');
   await forward.evaluate(el => el.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, cancelable: true, pointerType: "touch", pointerId: 1 })));
   await mobile.waitForTimeout(400);
