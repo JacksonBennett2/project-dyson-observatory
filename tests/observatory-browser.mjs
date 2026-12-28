@@ -21,6 +21,15 @@ try {
   const canvasBox = await page.locator("#space canvas").boundingBox();
   assert(canvasBox && canvasBox.width > 1000 && canvasBox.height > 700, "desktop WebGL canvas should fill the flight deck");
   assert.equal((await page.locator("#objectName").textContent()).trim(), "Earth", "explorer should begin at Earth");
+  assert.equal(await page.locator("#heroMissionBtn").isVisible(), true, "guided mission should be discoverable from the flight-deck hero");
+  assert.equal(await page.locator("#heroEnterpriseBtn").isVisible(), true, "Enterprise mode should be discoverable from the flight-deck hero");
+  await page.locator("#heroMissionBtn").click();
+  await page.locator("#missionPanel").waitFor({ state: "visible" });
+  await page.locator("#missionClose").click();
+  await page.locator("#heroEnterpriseBtn").click();
+  await page.locator("#enterpriseHud").waitFor({ state: "visible" });
+  await page.locator("#heroEnterpriseBtn").click();
+  await page.locator("#enterpriseHud").waitFor({ state: "hidden" });
   await page.screenshot({ path: "artifacts/desktop-earth.png", fullPage: false });
 
   // Check destination frame transitions and ordinary orbit/zoom input.
@@ -120,6 +129,8 @@ try {
   await mobile.waitForTimeout(2500);
   const mobileCanvas = await mobile.locator("#space canvas").boundingBox();
   assert(mobileCanvas && mobileCanvas.width >= 380, "mobile canvas should fill the viewport width");
+  assert.equal(await mobile.locator("#heroMissionBtn").isVisible(), true, "mobile users should see the guided mission quick start");
+  assert.equal(await mobile.locator("#heroEnterpriseBtn").isVisible(), true, "mobile users should see the Enterprise quick start");
   await mobile.locator(".toolbar").evaluate(el => { el.scrollLeft = el.scrollWidth; });
   await mobile.locator("#enterpriseBtn").click();
   await mobile.locator("#flightPad").waitFor({ state: "visible", timeout: 10000 });
