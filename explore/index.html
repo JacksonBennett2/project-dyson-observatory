@@ -182,11 +182,6 @@ const planetObjects={Mercury:mercury,Venus:venus,Moon:moon,Mars:mars,Jupiter:jup
 const earthRadiusRatio={Mercury:.383,Venus:.949,Moon:.272,Mars:.532,Jupiter:10.97,Saturn:9.14,Uranus:3.98,Neptune:3.86};
 earth.scale.setScalar(earthVisualRadius); // SphereGeometry is unit radius; use the same radius convention as the other planets.
 for(const [name,ratio] of Object.entries(earthRadiusRatio)){const body=planetObjects[name];if(body)body.scale.setScalar(earthVisualRadius*ratio);}
-
-// Axial tilts are shown relative to the scene reference plane; visual planet sizes and distances remain exaggerated/compressed.
-const axialTiltDeg={Earth:23.44,Moon:6.68,Mercury:0.034,Venus:177.4,Mars:25.19,Jupiter:3.13,Saturn:26.73,Uranus:97.77,Neptune:28.32};
-for(const [name,deg] of Object.entries(axialTiltDeg)){const body=name==="Earth"?earth:planetObjects[name];if(body)body.rotation.z=THREE.MathUtils.degToRad(deg);}
-
 const planetPointSources=[];
 const pointCanvas=document.createElement("canvas");pointCanvas.width=pointCanvas.height=64;
 const pointContext=pointCanvas.getContext("2d"),pointGradient=pointContext.createRadialGradient(32,32,0,32,32,32);
@@ -197,6 +192,11 @@ function addPlanetPointSource(body,color){const sprite=new THREE.Sprite(new THRE
 addPlanetPointSource(earth,0xb8e6ff);
 for(const [name,body] of Object.entries(planetObjects)){const colors={Mercury:0xd8d0c2,Venus:0xffe4ad,Moon:0xe5e5e5,Mars:0xff9c75,Jupiter:0xf4d0a2,Saturn:0xf3dfb8,Uranus:0x9ce9e8,Neptune:0x8eabff};addPlanetPointSource(body,colors[name]||0xffffff);}
 function updatePlanetPointSources(){const towardCamera=new THREE.Vector3(),focalPixels=innerHeight/(2*Math.tan(THREE.MathUtils.degToRad(camera.fov*.5)));for(const item of planetPointSources){const body=item.body,sprite=item.sprite;if(!body.visible){sprite.visible=false;continue;}const radius=body.scale.x,distance=camera.position.distanceTo(body.position),angularRadius=radius/Math.max(.0001,distance)*focalPixels,opacity=THREE.MathUtils.clamp((4.8-angularRadius)/3.2,0,.58);sprite.visible=opacity>.015;if(!sprite.visible)continue;towardCamera.copy(camera.position).sub(body.position).normalize();sprite.position.copy(body.position).addScaledVector(towardCamera,radius*1.012);sprite.material.opacity=opacity;}}
+
+// Axial tilts are shown relative to the scene reference plane; visual planet sizes and distances remain exaggerated/compressed.
+const axialTiltDeg={Earth:23.44,Moon:6.68,Mercury:0.034,Venus:177.4,Mars:25.19,Jupiter:3.13,Saturn:26.73,Uranus:97.77,Neptune:28.32};
+for(const [name,deg] of Object.entries(axialTiltDeg)){const body=name==="Earth"?earth:planetObjects[name];if(body)body.rotation.z=THREE.MathUtils.degToRad(deg);}
+
 const AU_TO_SCENE=4225; // One shared physical scale for Earth radius, planetary radii and AU distances.
 const planetPositions={};
 let ephemerisUpdatedAt=null,solarDirection=new THREE.Vector3(-.5,.3,.8);
