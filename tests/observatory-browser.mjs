@@ -51,7 +51,7 @@ try {
   await page.locator("#enterpriseBtn").click();
   await page.locator("#enterpriseHud").waitFor({ state: "visible" });
   const headingBefore = await page.locator("#flightAttitude").textContent();
-  const headingBeforeDeg = Number(headingBefore.match(/HEADING (\\d+)/)[1]);
+  const headingBeforeDeg = Number(headingBefore.match(/HEADING (\d+)/)[1]);
   const flightCanvasBox = await canvas.boundingBox();
   await page.mouse.move(flightCanvasBox.x + flightCanvasBox.width * .5, flightCanvasBox.y + flightCanvasBox.height * .5);
   await page.mouse.down();
@@ -59,14 +59,14 @@ try {
   await page.mouse.up();
   await page.waitForTimeout(700);
   const headingAfter = await page.locator("#flightAttitude").textContent();
-  const headingAfterDeg = Number(headingAfter.match(/HEADING (\\d+)/)[1]);
+  const headingAfterDeg = Number(headingAfter.match(/HEADING (\d+)/)[1]);
   const headingDelta = Math.abs(((headingAfterDeg - headingBeforeDeg + 540) % 360) - 180);
   assert(headingDelta > 2, "dragging the flight view should steer the ship heading");
   await page.keyboard.down("ArrowUp");
   await page.waitForTimeout(450);
   await page.keyboard.up("ArrowUp");
   await page.waitForTimeout(150);
-  const pitchAfter = Number((await page.locator("#flightAttitude").textContent()).match(/PITCH (-?\\d+)/)[1]);
+  const pitchAfter = Number((await page.locator("#flightAttitude").textContent()).match(/PITCH (-?\d+)/)[1]);
   assert(pitchAfter > -1, "ArrowUp should pitch the ship upward rather than downward");
   await page.keyboard.down("w");
   await page.waitForTimeout(1200);
@@ -146,7 +146,7 @@ try {
   await mobile.locator(".toolbar").evaluate(el => { el.scrollLeft = el.scrollWidth; });
   await mobile.locator("#enterpriseBtn").click();
   await mobile.locator("#flightPad").waitFor({ state: "visible", timeout: 10000 });
-  const mobileHeadingBefore = Number((await mobile.locator("#flightAttitude").textContent()).match(/HEADING (\\d+)/)[1]);
+  const mobileHeadingBefore = Number((await mobile.locator("#flightAttitude").textContent()).match(/HEADING (\d+)/)[1]);
   const mobileCanvasBox = await mobile.locator("#space canvas").boundingBox();
   await mobile.locator("#space canvas").evaluate((el, p) => {
     el.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, button: 0, pointerId: 44, pointerType: "touch", clientX: p.x, clientY: p.y }));
@@ -154,7 +154,7 @@ try {
     el.dispatchEvent(new PointerEvent("pointerup", { bubbles: true, button: 0, pointerId: 44, pointerType: "touch", clientX: p.x + 70, clientY: p.y }));
   }, { x: mobileCanvasBox.x + 80, y: mobileCanvasBox.y + 180 });
   await mobile.waitForTimeout(700);
-  const mobileHeadingAfter = Number((await mobile.locator("#flightAttitude").textContent()).match(/HEADING (\\d+)/)[1]);
+  const mobileHeadingAfter = Number((await mobile.locator("#flightAttitude").textContent()).match(/HEADING (\d+)/)[1]);
   const mobileHeadingDelta = Math.abs(((mobileHeadingAfter - mobileHeadingBefore + 540) % 360) - 180);
   assert(mobileHeadingDelta > 2, "touch-dragging the flight view should steer the ship heading");
   const pitchUp = mobile.locator('[data-flight="pitchUp"]');
@@ -162,7 +162,7 @@ try {
   await mobile.waitForTimeout(450);
   await pitchUp.evaluate(el => el.dispatchEvent(new PointerEvent("pointerup", { bubbles: true, cancelable: true, pointerType: "touch", pointerId: 45 })));
   await mobile.waitForTimeout(150);
-  const mobilePitch = Number((await mobile.locator("#flightAttitude").textContent()).match(/PITCH (-?\\d+)/)[1]);
+  const mobilePitch = Number((await mobile.locator("#flightAttitude").textContent()).match(/PITCH (-?\d+)/)[1]);
   assert(mobilePitch > -1, "touch pitch-up control should raise the ship's nose");
   assert.equal(await mobile.locator("#toast").evaluate(el => el.classList.contains("show")), false, "mobile flight HUD should not be covered by a duplicate toast");
   const padBox = await mobile.locator("#flightPad").boundingBox();
