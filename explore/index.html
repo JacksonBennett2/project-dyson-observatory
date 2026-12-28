@@ -37,8 +37,9 @@ nav{display:flex;gap:17px;font-size:11px}nav a{color:#b9d0df}
 <div class="legend"><span><i class="dot planet"></i>Solar System object</span><span><i class="dot research"></i>Project Dyson target</span></div>
 <div class="hint">DRAG TO LOOK AROUND · PINCH OR SCROLL TO ZOOM · SELECT A DESTINATION TO TRAVEL</div>
 <div class="toolbar" role="group" aria-label="Navigation destinations">
-<button data-dest="earth" class="active">Earth</button><button data-dest="moon">Moon</button><button data-dest="mars">Mars</button><button data-dest="venus">Venus</button><button data-dest="jupiter">Jupiter</button><span class="separator"></span><button data-dest="deep">Deep space</button><button id="targetsBtn">Research targets</button>
+<button data-dest="earth" class="active">Earth</button><button data-dest="moon">Moon</button><button data-dest="mercury">Mercury</button><button data-dest="venus">Venus</button><button data-dest="mars">Mars</button><button data-dest="jupiter">Jupiter</button><button data-dest="saturn">Saturn</button><button data-dest="uranus">Uranus</button><button data-dest="neptune">Neptune</button><span class="separator"></span><button data-dest="deep">Deep space</button><button id="targetsBtn">Research targets</button>
 </div><div id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.161.0/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from "three";
@@ -62,20 +63,70 @@ const moon=planet("Moon",.27,urls.moon,[2.8,.45,-1.2],{color:0xc5cbd0});
 const mars=planet("Mars",.43,urls.mars,[-4.1,.5,-2.8],{color:0xd77b56});
 const venus=planet("Venus",.62,urls.venus,[4.7,-.3,-3.7],{color:0xd9b77e});
 const jupiter=planet("Jupiter",.88,urls.jupiter,[-7.8,1.5,-6.8],{color:0xd7b58e});
-const saturn=planet("Saturn",.74,null,[8.5,1.4,-8],{color:0xd9bd8d});const ring=new THREE.Mesh(new THREE.RingGeometry(.95,1.55,96),new THREE.MeshStandardMaterial({color:0xbca77f,side:THREE.DoubleSide,transparent:true,opacity:.7,roughness:1}));ring.rotation.x=Math.PI/2.25;saturn.add(ring);
+const saturn=planet("Saturn",.74,null,[8.5,1.4,-8],{color:0xd9bd8d});
+const mercury=planet("Mercury",.22,null,[3,0,-2],{color:0x9c9a94});
+const uranus=planet("Uranus",.55,null,[-9,0,-8],{color:0x8bd6d5});
+const neptune=planet("Neptune",.53,null,[10,0,-12],{color:0x426de0});
+const ring=new THREE.Mesh(new THREE.RingGeometry(.95,1.55,96),new THREE.MeshStandardMaterial({color:0xbca77f,side:THREE.DoubleSide,transparent:true,opacity:.7,roughness:1}));ring.rotation.x=Math.PI/2.25;saturn.add(ring);
 const starGeo=new THREE.BufferGeometry(),starPos=[];for(let i=0;i<5000;i++){const v=new THREE.Vector3().randomDirection().multiplyScalar(180+Math.random()*700);starPos.push(v.x,v.y,v.z)}starGeo.setAttribute("position",new THREE.Float32BufferAttribute(starPos,3));const starMat=new THREE.PointsMaterial({color:0xc7e5ff,size:.8,sizeAttenuation:false,transparent:true,opacity:.82});scene.add(new THREE.Points(starGeo,starMat));
 const sunGlow=new THREE.PointLight(0xffd9a0,2.5,100);sunGlow.position.set(-35,12,-55);scene.add(sunGlow);
-const destinations={earth:{pos:[0,0,0],cam:[0,1.2,4.1],type:"Terrestrial planet",range:"Home position",desc:"Our home world. A living planet seen from the quiet of space."},moon:{pos:[2.8,.45,-1.2],cam:[2.8,.8,1.25],type:"Natural satellite",range:"384,400 km average",desc:"Earth's Moon. A nearby world with ancient impact scars and a long human story."},mars:{pos:[-4.1,.5,-2.8],cam:[-4.1,1.2,-.7],type:"Terrestrial planet",range:"1.52 AU orbital radius",desc:"Mars: a cold desert world with a geologic record of water and a rich exploration history."},venus:{pos:[4.7,-.3,-3.7],cam:[4.7,.8,-1.5],type:"Terrestrial planet",range:"0.72 AU orbital radius",desc:"Venus: a rocky world beneath a dense atmosphere and extreme greenhouse conditions."},jupiter:{pos:[-7.8,1.5,-6.8],cam:[-7.8,3.1,-3.8],type:"Gas giant",range:"5.2 AU orbital radius",desc:"Jupiter: the giant planet, with immense storms and a family of remarkable moons."},deep:{pos:[0,0,0],cam:[0,0,34],type:"Interstellar view",range:"Solar System to deep space",desc:"Beyond the planets, the stars become destinations. Research markers show sky directions; depth is not implied where no reliable distance is available."}};
+const bodyMeta={
+ mercury:{body:"Mercury",type:"Terrestrial planet",radius:.22,desc:"Mercury: a small, cratered world racing around the Sun."},
+ venus:{body:"Venus",type:"Terrestrial planet",radius:.62,desc:"Venus: a rocky world beneath a dense atmosphere and extreme greenhouse conditions."},
+ moon:{body:"Moon",type:"Natural satellite",radius:.27,desc:"Earth's Moon. A nearby world with ancient impact scars and a long human story."},
+ mars:{body:"Mars",type:"Terrestrial planet",radius:.43,desc:"Mars: a cold desert world with a geologic record of water and a rich exploration history."},
+ jupiter:{body:"Jupiter",type:"Gas giant",radius:.88,desc:"Jupiter: the giant planet, with immense storms and a family of remarkable moons."},
+ saturn:{body:"Saturn",type:"Gas giant",radius:.74,desc:"Saturn: a gas giant surrounded by a broad, bright system of icy rings."},
+ uranus:{body:"Uranus",type:"Ice giant",radius:.55,desc:"Uranus: an ice giant whose extreme axial tilt gives it unusual seasons."},
+ neptune:{body:"Neptune",type:"Ice giant",radius:.53,desc:"Neptune: a distant blue ice giant with powerful winds."}
+};
+const AU_KM=149597870.7;
+const planetObjects={Mercury:mercury,Venus:venus,Moon:moon,Mars:mars,Jupiter:jupiter,Saturn:saturn,Uranus:uranus,Neptune:neptune};
+const planetPositions={};
+let ephemerisUpdatedAt=null;
+function sceneVector(v){return new THREE.Vector3(v.x,v.z,-v.y);}
+function compressedDistance(au){return 2.45+Math.log1p(au)*4.0;}
+function formatDistance(au,body){if(body==="Moon")return Math.round(au*AU_KM).toLocaleString()+" km";return au<1?(au*AU_KM).toLocaleString(undefined,{maximumFractionDigits:0})+" km":au.toFixed(3)+" AU";}
+function updateEphemeris(){try{
+ const now=new Date(),A=window.Astronomy;if(!A||!A.GeoVector)throw Error("Astronomy Engine did not load");
+ for(const [name,mesh] of Object.entries(planetObjects)){
+  const vector=A.GeoVector(A.Body[name],now,true),raw=sceneVector(vector),au=Math.hypot(vector.x,vector.y,vector.z);
+  if(!Number.isFinite(au)||au<=0)continue;
+  const direction=raw.normalize(),position=direction.clone().multiplyScalar(compressedDistance(au));
+  mesh.position.copy(position);planetPositions[name]={position,direction,distanceAU:au};
+ }
+ ephemerisUpdatedAt=now;
+ const stamp=now.toISOString().replace("T"," ").slice(0,16)+" UTC";
+ document.querySelector(".status").textContent="EPHEMERIS CURRENT · "+stamp;
+ }catch(err){console.error(err);toast("Live ephemeris unavailable; showing last available scene.");}}
+updateEphemeris();setInterval(updateEphemeris,60000);
+const destinations={earth:{pos:[0,0,0],cam:[0,1.2,4.1],type:"Terrestrial planet",range:"Home position",desc:"Our home world. A living planet seen from the quiet of space."},deep:{pos:[0,0,0],cam:[0,0,34],type:"Interstellar view",range:"Sky-direction layer",desc:"Beyond the planets, the stars become destinations. Project Dyson markers show measured sky directions; depth is not implied where reliable distances are unavailable."}}
 let active="earth",targetMode=true,targets=[],targetGroup=new THREE.Group();scene.add(targetGroup);
-function moveTo(key){const d=destinations[key];if(!d)return;active=key;document.querySelectorAll("[data-dest]").forEach(b=>b.classList.toggle("active",b.dataset.dest===key));document.querySelector("#objectName").textContent=key==="deep"?"Deep space":key[0].toUpperCase()+key.slice(1);document.querySelector("#objectDesc").textContent=d.desc;document.querySelector("#objectType").textContent=d.type;document.querySelector("#objectRange").textContent=d.range;const end=new THREE.Vector3(...d.cam),look=new THREE.Vector3(...d.pos),start=camera.position.clone(),lookStart=controls.target.clone(),t0=performance.now(),duration=1250;controls.enabled=false;function step(now){const t=Math.min(1,(now-t0)/duration),e=1-Math.pow(1-t,3);camera.position.lerpVectors(start,end,e);controls.target.lerpVectors(lookStart,look,e);if(t<1)requestAnimationFrame(step);else controls.enabled=true}requestAnimationFrame(step)}
+function moveTo(key){
+ let pos,cam,type,range,desc;
+ if(key==="earth"){pos=new THREE.Vector3(0,0,0);cam=new THREE.Vector3(0,1.2,4.1);type="Terrestrial planet";range="Home position";desc="Our home world. A living planet seen from the quiet of space.";}
+ else if(key==="deep"){pos=new THREE.Vector3(0,0,0);cam=new THREE.Vector3(0,0,34);type="Interstellar view";range="Sky-direction layer";desc=destinations.deep.desc;}
+ else{
+  const meta=bodyMeta[key],mesh=meta&&planetObjects[meta.body],p=meta&&planetPositions[meta.body];
+  if(!meta||!mesh||!p){toast("That destination is not available yet.");return;}
+  pos=mesh.position.clone();const offset=Math.max(meta.radius*3.6,.9);
+  cam=pos.clone().add(p.direction.clone().multiplyScalar(offset)).add(new THREE.Vector3(0,meta.radius*.55,0));
+  type=meta.type;range=formatDistance(p.distanceAU,meta.body);desc=meta.desc;
+ }
+ active=key;document.querySelectorAll("[data-dest]").forEach(b=>b.classList.toggle("active",b.dataset.dest===key));
+ document.querySelector("#objectName").textContent=key==="deep"?"Deep space":key[0].toUpperCase()+key.slice(1);
+ document.querySelector("#objectDesc").textContent=desc;document.querySelector("#objectType").textContent=type;document.querySelector("#objectRange").textContent=range;
+ const end=cam,start=camera.position.clone(),look=pos,lookStart=controls.target.clone(),t0=performance.now(),duration=1450;controls.enabled=false;
+ function step(now){const t=Math.min(1,(now-t0)/duration),e=1-Math.pow(1-t,3);camera.position.lerpVectors(start,end,e);controls.target.lerpVectors(lookStart,look,e);if(t<1)requestAnimationFrame(step);else controls.enabled=true}requestAnimationFrame(step);
+}
 document.querySelectorAll("[data-dest]").forEach(b=>b.addEventListener("click",()=>moveTo(b.dataset.dest)));
 function toast(s){const el=document.querySelector("#toast");el.textContent=s;el.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove("show"),2600)}
 function markerFor(row,index){const ra=Number(row.ra),dec=Number(row.dec);if(!Number.isFinite(ra)||!Number.isFinite(dec))return;const phi=(90-dec)*Math.PI/180,theta=ra*Math.PI/180;const v=new THREE.Vector3(-Math.sin(phi)*Math.cos(theta),Math.cos(phi),Math.sin(phi)*Math.sin(theta)).normalize().multiplyScalar(62);const g=new THREE.Group();g.position.copy(v);g.lookAt(0,0,0);const core=new THREE.Mesh(new THREE.SphereGeometry(.65,10,8),new THREE.MeshBasicMaterial({color:0xffc77d}));const halo=new THREE.Mesh(new THREE.SphereGeometry(1.35,12,8),new THREE.MeshBasicMaterial({color:0xffb45e,transparent:true,opacity:.22}));g.add(core,halo);g.userData={row};targetGroup.add(g);targets.push(g)}
 async function loadTargets(){try{const r=await fetch("../data/dashboard.json",{cache:"no-store"});if(!r.ok)throw Error("catalogue unavailable");const data=await r.json();(data.sources||[]).forEach(markerFor);toast("Research layer loaded: "+targets.length+" sky-position markers. Distances are not assumed.");}catch(e){toast("Research catalogue could not be loaded. Solar System navigation is still available.");}}
 loadTargets();
 document.querySelector("#targetsBtn").addEventListener("click",()=>{targetMode=!targetMode;targetGroup.visible=targetMode;document.querySelector("#targetsBtn").classList.toggle("active",targetMode);toast(targetMode?"Project Dyson sky-position layer visible.":"Research markers hidden.");});
-const ray=new THREE.Raycaster();ray.params.Points.threshold=1.2;const pointer=new THREE.Vector2();renderer.domElement.addEventListener("pointerdown",e=>{if(e.pointerType==="touch")return;pointer.x=e.clientX/innerWidth*2-1;pointer.y=-(e.clientY/innerHeight)*2+1;ray.setFromCamera(pointer,camera);const hits=ray.intersectObjects(targetGroup.children,true);if(hits.length){let obj=hits[0].object;while(obj.parent&& !obj.userData.row)obj=obj.parent;if(obj.userData.row){const row=obj.userData.row;document.querySelector("#objectName").textContent=row.id||row.source_id||"Research target";document.querySelector("#objectDesc").textContent="A Project Dyson catalogue target. Its marker indicates measured sky direction only; no distance or physical association is implied.";document.querySelector("#objectType").textContent="AllWISE sky position";document.querySelector("#objectRange").textContent="Distance not established";toast("Selected catalogue direction. Open the Deep Sky Atlas for full source records.");}}});
-let last=0;function animate(now){requestAnimationFrame(animate);const dt=Math.min(.05,(now-last)/1000||0);last=now;earth.rotation.y+=dt*.025;cloud.rotation.y+=dt*.03;moon.rotation.y+=dt*.008;mars.rotation.y+=dt*.012;venus.rotation.y+=dt*.006;jupiter.rotation.y+=dt*.018;controls.update();renderer.render(scene,camera)}requestAnimationFrame(animate);
+const ray=new THREE.Raycaster();ray.params.Points.threshold=1.2;const pointer=new THREE.Vector2();let pressPoint=null;renderer.domElement.addEventListener("pointerdown",e=>{pressPoint={x:e.clientX,y:e.clientY};});renderer.domElement.addEventListener("pointerup",e=>{if(!pressPoint||Math.hypot(e.clientX-pressPoint.x,e.clientY-pressPoint.y)>9){pressPoint=null;return;}pressPoint=null;pointer.x=e.clientX/innerWidth*2-1;pointer.y=-(e.clientY/innerHeight)*2+1;ray.setFromCamera(pointer,camera);const hits=ray.intersectObjects(targetGroup.children,true);if(hits.length){let obj=hits[0].object;while(obj.parent&& !obj.userData.row)obj=obj.parent;if(obj.userData.row){const row=obj.userData.row;document.querySelector("#objectName").textContent=row.id||row.source_id||"Research target";document.querySelector("#objectDesc").textContent="A Project Dyson catalogue target. Its marker indicates measured sky direction only; no distance or physical association is implied.";document.querySelector("#objectType").textContent="AllWISE sky position";document.querySelector("#objectRange").textContent="Distance not established";toast("Selected catalogue direction. Open the Deep Sky Atlas for full source records.");}}});
+let last=0;function animate(now){requestAnimationFrame(animate);const dt=Math.min(.05,(now-last)/1000||0);last=now;earth.rotation.y+=dt*.025;cloud.rotation.y+=dt*.03;Object.values(planetObjects).forEach((body,i)=>body.rotation.y+=dt*(.006+i*.0015));controls.update();renderer.render(scene,camera)}requestAnimationFrame(animate);
 addEventListener("resize",()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2))});
 </script>
 </body></html>
