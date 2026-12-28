@@ -91,8 +91,32 @@ const mercury=planet("Mercury",.29,urls.mercury,[3,0,-2],{color:0xd7d1c6});
 const uranus=planet("Uranus",.67,urls.uranus,[-9,0,-8],{color:0xc2f0ee,atmosphere:{color:0x9ee9ee,opacity:.06}});
 const neptune=planet("Neptune",.65,urls.neptune,[10,0,-12],{color:0x7296ff,atmosphere:{color:0x719cff,opacity:.065}});
 const ring=new THREE.Mesh(new THREE.RingGeometry(.95,1.55,128),new THREE.MeshStandardMaterial({color:0xd2c5a6,side:THREE.DoubleSide,transparent:true,opacity:.66,roughness:1}));ring.rotation.x=Math.PI/2;saturn.add(ring);
-// Real all-sky background stars are loaded from Gaia DR3; no synthetic starfield is used.
+// Gaia DR3 supplies the measured all-sky bright-star directions. A separate, clearly
+// illustrative Milky Way haze adds galactic structure without pretending to be a survey.
 const gaiaSkyGroup=new THREE.Group();scene.add(gaiaSkyGroup);
+const milkyWayGroup=new THREE.Group();scene.add(milkyWayGroup);
+const galacticNorthRa=192.85948*Math.PI/180,galacticNorthDec=27.12825*Math.PI/180;
+const galacticNorth=new THREE.Vector3(Math.cos(galacticNorthDec)*Math.cos(galacticNorthRa),Math.sin(galacticNorthDec),-Math.cos(galacticNorthDec)*Math.sin(galacticNorthRa)).set(galacticNorth.x,galacticNorth.z,-galacticNorth.y).normalize();
+const milkyWayMaterial=new THREE.ShaderMaterial({
+  side:THREE.BackSide,transparent:true,depthWrite:false,depthTest:false,toneMapped:false,
+  vertexShader:`varying vec3 vSkyDirection;void main(){vSkyDirection=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`,
+  fragmentShader:`varying vec3 vSkyDirection;
+    float hash21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+    float noise21(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(hash21(i),hash21(i+vec2(1.0,0.0)),f.x),mix(hash21(i+vec2(0.0,1.0)),hash21(i+vec2(1.0,1.0)),f.x),f.y);}
+    void main(){
+      vec3 d=normalize(vSkyDirection);float latitude=asin(clamp(d.y,-1.0,1.0));float longitude=atan(d.z,d.x);
+      float width=.105+.045*(.5+.5*sin(longitude*2.0+.7));float band=exp(-pow(latitude/width,2.0));
+      float clouds=noise21(vec2(longitude*5.0,latitude*24.0))+0.48*noise21(vec2(longitude*13.0+8.0,latitude*58.0));
+      float dust=noise21(vec2(longitude*9.0+2.0,latitude*45.0));float lane=smoothstep(.48,.78,dust);
+      float detail=clamp(.32+clouds*.62,0.0,1.0)*(1.0-.48*lane);
+      float alpha=band*detail*.28;
+      vec3 cool=vec3(.12,.23,.38);vec3 warm=vec3(.34,.29,.25);vec3 color=mix(cool,warm,smoothstep(-.7,.8,sin(longitude*1.4)));
+      gl_FragColor=vec4(color*(.65+clouds*.7),alpha);
+    }`
+});
+const milkyWayDome=new THREE.Mesh(new THREE.SphereGeometry(690,96,64),milkyWayMaterial);
+milkyWayDome.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),galacticNorth);
+milkyWayDome.renderOrder=-2;milkyWayGroup.add(milkyWayDome);
 const gaiaSkyStatus={loaded:0,failed:false};
 async function loadGaiaSky(){try{
  const adql="SELECT TOP 4000 source_id,ra,dec,pmra,pmdec,phot_g_mean_mag,bp_rp,ref_epoch FROM gaiadr3.gaia_source WHERE phot_g_mean_mag < 8.5 AND astrometric_params_solved = 31 ORDER BY phot_g_mean_mag ASC";
@@ -109,7 +133,7 @@ async function loadGaiaSky(){try{
  }
  const geometry=new THREE.BufferGeometry();geometry.setAttribute("position",new THREE.Float32BufferAttribute(positions,3));geometry.setAttribute("color",new THREE.Float32BufferAttribute(colors,3));
  const points=new THREE.Points(geometry,new THREE.PointsMaterial({size:1.65,sizeAttenuation:false,vertexColors:true,transparent:true,opacity:.95,depthWrite:false}));gaiaSkyGroup.add(points);gaiaSkyStatus.loaded=positions.length/3;
- document.querySelector("#objectProvenance").textContent="Background star positions: Gaia DR3 all-sky bright-star sample · up to 4,000 sources, projected as a camera-following direction-only sky. These points do not encode distance.";
+ document.querySelector("#objectProvenance").textContent="Gaia DR3 bright-star sky: up to 4,000 measured directions on a distant reference shell. Nearby stars in the interstellar view use parallax-derived 3D distances. The diffuse Milky Way band is illustrative galactic context, not a measured map.";
  document.querySelector("#starsBtn").textContent="Local stars · "+stellarTargets.length;
  toast("Real Gaia DR3 background loaded: "+gaiaSkyStatus.loaded.toLocaleString()+" stars.");
  }catch(error){gaiaSkyStatus.failed=true;console.error("Gaia DR3 all-sky background failed",error);toast("Gaia DR3 background stars are unavailable in this browser session; no synthetic stars are substituted.");}}
@@ -233,7 +257,7 @@ function setNavigationFrame(frame){
  earth.visible=solar;if(sunVisual)sunVisual.visible=solar;
  Object.values(planetObjects).forEach(body=>body.visible=solar);
  stellarGroup.visible=!solar&&stellarMode;targetGroup.visible=!solar&&targetMode;resolvedGroup.visible=!solar;
- gaiaSkyGroup.visible=true;
+ gaiaSkyGroup.visible=true;milkyWayGroup.visible=true;
  document.querySelector(".kicker").textContent=solar?"FLIGHT DECK / SOLAR SYSTEM · TRUE AU DISTANCES":"FLIGHT DECK / INTERSTELLAR SURVEY · PARSEC DISTANCES";
  document.querySelector(".star-catalog-foot").textContent=solar?"Planet positions use live geocentric ephemerides at 1 AU = 4,225 scene units. Planet diameters use one common physical scale. Stars are shown as a direction-only sky background.":"Nearby Gaia stars use parallax-derived 3D positions at 6 scene units per parsec. Project Dyson AllWISE markers remain direction-only; their distances are not known.";
 }
@@ -517,7 +541,7 @@ let last=0;function animate(now){requestAnimationFrame(animate);const dt=Math.mi
   warpLineGroup.visible=warpHeld;warpLineGroup.scale.z=warpHeld?1.0:0.001;updateFlightCamera(dt);document.querySelector("#flightSpeed").textContent=(warpHeld?"WARP · ":"CRUISE · ")+Math.abs(shipSpeed).toFixed(1)+" SCENE UNITS/S";
   }
  }else controls.update();
- updatePlanetPointSources();gaiaSkyGroup.position.copy(camera.position);renderer.render(scene,camera)}requestAnimationFrame(animate);
+ updatePlanetPointSources();gaiaSkyGroup.position.copy(camera.position);milkyWayGroup.position.copy(camera.position);renderer.render(scene,camera)}requestAnimationFrame(animate);
 addEventListener("resize",()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2))});
 </script>
 </body></html>
