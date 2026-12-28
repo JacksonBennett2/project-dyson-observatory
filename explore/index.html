@@ -96,7 +96,7 @@ const ring=new THREE.Mesh(new THREE.RingGeometry(.95,1.55,128),new THREE.MeshSta
 const gaiaSkyGroup=new THREE.Group();scene.add(gaiaSkyGroup);
 const milkyWayGroup=new THREE.Group();scene.add(milkyWayGroup);
 const galacticNorthRa=192.85948*Math.PI/180,galacticNorthDec=27.12825*Math.PI/180;
-const galacticNorth=new THREE.Vector3(Math.cos(galacticNorthDec)*Math.cos(galacticNorthRa),Math.sin(galacticNorthDec),-Math.cos(galacticNorthDec)*Math.sin(galacticNorthRa)).set(galacticNorth.x,galacticNorth.z,-galacticNorth.y).normalize();
+const galacticNorth=new THREE.Vector3(Math.cos(galacticNorthDec)*Math.cos(galacticNorthRa),-Math.cos(galacticNorthDec)*Math.sin(galacticNorthRa),-Math.sin(galacticNorthDec)).normalize();
 const milkyWayMaterial=new THREE.ShaderMaterial({
   side:THREE.BackSide,transparent:true,depthWrite:false,depthTest:false,toneMapped:false,
   vertexShader:`varying vec3 vSkyDirection;void main(){vSkyDirection=normalize(mat3(modelMatrix)*position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`,
