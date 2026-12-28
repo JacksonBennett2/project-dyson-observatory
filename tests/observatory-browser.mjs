@@ -26,8 +26,13 @@ try {
   // Check destination frame transitions and ordinary orbit/zoom input.
   await page.locator('[data-dest="deep"]').click();
   await page.waitForFunction(() => document.querySelector(".kicker")?.textContent.includes("INTERSTELLAR"), null, { timeout: 5000 }).catch(() => { throw new Error("Deep-space destination click did not switch frames. Kicker=" + document.querySelector(".kicker")?.textContent + " · object=" + document.querySelector("#objectName")?.textContent + " · page errors=" + failures.join(" | ") + " · console=" + consoleErrors.join(" | ")); });
+  await page.waitForTimeout(1550);
+  await page.locator('[data-dest="mars"]').click();
+  await page.waitForFunction(() => document.querySelector("#objectName")?.textContent === "Mars");
+  await page.waitForTimeout(1550);
   await page.locator('[data-dest="earth"]').click();
   await page.waitForFunction(() => document.querySelector(".kicker")?.textContent.includes("SOLAR SYSTEM"));
+  await page.waitForTimeout(1550);
   const canvas = page.locator("#space canvas");
   await canvas.hover({ position: { x: 600, y: 420 } });
   await page.mouse.down();
@@ -38,6 +43,7 @@ try {
   await page.screenshot({ path: "artifacts/desktop-orbit.png", fullPage: false });
 
   // Test starship mode, forward thrust, warp hold/release, and return to normal navigation.
+  await page.locator(".toolbar").evaluate(el => { el.scrollLeft = el.scrollWidth; });
   await page.locator("#enterpriseBtn").click();
   await page.locator("#enterpriseHud").waitFor({ state: "visible" });
   await page.keyboard.down("w");
@@ -52,6 +58,7 @@ try {
   await page.keyboard.up("w");
   await page.locator("#enterpriseBtn").click();
   await page.locator("#enterpriseHud").waitFor({ state: "hidden" });
+  await page.locator(".toolbar").evaluate(el => { el.scrollLeft = 0; });
 
   // Load the public catalogue and test target comparison plus investigation workflow.
   await page.locator("#researchCatalogBtn").click();
@@ -97,6 +104,7 @@ try {
   await mobile.waitForTimeout(2500);
   const mobileCanvas = await mobile.locator("#space canvas").boundingBox();
   assert(mobileCanvas && mobileCanvas.width >= 380, "mobile canvas should fill the viewport width");
+  await mobile.locator(".toolbar").evaluate(el => { el.scrollLeft = el.scrollWidth; });
   await mobile.locator("#enterpriseBtn").click();
   await mobile.locator("#flightPad").waitFor({ state: "visible", timeout: 10000 });
   const padBox = await mobile.locator("#flightPad").boundingBox();
