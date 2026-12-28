@@ -14,6 +14,7 @@ PUBLIC_PATHS = {
     ".github/workflows/gaia-preview.yml",
     "README.md",
     "compare/index.html",
+    "explore/index.html",
     "data/dashboard.json",
     "docs/PUBLIC_DATA_MODEL.md",
     "docs/PUBLIC_RELEASE_POLICY.md",
