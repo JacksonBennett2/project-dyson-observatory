@@ -140,3 +140,9 @@ The catalog does not perform another archive query, create new records, or broad
 ### Selected-star radial distance uncertainty overlay (draft PR #8)
 
 When a Gaia waypoint is selected, the explorer now draws a highlighted radial segment spanning the point estimate plus/minus the first-order parallax-derived distance uncertainty. The dossier reports the corresponding approximate 1σ range in light-years and explicitly says this is radial only: it does not visualize angular-position uncertainty or the full Gaia astrometric covariance. The overlay is removed when another destination or non-Gaia object is selected. This is an educational uncertainty cue, not a confidence volume or precision 3D error model.
+
+### Guided discovery tour (draft PR #8)
+
+The explorer now offers a short, optional seven-stop guided route: Earth, Moon, Mars, Jupiter, Saturn, Neptune, and the nearest star in the Gaia DR3 preview currently loaded by the browser. Solar System stops use the existing ephemeris-driven navigation and dossier readouts; the final stop selects the nearest available Gaia waypoint and opens its catalogue dossier. If the Gaia preview is unavailable, the tour explains that the stellar stop cannot be visited rather than fabricating a destination.
+
+The tour copy distinguishes live ephemeris positions, compressed visual navigation distances, and Gaia inverse-parallax distance estimates. It does not create additional astronomical objects, assert unverified exoplanets, or change the underlying research sample. The planet science descriptions are introductory educational summaries; the live displayed position/distance comes from the existing ephemeris calculation.
