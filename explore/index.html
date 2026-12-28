@@ -20,6 +20,10 @@ nav{display:flex;gap:17px;font-size:11px}nav a{color:#b9d0df}
 .readout .eyebrow{font-size:8px;color:var(--cyan);letter-spacing:.19em}.readout h2{font-size:19px;font-weight:550;margin:3px 0 5px}.readout p{font-size:10px;color:#a9bfce;margin:0 0 11px}.readout .provenance{font-size:8px;color:#7f9aab;line-height:1.45;margin:9px 0 0;overflow-wrap:anywhere}.facts{display:grid;grid-template-columns:1fr 1fr;gap:6px}.dossier-extra{margin-top:8px;padding:8px;border:1px solid #203c51;border-radius:6px;background:#061321}.dossier-extra[hidden],#copyCoordinates[hidden]{display:none}.dossier-extra small{display:block;color:#7f9aab;font-size:7px;letter-spacing:.1em;text-transform:uppercase}.dossier-extra b{display:block;color:#dceefa;font-size:9px;font-weight:500;margin:2px 0 6px;overflow-wrap:anywhere}#copyCoordinates{margin-top:7px;border:1px solid #42677e;border-radius:5px;background:#102b3e;color:#bdeeff;padding:6px 8px;font-size:9px}.fact{background:#061321;border:1px solid #203c51;border-radius:6px;padding:7px}.fact small{display:block;color:#7f9aab;font-size:7px;letter-spacing:.12em;text-transform:uppercase}.fact b{display:block;font-size:10px;margin-top:2px;font-weight:550}
 .toolbar{position:fixed;z-index:5;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:7px;padding:8px;border:1px solid #34556d;border-radius:10px;background:#071827eF;backdrop-filter:blur(16px);box-shadow:0 12px 40px #0008;max-width:calc(100vw - 20px)}
 .toolbar button{white-space:nowrap;border:1px solid #294a60;background:linear-gradient(#17354b,#0b2032);border-radius:6px;padding:8px 11px;font-size:10px}.toolbar button.active,.toolbar button:hover{border-color:var(--cyan);background:#174258}.toolbar .separator{height:25px;width:1px;background:#345064;margin:0 2px}
+.enterprise-hud{position:fixed;z-index:6;left:50%;top:78px;transform:translateX(-50%);width:min(430px,calc(100vw - 24px));padding:10px 14px;border:1px solid #4c8297;border-radius:9px;background:linear-gradient(110deg,#061827f5,#0b2a3cf2);box-shadow:0 10px 32px #0009;pointer-events:none;text-align:center}.enterprise-hud[hidden],.flight-pad[hidden]{display:none}.enterprise-hud strong{display:block;color:#bcefff;font-size:9px;letter-spacing:.18em}.enterprise-hud b{display:block;color:#e8f8ff;font-size:17px;letter-spacing:.08em;margin:2px}.enterprise-hud small{display:block;color:#9bb7c8;font-size:8px}.warp-active{border-color:#8cecff!important;box-shadow:0 0 24px #5ac9ff66!important}
+.flight-pad{position:fixed;z-index:7;right:14px;bottom:92px;display:grid;grid-template-columns:repeat(3,42px);grid-template-rows:repeat(2,42px);gap:5px;touch-action:none}.flight-pad button{border:1px solid #5a8ca3;border-radius:7px;background:#082338dc;color:#d9f6ff;font-size:15px;touch-action:none}.flight-pad .warp-touch{grid-column:1/4;font-size:9px;letter-spacing:.1em;background:#17445b}
+.warp-streaks{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,transparent 0%,#68cfff12 28%,#8cecff20 80%,#8cecff44 100%);transition:opacity .2s}.warp-streaks.active{opacity:1}
+@media(max-width:700px){.enterprise-hud{top:72px}.flight-pad{bottom:116px;right:10px}.toolbar{bottom:10px;max-width:calc(100vw - 12px);overflow-x:auto;justify-content:flex-start}.legend{display:none}.readout{top:auto;bottom:170px;right:10px;width:min(230px,58vw);max-height:35vh;overflow:auto}.hero{top:85px;left:12px;max-width:42vw}.hero p{font-size:10px}}
 .hint{position:fixed;z-index:3;bottom:91px;left:50%;transform:translateX(-50%);font-size:9px;color:#91aabd;text-align:center;white-space:nowrap;text-shadow:0 2px 6px #000}
 .legend{position:fixed;z-index:3;left:20px;bottom:24px;color:#9db5c5;font-size:9px;display:flex;gap:12px;align-items:center}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px}.dot.research{background:#ffcb83;box-shadow:0 0 8px #ffcb83}.dot.planet{background:#8cecff}.dot.gaia{background:#8cecff;box-shadow:0 0 8px #8cecff}
 .back{position:fixed;z-index:5;top:18px;right:20px;font-size:10px;border:1px solid #34556d;border-radius:6px;padding:7px 10px;background:#071827bb}
@@ -38,7 +42,7 @@ nav{display:flex;gap:17px;font-size:11px}nav a{color:#b9d0df}
 </style>
 </head>
 <body>
-<div id="space" aria-label="Interactive three-dimensional space explorer"></div><div class="vignette"></div>
+<div id="space" aria-label="Interactive three-dimensional space explorer"></div><div class="vignette"></div><div class="warp-streaks" id="warpStreaks" aria-hidden="true"></div>
 <header><div class="brand"><div class="sigil">✳</div><div><strong>PROJECT DYSON</strong><small>DEEP-SPACE SCIENCE OBSERVATORY</small></div></div><nav><a href="../">Observatory</a><a href="../universe/">Deep Sky Atlas</a><a href="../research/">Research Archive</a></nav><div class="status">PUBLIC SCIENCE INTERFACE</div></header>
 <section class="hero"><div class="kicker">FLIGHT DECK / SOLAR NEIGHBORHOOD</div><h1>Our place<br>in the cosmos.</h1><p>Begin at Earth. Look outward. Follow the evidence to the stars.</p></section>
 <aside class="readout" aria-live="polite"><div class="eyebrow">CURRENT DESTINATION</div><h2 id="objectName">Earth</h2><p id="objectDesc">Our home world. A living planet seen from the quiet of space.</p><p class="provenance" id="objectProvenance">Planetary positions use live ephemeris calculations.</p><div class="facts"><div class="fact"><small>Object class</small><b id="objectType">Terrestrial planet</b></div><div class="fact"><small>Navigation</small><b id="objectRange">Home position</b></div></div><div class="dossier-extra" id="stellarDetails" hidden><small>Catalogue coordinates · ICRS</small><b id="stellarCoords">—</b><small>Proper motion · mas/year</small><b id="stellarMotion">—</b><small>Reference epoch</small><b id="stellarEpoch">—</b><small>Colour index · BP − RP</small><b id="stellarColor">—</b><small>Radial distance uncertainty · approximate 1σ</small><b id="stellarUncertainty">—</b><small>Navigation note</small><b>Distance and scene spacing are estimates; this is not a validated 3D orbit or Project Dyson candidate match.</b></div><section class="system-dossier" id="systemDossier" aria-label="Stellar system lookup" hidden><h3>STELLAR SYSTEM / CONFIRMED EXOPLANETS</h3><p class="system-status" id="systemStatus" role="status" aria-live="polite">Preparing archive lookup…</p><div id="systemPlanets"></div><a class="system-link" id="systemArchiveLink" href="https://exoplanetarchive.ipac.caltech.edu/" target="_blank" rel="noopener noreferrer">Open NASA Exoplanet Archive ↗</a><small class="system-foot" id="systemFoot">Exact Gaia DR3 identifier lookup. A missing result is not evidence that a star has no planets.</small></section><button id="copyCoordinates" type="button" hidden>Copy coordinates</button></aside>
@@ -49,8 +53,8 @@ nav{display:flex;gap:17px;font-size:11px}nav a{color:#b9d0df}
 <form class="name-search" id="nameSearch" role="search"><input id="objectQuery" type="search" maxlength="100" placeholder="Find a named star or deep-sky object…" aria-label="Astronomical object name"><button type="submit">Resolve</button><small>Object names resolved through CDS Sesame / SIMBAD; positions only, unless a separate distance is sourced.</small></form>
 <section class="star-catalog" id="starCatalog" aria-label="Gaia DR3 local star catalog" hidden><header><strong>LOCAL STAR CATALOG</strong><small id="starCatalogCount">Waiting for Gaia DR3 preview…</small></header><input id="starCatalogFilter" type="search" placeholder="Filter by star name or Gaia ID" aria-label="Filter local star catalog"><div class="star-catalog-list" id="starCatalogList" role="list"></div><div class="star-catalog-foot">Measured-distance waypoints · nearest first. Map scale: 6 scene units per parsec. Solar System distances are separately compressed.</div></section>
 <div class="toolbar" role="group" aria-label="Navigation destinations">
-<button id="missionBtn" type="button">Guided tour</button><button data-dest="earth" class="active">Earth</button><button data-dest="moon">Moon</button><button data-dest="mercury">Mercury</button><button data-dest="venus">Venus</button><button data-dest="mars">Mars</button><button data-dest="jupiter">Jupiter</button><button data-dest="saturn">Saturn</button><button data-dest="uranus">Uranus</button><button data-dest="neptune">Neptune</button><span class="separator"></span><button data-dest="deep">Deep space</button><button id="targetsBtn">Research targets</button><button id="starsBtn">Local stars</button><button id="starCatalogBtn" aria-controls="starCatalog" aria-expanded="false">Star catalog</button><button id="fastTravelBtn" aria-pressed="false" title="Instant camera transition; physical distance is reported only when both positions are known">Fast travel · OFF</button>
-</div><div id="toast" role="status"></div><div class="transit-notice" id="transitNotice" role="status" aria-live="polite"><strong>INTERSTELLAR CAMERA TRANSIT</strong><span>Visual navigation between differently scaled map regions · not real-time spacecraft travel.</span></div><div class="fast-travel-readout" id="fastTravelReadout" role="status" aria-live="polite"><strong>FAST TRAVEL · CAMERA TRANSITION</strong><b id="fastTravelDistance">—</b><span id="fastTravelMeaning"></span><small id="fastTravelFoot"></small></div>
+<button id="missionBtn" type="button">Guided tour</button><button data-dest="earth" class="active">Earth</button><button data-dest="moon">Moon</button><button data-dest="mercury">Mercury</button><button data-dest="venus">Venus</button><button data-dest="mars">Mars</button><button data-dest="jupiter">Jupiter</button><button data-dest="saturn">Saturn</button><button data-dest="uranus">Uranus</button><button data-dest="neptune">Neptune</button><span class="separator"></span><button data-dest="deep">Deep space</button><button id="targetsBtn">Research targets</button><button id="starsBtn">Local stars</button><button id="starCatalogBtn" aria-controls="starCatalog" aria-expanded="false">Star catalog</button><button id="fastTravelBtn" aria-pressed="false" title="Instant camera transition; physical distance is reported only when both positions are known">Fast travel · OFF</button><button id="enterpriseBtn" aria-pressed="false">Enterprise mode</button>
+</div><section class="enterprise-hud" id="enterpriseHud" hidden aria-live="polite"><strong>USS ENTERPRISE · SCIENCE NAVIGATION</strong><b id="flightSpeed">CRUISE · 0.0 SCENE UNITS/S</b><small id="flightHelp">W/S: forward/reverse · A/D: yaw · ↑/↓: pitch · ←/→: yaw · hold SPACE: warp</small></section><div class="flight-pad" id="flightPad" hidden aria-label="Touch flight controls"><button data-flight="pitchUp">▲</button><button data-flight="forward">↑</button><button data-flight="pitchDown">▼</button><button data-flight="yawLeft">◀</button><button data-flight="reverse">↓</button><button data-flight="yawRight">▶</button><button class="warp-touch" data-flight="warp">HOLD TO WARP</button></div><div id="toast" role="status"></div><div class="transit-notice" id="transitNotice" role="status" aria-live="polite"><strong>INTERSTELLAR CAMERA TRANSIT</strong><span>Visual navigation between differently scaled map regions · not real-time spacecraft travel.</span></div><div class="fast-travel-readout" id="fastTravelReadout" role="status" aria-live="polite"><strong>FAST TRAVEL · CAMERA TRANSITION</strong><b id="fastTravelDistance">—</b><span id="fastTravelMeaning"></span><small id="fastTravelFoot"></small></div>
 <script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.161.0/examples/jsm/"}}</script>
 <script type="module">
@@ -65,32 +69,98 @@ scene.add(new THREE.AmbientLight(0x7894b5,.62));const sun=new THREE.DirectionalL
 const loader=new THREE.TextureLoader();loader.setCrossOrigin("anonymous");
 function tex(url){const t=loader.load(url,undefined,undefined,()=>toast("Some surface imagery could not load; procedural rendering remains available."));t.colorSpace=THREE.SRGBColorSpace;return t}
 const urls={earth:"https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg",earthNormal:"https://threejs.org/examples/textures/planets/earth_normal_2048.jpg",earthSpec:"https://threejs.org/examples/textures/planets/earth_specular_2048.jpg",cloud:"https://threejs.org/examples/textures/planets/earth_clouds_1024.png",moon:"https://threejs.org/examples/textures/planets/moon_1024.jpg",mercury:"https://threejs.org/examples/textures/planets/mercury.jpg",mars:"https://threejs.org/examples/textures/planets/mars_1k_color.jpg",venus:"https://threejs.org/examples/textures/planets/venus_surface.jpg",jupiter:"https://threejs.org/examples/textures/planets/jupiter.jpg",saturn:"https://threejs.org/examples/textures/planets/saturn.jpg",uranus:"https://threejs.org/examples/textures/planets/uranus.jpg",neptune:"https://threejs.org/examples/textures/planets/neptune.jpg"};
-const sphere=new THREE.SphereGeometry(1,64,48),objects={};
+const sphere=new THREE.SphereGeometry(1,96,64),objects={};
 function planet(name,radius,texture,position,opts={}){const material=new THREE.MeshStandardMaterial({map:texture?tex(texture):null,color:opts.color||0xffffff,roughness:opts.roughness??.9,metalness:0});const mesh=new THREE.Mesh(sphere,material);mesh.scale.setScalar(radius);mesh.position.set(...position);mesh.userData={name};scene.add(mesh);objects[name.toLowerCase()]=mesh;if(opts.glow){const glow=new THREE.Mesh(new THREE.SphereGeometry(radius*1.08,48,32),new THREE.MeshBasicMaterial({color:opts.glow,transparent:true,opacity:.09,side:THREE.BackSide}));mesh.add(glow)}return mesh}
-const earth=planet("Earth",1,urls.earth,[0,0,0],{glow:0x56b9ff});
+const earth=planet("Earth",1.2,urls.earth,[0,0,0],{glow:0x56b9ff});
 if(earth.material.map){earth.material.normalMap=tex(urls.earthNormal);earth.material.normalScale.set(.45,.45);earth.material.specularMap=tex(urls.earthSpec);earth.material.roughness=.86}
 const cloud=new THREE.Mesh(sphere,new THREE.MeshLambertMaterial({map:tex(urls.cloud),transparent:true,opacity:.24,depthWrite:false}));cloud.scale.setScalar(1.009);earth.add(cloud);
 const atmosphere=new THREE.Mesh(new THREE.SphereGeometry(1.045,64,48),new THREE.MeshBasicMaterial({color:0x3a9fff,transparent:true,opacity:.10,side:THREE.BackSide}));earth.add(atmosphere);
-const moon=planet("Moon",.27,urls.moon,[2.8,.45,-1.2],{color:0xc5cbd0});
-const mars=planet("Mars",.43,urls.mars,[-4.1,.5,-2.8],{color:0xd77b56});
-const venus=planet("Venus",.62,urls.venus,[4.7,-.3,-3.7],{color:0xd9b77e});
-const jupiter=planet("Jupiter",.88,urls.jupiter,[-7.8,1.5,-6.8],{color:0xd7b58e});
-const saturn=planet("Saturn",.74,urls.saturn,[8.5,1.4,-8],{color:0xffffff});
-const mercury=planet("Mercury",.22,urls.mercury,[3,0,-2],{color:0xffffff});
-const uranus=planet("Uranus",.55,urls.uranus,[-9,0,-8],{color:0xffffff});
-const neptune=planet("Neptune",.53,urls.neptune,[10,0,-12],{color:0xffffff});
+const moon=planet("Moon",.34,urls.moon,[2.8,.45,-1.2],{color:0xdde2e7});
+const mars=planet("Mars",.54,urls.mars,[-4.1,.5,-2.8],{color:0xf0a07a});
+const venus=planet("Venus",.72,urls.venus,[4.7,-.3,-3.7],{color:0xf0d39a});
+const jupiter=planet("Jupiter",1.08,urls.jupiter,[-7.8,1.5,-6.8],{color:0xf2d0a7});
+const saturn=planet("Saturn",.92,urls.saturn,[8.5,1.4,-8],{color:0xf1dfbd});
+const mercury=planet("Mercury",.29,urls.mercury,[3,0,-2],{color:0xd7d1c6});
+const uranus=planet("Uranus",.67,urls.uranus,[-9,0,-8],{color:0xc2f0ee});
+const neptune=planet("Neptune",.65,urls.neptune,[10,0,-12],{color:0x7296ff});
 const ring=new THREE.Mesh(new THREE.RingGeometry(.95,1.55,128),new THREE.MeshStandardMaterial({color:0xd2c5a6,side:THREE.DoubleSide,transparent:true,opacity:.66,roughness:1}));ring.rotation.x=Math.PI/2;saturn.add(ring);
-const starGeo=new THREE.BufferGeometry(),starPos=[];for(let i=0;i<5000;i++){const v=new THREE.Vector3().randomDirection().multiplyScalar(180+Math.random()*700);starPos.push(v.x,v.y,v.z)}starGeo.setAttribute("position",new THREE.Float32BufferAttribute(starPos,3));const starMat=new THREE.PointsMaterial({color:0xc7e5ff,size:.8,sizeAttenuation:false,transparent:true,opacity:.82});scene.add(new THREE.Points(starGeo,starMat));
+// Real all-sky background stars are loaded from Gaia DR3; no synthetic starfield is used.
+const gaiaSkyGroup=new THREE.Group();scene.add(gaiaSkyGroup);
+const gaiaSkyStatus={loaded:0,failed:false};
+async function loadGaiaSky(){try{
+ const adql="SELECT TOP 4000 source_id,ra,dec,pmra,pmdec,phot_g_mean_mag,bp_rp,ref_epoch FROM gaiadr3.gaia_source WHERE phot_g_mean_mag < 8.5 AND astrometric_params_solved = 31 ORDER BY phot_g_mean_mag ASC";
+ const url="https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&MAXREC=4000&QUERY="+encodeURIComponent(adql);
+ const response=await fetch(url,{mode:"cors"});if(!response.ok)throw Error("Gaia DR3 sky query HTTP "+response.status);
+ const csv=await response.text();if(csv.startsWith("<"))throw Error("Gaia DR3 returned an error document");
+ const rows=parseCSV(csv),positions=[],colors=[];
+ for(const row of rows){const ra=Number(row.ra),dec=Number(row.dec),mag=Number(row.phot_g_mean_mag);if(!Number.isFinite(ra)||!Number.isFinite(dec)||!Number.isFinite(mag)||Math.abs(dec)>90)continue;
+  const epoch=Number(row.ref_epoch)||2016,dt= new Date().getUTCFullYear()+((new Date().getTime()-Date.UTC(new Date().getUTCFullYear(),0,1))/(Date.UTC(new Date().getUTCFullYear()+1,0,1)-Date.UTC(new Date().getUTCFullYear(),0,1)))-epoch,masToRad=Math.PI/(180*3600*1000),theta=ra*Math.PI/180,delta=dec*Math.PI/180,ca=Math.cos(theta),sa=Math.sin(theta),cd=Math.cos(delta),sd=Math.sin(delta),east=new THREE.Vector3(-sa,ca,0),north=new THREE.Vector3(-sd*ca,-sd*sa,cd),u=new THREE.Vector3(cd*ca,cd*sa,sd);
+  u.addScaledVector(east,(Number(row.pmra)||0)*dt*masToRad).addScaledVector(north,(Number(row.pmdec)||0)*dt*masToRad).normalize();
+  const dir=new THREE.Vector3(u.x,u.z,-u.y).normalize().multiplyScalar(700);positions.push(dir.x,dir.y,dir.z);
+  const bp=Number(row.bp_rp),temp=Number.isFinite(bp)?THREE.MathUtils.clamp((bp+0.3)/3.2,0,1):.42;
+  const c=new THREE.Color().setRGB(THREE.MathUtils.lerp(.58,1,temp),THREE.MathUtils.lerp(.76,.72,temp),THREE.MathUtils.lerp(1,.52,temp));const brightness=THREE.MathUtils.clamp(1.25-(mag+1.5)/10,.28,1);colors.push(c.r*brightness,c.g*brightness,c.b*brightness);
+ }
+ const geometry=new THREE.BufferGeometry();geometry.setAttribute("position",new THREE.Float32BufferAttribute(positions,3));geometry.setAttribute("color",new THREE.Float32BufferAttribute(colors,3));
+ const points=new THREE.Points(geometry,new THREE.PointsMaterial({size:1.65,sizeAttenuation:false,vertexColors:true,transparent:true,opacity:.95,depthWrite:false}));gaiaSkyGroup.add(points);gaiaSkyStatus.loaded=positions.length/3;
+ document.querySelector("#objectProvenance").textContent="Background star positions: Gaia DR3 all-sky bright-star sample · up to 4,000 sources, projected by ICRS sky direction only. These background points do not encode distance.";
+ document.querySelector("#starsBtn").textContent="Local stars · "+stellarTargets.length;
+ toast("Real Gaia DR3 background loaded: "+gaiaSkyStatus.loaded.toLocaleString()+" stars.");
+ }catch(error){gaiaSkyStatus.failed=true;console.error("Gaia DR3 all-sky background failed",error);toast("Gaia DR3 background stars are unavailable in this browser session; no synthetic stars are substituted.");}}
+
 const sunGlow=new THREE.PointLight(0xffd9a0,2.5,100);sunGlow.position.set(-35,12,-55);scene.add(sunGlow);
+
+// Optional starship piloting mode. The ship is a stylized original science-vessel silhouette.
+const enterprise=new THREE.Group();enterprise.visible=false;scene.add(enterprise);
+const hullMat=new THREE.MeshStandardMaterial({color:0xc8d5dc,metalness:.48,roughness:.38});
+const hullDark=new THREE.MeshStandardMaterial({color:0x536d7c,metalness:.55,roughness:.4});
+const windowMat=new THREE.MeshBasicMaterial({color:0x72dfff});
+const nacelleGlow=new THREE.MeshBasicMaterial({color:0x63dfff,transparent:true,opacity:.88});
+function shipPart(geometry,material,position,scale,rotation){const m=new THREE.Mesh(geometry,material);m.position.set(...position);m.scale.set(...scale);if(rotation)m.rotation.set(...rotation);enterprise.add(m);return m;}
+shipPart(new THREE.SphereGeometry(1,48,24),hullMat,[0,.12,-.9],[1.75,.22,1.48]);
+shipPart(new THREE.CylinderGeometry(.22,.42,1.15,24),hullDark,[0,-.03,-.02],[1,1,1],[Math.PI/2,0,0]);
+shipPart(new THREE.CapsuleGeometry(.48,2.2,6,12),hullMat,[0,-.42,.75],[.72,.62,1],[Math.PI/2,0,0]);
+for(const side of [-1,1]){
+ shipPart(new THREE.CylinderGeometry(.12,.16,3.5,20),hullDark,[side*2.45,.05,.45],[1,1,1],[0,0,Math.PI/2]);
+ shipPart(new THREE.SphereGeometry(.23,20,12),nacelleGlow,[side*2.45,.05,-1.35],[1,.75,1]);
+ shipPart(new THREE.SphereGeometry(.19,20,12),nacelleGlow,[side*2.45,.05,2.2],[1,.75,1]);
+ shipPart(new THREE.BoxGeometry(.65,.07,.3),windowMat,[side*.55,.31,-.92],[1,1,1]);
+}
+const shipForward=new THREE.Vector3(0,0,-1),shipUp=new THREE.Vector3(0,1,0),flightKeys=new Set();
+let enterpriseMode=false,warpHeld=false,shipSpeed=0,shipYaw=0,shipPitch=0,shipRoll=0;
+const warpStreaks=document.querySelector("#warpStreaks"),enterpriseHud=document.querySelector("#enterpriseHud"),flightPad=document.querySelector("#flightPad");
+function setEnterpriseMode(enabled){
+ enterpriseMode=enabled;enterprise.visible=enabled;controls.enabled=!enabled;
+ document.querySelector("#enterpriseBtn").classList.toggle("active",enabled);document.querySelector("#enterpriseBtn").setAttribute("aria-pressed",String(enabled));
+ enterpriseHud.hidden=!enabled;flightPad.hidden=!enabled||!matchMedia("(pointer:coarse)").matches;
+ warpStreaks.classList.remove("active");warpHeld=false;shipSpeed=0;flightKeys.clear();
+ if(enabled){const dir=new THREE.Vector3();camera.getWorldDirection(dir);enterprise.quaternion.setFromUnitVectors(shipForward,dir.clone().normalize());enterprise.position.copy(controls.target);shipYaw=0;shipPitch=0;shipRoll=0;updateFlightCamera(0);toast("Enterprise mode engaged. W/S fly · A/D turn · hold Space to warp.");}
+ else{controls.target.copy(enterprise.position);camera.position.copy(enterprise.position.clone().add(new THREE.Vector3(0,2.2,8)));controls.update();toast("Returned to Observatory navigation.");}
+}
+function updateFlightCamera(dt){
+ const forward=shipForward.clone().applyQuaternion(enterprise.quaternion).normalize(),up=shipUp.clone().applyQuaternion(enterprise.quaternion).normalize();
+ const desired=enterprise.position.clone().add(forward.clone().multiplyScalar(-8)).add(up.clone().multiplyScalar(2.4));
+ camera.position.lerp(desired,Math.min(1,dt*5+0.08));camera.lookAt(enterprise.position.clone().add(forward.clone().multiplyScalar(3.4)));
+}
+function setWarp(active){warpHeld=active&&enterpriseMode;warpStreaks.classList.toggle("active",warpHeld);document.querySelector("#flightSpeed").classList.toggle("warp-active",warpHeld);}
+document.querySelector("#enterpriseBtn").addEventListener("click",()=>setEnterpriseMode(!enterpriseMode));
+addEventListener("keydown",event=>{if(event.code==="Space"&&enterpriseMode){event.preventDefault();setWarp(true);return;}if(["KeyW","KeyA","KeyS","KeyD","ArrowUp","ArrowDown","ArrowLeft","ArrowRight","KeyQ","KeyE"].includes(event.code)&&enterpriseMode){event.preventDefault();flightKeys.add(event.code);}});
+addEventListener("keyup",event=>{if(event.code==="Space")setWarp(false);flightKeys.delete(event.code);});
+addEventListener("blur",()=>{flightKeys.clear();setWarp(false);});
+document.querySelectorAll("[data-flight]").forEach(button=>{
+ const keyMap={forward:"ArrowUp",reverse:"ArrowDown",yawLeft:"ArrowLeft",yawRight:"ArrowRight",pitchUp:"ArrowUpPitch",pitchDown:"ArrowDownPitch",warp:"Space"};
+ const key=keyMap[button.dataset.flight];const down=e=>{e.preventDefault();if(key==="Space")setWarp(true);else flightKeys.add(key);};const up=e=>{e.preventDefault();if(key==="Space")setWarp(false);else flightKeys.delete(key);};
+ button.addEventListener("pointerdown",down);button.addEventListener("pointerup",up);button.addEventListener("pointercancel",up);button.addEventListener("pointerleave",up);
+});
+
 const bodyMeta={
- mercury:{body:"Mercury",type:"Terrestrial planet",radius:.22,desc:"Mercury: a small, cratered world racing around the Sun."},
- venus:{body:"Venus",type:"Terrestrial planet",radius:.62,desc:"Venus: a rocky world beneath a dense atmosphere and extreme greenhouse conditions."},
- moon:{body:"Moon",type:"Natural satellite",radius:.27,desc:"Earth's Moon. A nearby world with ancient impact scars and a long human story."},
- mars:{body:"Mars",type:"Terrestrial planet",radius:.43,desc:"Mars: a cold desert world with a geologic record of water and a rich exploration history."},
- jupiter:{body:"Jupiter",type:"Gas giant",radius:.88,desc:"Jupiter: the giant planet, with immense storms and a family of remarkable moons."},
- saturn:{body:"Saturn",type:"Gas giant",radius:.74,desc:"Saturn: a gas giant surrounded by a broad, bright system of icy rings."},
- uranus:{body:"Uranus",type:"Ice giant",radius:.55,desc:"Uranus: an ice giant whose extreme axial tilt gives it unusual seasons."},
- neptune:{body:"Neptune",type:"Ice giant",radius:.53,desc:"Neptune: a distant blue ice giant with powerful winds."}
+ mercury:{body:"Mercury",type:"Terrestrial planet",radius:.29,desc:"Mercury: a small, cratered world racing around the Sun."},
+ venus:{body:"Venus",type:"Terrestrial planet",radius:.72,desc:"Venus: a rocky world beneath a dense atmosphere and extreme greenhouse conditions."},
+ moon:{body:"Moon",type:"Natural satellite",radius:.34,desc:"Earth's Moon. A nearby world with ancient impact scars and a long human story."},
+ mars:{body:"Mars",type:"Terrestrial planet",radius:.54,desc:"Mars: a cold desert world with a geologic record of water and a rich exploration history."},
+ jupiter:{body:"Jupiter",type:"Gas giant",radius:1.08,desc:"Jupiter: the giant planet, with immense storms and a family of remarkable moons."},
+ saturn:{body:"Saturn",type:"Gas giant",radius:.92,desc:"Saturn: a gas giant surrounded by a broad, bright system of icy rings."},
+ uranus:{body:"Uranus",type:"Ice giant",radius:.67,desc:"Uranus: an ice giant whose extreme axial tilt gives it unusual seasons."},
+ neptune:{body:"Neptune",type:"Ice giant",radius:.65,desc:"Neptune: a distant blue ice giant with powerful winds."}
 };
 const AU_KM=149597870.7;
 const planetObjects={Mercury:mercury,Venus:venus,Moon:moon,Mars:mars,Jupiter:jupiter,Saturn:saturn,Uranus:uranus,Neptune:neptune};
@@ -188,6 +258,7 @@ async function loadNearbyStars(){try{
  toast("Gaia DR3 loaded: "+stellarTargets.length+" nearby stars with parallax S/N ≥ 10 and RUWE < 1.4.");
  }catch(error){console.error("Gaia DR3 waypoint load failed",error);document.querySelector("#starsBtn").textContent="Nearby stars · unavailable";toast("Gaia DR3 could not be reached from this browser. Research markers and planets remain available.");}}
 loadNearbyStars();
+loadGaiaSky();
 document.querySelector("#starsBtn").addEventListener("click",()=>{stellarMode=!stellarMode;stellarGroup.visible=stellarMode;document.querySelector("#starsBtn").classList.toggle("active",stellarMode);toast(stellarMode?"Gaia DR3 3D stellar neighborhood visible.":"Gaia DR3 stellar neighborhood hidden.");});
 async function resolveNamedObject(query){
  const clean=query.trim();if(!clean)return;
@@ -300,7 +371,17 @@ const destination=obj.position.clone(),direction=destination.clone().normalize()
 if(!fastTravelCamera(camEnd,destination,null,row.id||row.source_id||"Research target")){const camStart=camera.position.clone(),lookStart=controls.target.clone(),tStart=performance.now();controls.enabled=false;
 function targetFlight(now){const t=Math.min(1,(now-tStart)/1500),e=1-Math.pow(1-t,3);camera.position.lerpVectors(camStart,camEnd,e);controls.target.lerpVectors(lookStart,destination,e);if(t<1)requestAnimationFrame(targetFlight);else controls.enabled=true}requestAnimationFrame(targetFlight);}
 toast("Travelling to catalogue sky position. Distance is not established.");}}});
-let last=0;function animate(now){requestAnimationFrame(animate);const dt=Math.min(.05,(now-last)/1000||0);last=now;earth.rotation.y+=dt*.025;cloud.rotation.y+=dt*.03;Object.values(planetObjects).forEach((body,i)=>body.rotation.y+=dt*(.006+i*.0015));controls.update();renderer.render(scene,camera)}requestAnimationFrame(animate);
+let last=0;function animate(now){requestAnimationFrame(animate);const dt=Math.min(.05,(now-last)/1000||0);last=now;earth.rotation.y+=dt*.025;cloud.rotation.y+=dt*.03;Object.values(planetObjects).forEach((body,i)=>body.rotation.y+=dt*(.006+i*.0015));
+ if(enterpriseMode){
+  const yaw=((flightKeys.has("KeyA")||flightKeys.has("ArrowLeft"))?1:0)-((flightKeys.has("KeyD")||flightKeys.has("ArrowRight"))?1:0);
+  const pitch=((flightKeys.has("ArrowDown")||flightKeys.has("ArrowDownPitch"))?1:0)-((flightKeys.has("ArrowUp")||flightKeys.has("ArrowUpPitch"))?1:0);
+  const roll=(flightKeys.has("KeyQ")?1:0)-(flightKeys.has("KeyE")?1:0);
+  const forward=(flightKeys.has("KeyW")?1:0)-(flightKeys.has("KeyS")?1:0);
+  const rate=1.15*dt;enterprise.rotateY(yaw*rate);enterprise.rotateX(pitch*rate);enterprise.rotateZ(roll*rate);
+  const speed=warpHeld?42:5.5;shipSpeed=forward*speed;const dir=shipForward.clone().applyQuaternion(enterprise.quaternion).normalize();enterprise.position.addScaledVector(dir,shipSpeed*dt);
+  updateFlightCamera(dt);document.querySelector("#flightSpeed").textContent=(warpHeld?"WARP · ":"CRUISE · ")+Math.abs(shipSpeed).toFixed(1)+" SCENE UNITS/S";
+ }else controls.update();
+ renderer.render(scene,camera)}requestAnimationFrame(animate);
 addEventListener("resize",()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2))});
 </script>
 </body></html>
