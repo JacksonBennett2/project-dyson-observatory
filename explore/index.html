@@ -103,20 +103,29 @@ const ring=new THREE.Mesh(new THREE.RingGeometry(.95,1.55,128),new THREE.MeshSta
 // illustrative Milky Way haze adds galactic structure without pretending to be a survey.
 const gaiaSkyGroup=new THREE.Group();scene.add(gaiaSkyGroup);
 const milkyWayGroup=new THREE.Group();scene.add(milkyWayGroup);
-// A restrained, deterministic visual starfield guarantees that the sky never looks empty
-// while Gaia DR3 is loading or temporarily unavailable. These points are illustrative,
-// not catalogue measurements; Gaia stars are rendered as a separate, provenance-labelled layer.
+// A deterministic visual starfield guarantees a visible sky while Gaia DR3 loads or
+// if the catalogue service is unavailable. A soft circular sprite avoids square pixels;
+// these stars are illustrative only and remain separate from measured Gaia directions.
+const starSpriteCanvas=document.createElement("canvas");starSpriteCanvas.width=starSpriteCanvas.height=64;
+const starSpriteContext=starSpriteCanvas.getContext("2d");
+const starSpriteGradient=starSpriteContext.createRadialGradient(32,32,0,32,32,32);
+starSpriteGradient.addColorStop(0,"rgba(255,255,255,1)");
+starSpriteGradient.addColorStop(.12,"rgba(255,255,255,.96)");
+starSpriteGradient.addColorStop(.34,"rgba(235,244,255,.52)");
+starSpriteGradient.addColorStop(1,"rgba(210,230,255,0)");
+starSpriteContext.fillStyle=starSpriteGradient;starSpriteContext.fillRect(0,0,64,64);
+const starSpriteTexture=new THREE.CanvasTexture(starSpriteCanvas);
 {
  const positions=[],colors=[];let seed=0x51a7d;
  const random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
- for(let i=0;i<3200;i++){
+ for(let i=0;i<5200;i++){
   const y=random()*2-1,phi=random()*Math.PI*2,r=Math.sqrt(1-y*y),radius=675;
   positions.push(Math.cos(phi)*r*radius,y*radius,Math.sin(phi)*r*radius);
-  const warm=random(),brightness=.45+Math.pow(random(),3)*.55;
+  const warm=random(),brightness=.52+Math.pow(random(),2.2)*.48;
   colors.push(brightness*(.72+.28*warm),brightness*(.78+.18*warm),brightness);
  }
  const geometry=new THREE.BufferGeometry();geometry.setAttribute("position",new THREE.Float32BufferAttribute(positions,3));geometry.setAttribute("color",new THREE.Float32BufferAttribute(colors,3));
- const points=new THREE.Points(geometry,new THREE.PointsMaterial({size:1.8,sizeAttenuation:false,vertexColors:true,transparent:true,opacity:.82,depthWrite:false,depthTest:false}));
+ const points=new THREE.Points(geometry,new THREE.PointsMaterial({map:starSpriteTexture,size:2.7,sizeAttenuation:false,vertexColors:true,transparent:true,alphaTest:.015,opacity:.9,depthWrite:false,depthTest:false,toneMapped:false}));
  points.renderOrder=-1;milkyWayGroup.add(points);
 }
 const galacticNorthRa=192.85948*Math.PI/180,galacticNorthDec=27.12825*Math.PI/180;
