@@ -146,7 +146,8 @@ async function loadNearbyStars(){try{
  const response=await fetch(url,{mode:"cors"});if(!response.ok)throw Error("Gaia TAP HTTP "+response.status);
  const csv=await response.text();if(csv.startsWith("<"))throw Error("Gaia TAP returned an error document");
  parseCSV(csv).forEach(addStellarWaypoint);stellarGroup.visible=stellarMode;
- document.querySelector("#starsBtn").textContent="Local stars · "+stellarTargets.length;\n document.querySelector("#objectProvenance").textContent="Gaia DR3 nearby-star positions use parallax-derived distances and a linear 6 scene-units-per-parsec scale from the Solar System origin. Each star retains its own catalogue epoch and uncertainty.";
+ document.querySelector("#starsBtn").textContent="Local stars · "+stellarTargets.length;
+ document.querySelector("#objectProvenance").textContent="Gaia DR3 nearby-star positions use parallax-derived distances and a linear 6 scene-units-per-parsec scale from the Solar System origin. Each star retains its own catalogue epoch and uncertainty.";
  toast("Gaia DR3 loaded: "+stellarTargets.length+" nearby stars with parallax S/N ≥ 10 and RUWE < 1.4.");
  }catch(error){console.error("Gaia DR3 waypoint load failed",error);document.querySelector("#starsBtn").textContent="Nearby stars · unavailable";toast("Gaia DR3 could not be reached from this browser. Research markers and planets remain available.");}}
 loadNearbyStars();
