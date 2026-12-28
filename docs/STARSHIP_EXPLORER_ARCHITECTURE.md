@@ -79,6 +79,10 @@ Scene distances are logarithmically compressed for usability; the displayed ligh
 
 This is a prototype in draft PR #8, not part of the live public site. It has passed repository CI, including a dedicated JavaScript syntax check for the explorer. Browser rendering and live Gaia endpoint behavior still require manual visual/runtime validation before merge or publication.
 
+### Named-object resolver (draft PR #8)
+
+The same 3D prototype includes a user-entered object-name search. It calls the CDS Sesame resolver with SIMBAD selected, then places a separate waypoint from the returned J2000 coordinates. The waypoint is explicitly an angular sky position: the interface does not assign a distance, infer a Gaia cross-match, or associate the object with a Project Dyson candidate. SIMBAD supports identifier-based object lookup, while Sesame is a name-resolution service that queries astronomical databases. Browser CORS and the returned XML structure still require live runtime verification; failures are reported without disabling the other explorer layers.
+
 ## Catalogue ingestion manifest and reproducibility contract
 
 The ingestion contract is defined in `schemas/ingestion-manifest-v1.schema.json` and explained in `docs/CATALOGUE_INGESTION_PIPELINE.md`. Each future batch must preserve the archive/catalogue release, exact query and query hash, retrieval timestamps, adapter/code version, cache policy, response and payload checksums, normalization transformations, row counts, integrity state, null summary, and scientific review state.
