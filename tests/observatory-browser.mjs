@@ -146,6 +146,24 @@ try {
   await mobile.locator(".toolbar").evaluate(el => { el.scrollLeft = el.scrollWidth; });
   await mobile.locator("#enterpriseBtn").click();
   await mobile.locator("#flightPad").waitFor({ state: "visible", timeout: 10000 });
+  const mobileHeadingBefore = Number((await mobile.locator("#flightAttitude").textContent()).match(/HEADING (\\d+)/)[1]);
+  const mobileCanvasBox = await mobile.locator("#space canvas").boundingBox();
+  await mobile.locator("#space canvas").evaluate((el, p) => {
+    el.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, button: 0, pointerId: 44, pointerType: "touch", clientX: p.x, clientY: p.y }));
+    el.dispatchEvent(new PointerEvent("pointermove", { bubbles: true, button: 0, pointerId: 44, pointerType: "touch", clientX: p.x + 70, clientY: p.y }));
+    el.dispatchEvent(new PointerEvent("pointerup", { bubbles: true, button: 0, pointerId: 44, pointerType: "touch", clientX: p.x + 70, clientY: p.y }));
+  }, { x: mobileCanvasBox.x + 80, y: mobileCanvasBox.y + 180 });
+  await mobile.waitForTimeout(700);
+  const mobileHeadingAfter = Number((await mobile.locator("#flightAttitude").textContent()).match(/HEADING (\\d+)/)[1]);
+  const mobileHeadingDelta = Math.abs(((mobileHeadingAfter - mobileHeadingBefore + 540) % 360) - 180);
+  assert(mobileHeadingDelta > 2, "touch-dragging the flight view should steer the ship heading");
+  const pitchUp = mobile.locator('[data-flight="pitchUp"]');
+  await pitchUp.evaluate(el => el.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, cancelable: true, pointerType: "touch", pointerId: 45 })));
+  await mobile.waitForTimeout(450);
+  await pitchUp.evaluate(el => el.dispatchEvent(new PointerEvent("pointerup", { bubbles: true, cancelable: true, pointerType: "touch", pointerId: 45 })));
+  await mobile.waitForTimeout(150);
+  const mobilePitch = Number((await mobile.locator("#flightAttitude").textContent()).match(/PITCH (-?\\d+)/)[1]);
+  assert(mobilePitch > -1, "touch pitch-up control should raise the ship's nose");
   assert.equal(await mobile.locator("#toast").evaluate(el => el.classList.contains("show")), false, "mobile flight HUD should not be covered by a duplicate toast");
   const padBox = await mobile.locator("#flightPad").boundingBox();
   assert(padBox && padBox.x >= 0 && padBox.y >= 0 && padBox.x + padBox.width <= 390 && padBox.y + padBox.height <= 844, "touch flight pad should remain inside the mobile viewport");
