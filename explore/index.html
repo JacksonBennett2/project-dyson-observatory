@@ -72,16 +72,24 @@ const scene=new THREE.Scene();scene.background=new THREE.Color(0x020711);
 const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.01,300000);camera.position.set(0,.25,.8);
 const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:"high-performance"});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.setClearColor(0x020711,1);renderer.autoClear=true;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.22;host.appendChild(renderer.domElement);
 const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.055;controls.minDistance=.24;controls.maxDistance=200000;controls.enablePan=false;controls.rotateSpeed=.48;controls.zoomSpeed=.9;
-scene.add(new THREE.AmbientLight(0x7894b5,.28));scene.add(new THREE.HemisphereLight(0x9fc9ff,0x080b16,.30));const sun=new THREE.DirectionalLight(0xfff0d8,5.0);sun.position.set(-7,4,8);scene.add(sun);
+scene.add(new THREE.AmbientLight(0x7894b5,.12));scene.add(new THREE.HemisphereLight(0x9fc9ff,0x080b16,.16));const sun=new THREE.DirectionalLight(0xfff0d8,4.4);sun.position.set(-7,4,8);scene.add(sun);
 const loader=new THREE.TextureLoader();loader.setCrossOrigin("anonymous");
 function tex(url){const t=loader.load(url,undefined,undefined,()=>toast("Some surface imagery could not load; procedural rendering remains available."));t.colorSpace=THREE.SRGBColorSpace;return t}
 const urls={earth:"https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg",earthNormal:"https://threejs.org/examples/textures/planets/earth_normal_2048.jpg",earthSpec:"https://threejs.org/examples/textures/planets/earth_specular_2048.jpg",cloud:"https://threejs.org/examples/textures/planets/earth_clouds_1024.png",moon:"https://threejs.org/examples/textures/planets/moon_1024.jpg",mercury:"https://threejs.org/examples/textures/planets/mercury.jpg",mars:"https://threejs.org/examples/textures/planets/mars_1k_color.jpg",venus:"https://threejs.org/examples/textures/planets/venus_surface.jpg",jupiter:"https://threejs.org/examples/textures/planets/jupiter.jpg",saturn:"https://threejs.org/examples/textures/planets/saturn.jpg",uranus:"https://threejs.org/examples/textures/planets/uranus.jpg",neptune:"https://threejs.org/examples/textures/planets/neptune.jpg"};
 const sphere=new THREE.SphereGeometry(1,96,64),objects={};
-function planet(name,radius,texture,position,opts={}){const material=new THREE.MeshStandardMaterial({map:texture?tex(texture):null,color:opts.color||0xffffff,roughness:opts.roughness??.9,metalness:0});const mesh=new THREE.Mesh(sphere,material);mesh.scale.setScalar(radius);mesh.position.set(...position);mesh.userData={name};scene.add(mesh);objects[name.toLowerCase()]=mesh;if(opts.glow){const glow=new THREE.Mesh(new THREE.SphereGeometry(1.035,48,32),new THREE.MeshBasicMaterial({color:opts.glow,transparent:true,opacity:.075,side:THREE.BackSide,depthWrite:false}));mesh.add(glow)}if(opts.atmosphere){const rim=new THREE.Mesh(new THREE.SphereGeometry(1.045,48,32),new THREE.MeshBasicMaterial({color:opts.atmosphere.color,transparent:true,opacity:opts.atmosphere.opacity,side:THREE.BackSide,depthWrite:false}));rim.renderOrder=1;mesh.add(rim)}return mesh}
+function atmosphereShell(radius,color,opacity){
+ const material=new THREE.ShaderMaterial({transparent:true,side:THREE.BackSide,depthWrite:false,depthTest:true,blending:THREE.AdditiveBlending,toneMapped:false,
+  uniforms:{glowColor:{value:new THREE.Color(color)},glowOpacity:{value:opacity}},
+  vertexShader:`varying vec3 vNormalView;varying vec3 vViewPosition;void main(){vec4 mvPosition=modelViewMatrix*vec4(position,1.0);vViewPosition=-mvPosition.xyz;vNormalView=normalize(normalMatrix*normal);gl_Position=projectionMatrix*mvPosition;}`,
+  fragmentShader:`uniform vec3 glowColor;uniform float glowOpacity;varying vec3 vNormalView;varying vec3 vViewPosition;void main(){float facing=abs(dot(normalize(vNormalView),normalize(vViewPosition)));float rim=pow(1.0-clamp(facing,0.0,1.0),2.35);float alpha=clamp(rim*glowOpacity,0.0,0.32);gl_FragColor=vec4(glowColor*alpha*2.2,alpha);}`
+ });
+ const shell=new THREE.Mesh(new THREE.SphereGeometry(radius,64,48),material);shell.renderOrder=2;return shell;
+}
+function planet(name,radius,texture,position,opts={}){const material=new THREE.MeshStandardMaterial({map:texture?tex(texture):null,color:opts.color||0xffffff,roughness:opts.roughness??.9,metalness:0});const mesh=new THREE.Mesh(sphere,material);mesh.scale.setScalar(radius);mesh.position.set(...position);mesh.userData={name};scene.add(mesh);objects[name.toLowerCase()]=mesh;if(opts.glow)mesh.add(atmosphereShell(1.035,opts.glow,.16));if(opts.atmosphere)mesh.add(atmosphereShell(1.045,opts.atmosphere.color,opts.atmosphere.opacity));return mesh}
 const earth=planet("Earth",1.2,urls.earth,[0,0,0],{glow:0x56b9ff,atmosphere:{color:0x64bfff,opacity:.12}});
 if(earth.material.map){earth.material.normalMap=tex(urls.earthNormal);earth.material.normalScale.set(.45,.45);earth.material.roughness=.86}
 const cloud=new THREE.Mesh(sphere,new THREE.MeshLambertMaterial({map:tex(urls.cloud),transparent:true,opacity:.24,depthWrite:false}));cloud.scale.setScalar(1.009);earth.add(cloud);
-const atmosphere=new THREE.Mesh(new THREE.SphereGeometry(1.045,64,48),new THREE.MeshBasicMaterial({color:0x3a9fff,transparent:true,opacity:.10,side:THREE.BackSide}));earth.add(atmosphere);
+const atmosphere=atmosphereShell(1.052,0x3a9fff,.24);earth.add(atmosphere);
 const moon=planet("Moon",.34,urls.moon,[2.8,.45,-1.2],{color:0xdde2e7});
 const mars=planet("Mars",.54,urls.mars,[-4.1,.5,-2.8],{color:0xf0a07a,atmosphere:{color:0xc47c5c,opacity:.025}});
 const venus=planet("Venus",.72,urls.venus,[4.7,-.3,-3.7],{color:0xf0d39a,atmosphere:{color:0xf2d39b,opacity:.13}});
@@ -101,7 +109,7 @@ const milkyWayGroup=new THREE.Group();scene.add(milkyWayGroup);
 {
  const positions=[],colors=[];let seed=0x51a7d;
  const random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
- for(let i=0;i<1800;i++){
+ for(let i=0;i<3200;i++){
   const y=random()*2-1,phi=random()*Math.PI*2,r=Math.sqrt(1-y*y),radius=675;
   positions.push(Math.cos(phi)*r*radius,y*radius,Math.sin(phi)*r*radius);
   const warm=random(),brightness=.45+Math.pow(random(),3)*.55;
@@ -156,7 +164,14 @@ async function loadGaiaSky(){try{
 
 const earthVisualRadius=.18;
 let sunVisual=null;
-sunVisual=new THREE.Mesh(new THREE.SphereGeometry(earthVisualRadius*109.1,64,48),new THREE.MeshBasicMaterial({color:0xffd68a}));sunVisual.userData={name:"Sun"};scene.add(sunVisual);
+sunVisual=new THREE.Mesh(new THREE.SphereGeometry(earthVisualRadius*109.1,96,64),new THREE.MeshBasicMaterial({color:0xffd68a,toneMapped:false}));sunVisual.userData={name:"Sun"};scene.add(sunVisual);
+const sunGlowCanvas=document.createElement("canvas");sunGlowCanvas.width=sunGlowCanvas.height=256;
+const sunGlowContext=sunGlowCanvas.getContext("2d"),sunGlowGradient=sunGlowContext.createRadialGradient(128,128,8,128,128,128);
+sunGlowGradient.addColorStop(0,"rgba(255,238,190,.72)");sunGlowGradient.addColorStop(.16,"rgba(255,190,105,.34)");sunGlowGradient.addColorStop(.42,"rgba(255,137,58,.12)");sunGlowGradient.addColorStop(1,"rgba(255,120,45,0)");
+sunGlowContext.fillStyle=sunGlowGradient;sunGlowContext.fillRect(0,0,256,256);
+const sunGlowTexture=new THREE.CanvasTexture(sunGlowCanvas);
+const sunGlowSprite=new THREE.Sprite(new THREE.SpriteMaterial({map:sunGlowTexture,color:0xffd7a0,transparent:true,opacity:.76,blending:THREE.AdditiveBlending,depthWrite:false,depthTest:true,toneMapped:false}));
+sunGlowSprite.scale.set(190,190,1);sunGlowSprite.renderOrder=1;scene.add(sunGlowSprite);
 
 // Optional starship piloting mode. The ship is a stylized original science-vessel silhouette.
 const enterprise=new THREE.Group();enterprise.visible=false;scene.add(enterprise);
@@ -240,7 +255,7 @@ for(const [name,deg] of Object.entries(axialTiltDeg)){const body=name==="Earth"?
 const AU_TO_SCENE=4225; // One shared physical scale for Earth radius, planetary radii and AU distances.
 const planetPositions={};
 let ephemerisUpdatedAt=null,solarDirection=new THREE.Vector3(-.5,.3,.8);
-function syncSunLighting(){sun.position.copy(solarDirection.clone().multiplyScalar(100));if(sunVisual)sunVisual.position.copy(solarDirection.clone().multiplyScalar(AU_TO_SCENE));}
+function syncSunLighting(){sun.position.copy(solarDirection.clone().multiplyScalar(100));if(sunVisual){sunVisual.position.copy(solarDirection.clone().multiplyScalar(AU_TO_SCENE));sunGlowSprite.position.copy(sunVisual.position);}}
 syncSunLighting();
 function sceneVector(v){return new THREE.Vector3(v.x,v.z,-v.y);}
 function compressedDistance(au){return au*AU_TO_SCENE;}
