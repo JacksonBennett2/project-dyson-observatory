@@ -400,7 +400,7 @@ document.querySelector("#starCatalogFilter").addEventListener("input",event=>ren
 
 let scanFrame=0,scanStarted=0,scanActive=false;
 const scanReticle=document.querySelector("#scanReticle"),scanLabel=document.querySelector("#scanLabel"),scanStatus=document.querySelector("#scanStatus"),scanButton=document.querySelector("#scanBtn"),courseButton=document.querySelector("#courseBtn");
-let selectedCourse=null,scanLockTimer=0;
+let selectedCourse=null,scanLockTimer=0,courseAutopilot=false;
 const scanBeamGeometry=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3()]);
 const scanBeam=new THREE.Line(scanBeamGeometry,new THREE.LineBasicMaterial({color:0x8cecff,transparent:true,opacity:.9,depthWrite:false}));
 scanBeam.visible=false;scene.add(scanBeam);
@@ -409,18 +409,18 @@ function setCourse(obj,label,kind,lightYears=null){
  courseButton.hidden=false;courseButton.textContent=kind==="physical"?"Set course · "+label:"Set survey course · "+label;
 }
 function flySelectedCourse(){
- if(!selectedCourse)return;
+ if(!selectedCourse||courseAutopilot)return;
  if(!enterpriseMode)setEnterpriseMode(true);
  const start=enterprise.position.clone(),end=selectedCourse.position.clone(),delta=end.clone().sub(start),distance=delta.length();
  if(distance<.01){toast("Already at this navigation waypoint.");return;}
  enterprise.quaternion.setFromUnitVectors(shipForward,delta.clone().normalize());
  const duration=Math.max(2200,Math.min(7000,2100+Math.sqrt(distance)*170)),started=performance.now();
- setWarp(true);scanStatus.textContent="WARP TRANSIT · "+selectedCourse.label.toUpperCase();scanStatus.classList.add("visible");
+ courseAutopilot=true;flightKeys.clear();setWarp(true);scanStatus.textContent="WARP TRANSIT · "+selectedCourse.label.toUpperCase();scanStatus.classList.add("visible");
  function transit(now){
   const t=Math.min(1,(now-started)/duration),e=t*t*(3-2*t);
   enterprise.position.lerpVectors(start,end,e);updateFlightCamera(1/60);
   if(t<1){requestAnimationFrame(transit);return;}
-  setWarp(false);scanStatus.classList.remove("visible");
+  courseAutopilot=false;setWarp(false);scanStatus.classList.remove("visible");
   if(selectedCourse.kind==="physical"&&Number.isFinite(selectedCourse.lightYears)){
    toast("ARRIVAL · "+selectedCourse.label+" · Gaia distance estimate "+selectedCourse.lightYears.toFixed(2)+" light-years.");
   }else toast("ARRIVAL AT SURVEY VECTOR · "+selectedCourse.label+" · physical distance unknown; this is a catalogue sky direction, not a confirmed stellar-system location.");
@@ -462,6 +462,7 @@ toast("Travelling to catalogue sky position. Distance is not established.");}}})
 let last=0;function animate(now){requestAnimationFrame(animate);const dt=Math.min(.05,(now-last)/1000||0);last=now;
  if(now-scanLockTimer>180&&!scanActive){scanLockTimer=now;const lock=scanAimTarget();if(lock){const obj=lock.obj,name=obj.userData.stellar?.name||obj.userData.row?.id||obj.userData.resolved?.name||obj.userData.name||"CATALOGUE OBJECT";scanLabel.textContent="LOCK · "+String(name).slice(0,30).toUpperCase();}else scanLabel.textContent="AIM AT OBJECT";}earth.rotation.y+=dt*.025;cloud.rotation.y+=dt*.03;Object.values(planetObjects).forEach((body,i)=>body.rotation.y+=dt*(.006+i*.0015));
  if(enterpriseMode){
+  if(courseAutopilot){warpLineGroup.visible=true;document.querySelector("#flightSpeed").textContent="WARP TRANSIT · AUTO COURSE";}else{
   const yaw=((flightKeys.has("KeyA")||flightKeys.has("ArrowLeft"))?1:0)-((flightKeys.has("KeyD")||flightKeys.has("ArrowRight"))?1:0);
   const pitch=((flightKeys.has("ArrowDown")||flightKeys.has("ArrowDownPitch"))?1:0)-((flightKeys.has("ArrowUp")||flightKeys.has("ArrowUpPitch"))?1:0);
   const roll=(flightKeys.has("KeyQ")?1:0)-(flightKeys.has("KeyE")?1:0);
@@ -469,6 +470,7 @@ let last=0;function animate(now){requestAnimationFrame(animate);const dt=Math.mi
   const rate=1.15*dt;enterprise.rotateY(yaw*rate);enterprise.rotateX(pitch*rate);enterprise.rotateZ(roll*rate);
   const speed=warpHeld?120:5.5;shipSpeed=forward*speed;const dir=shipForward.clone().applyQuaternion(enterprise.quaternion).normalize();enterprise.position.addScaledVector(dir,shipSpeed*dt);
   warpLineGroup.visible=warpHeld;warpLineGroup.scale.z=warpHeld?1.0:0.001;updateFlightCamera(dt);document.querySelector("#flightSpeed").textContent=(warpHeld?"WARP · ":"CRUISE · ")+Math.abs(shipSpeed).toFixed(1)+" SCENE UNITS/S";
+  }
  }else controls.update();
  gaiaSkyGroup.position.copy(camera.position);renderer.render(scene,camera)}requestAnimationFrame(animate);
 addEventListener("resize",()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2))});
