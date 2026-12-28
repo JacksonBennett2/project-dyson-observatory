@@ -70,26 +70,26 @@ import {OrbitControls} from "three/addons/controls/OrbitControls.js";
 const host=document.querySelector("#space");
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x020711);
 const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.01,300000);camera.position.set(0,.25,.8);
-const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:"high-performance"});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;host.appendChild(renderer.domElement);
-const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.055;controls.minDistance=.24;controls.maxDistance=200000;controls.enablePan=false;controls.rotateSpeed=.48;controls.zoomSpeed=.75;
-scene.add(new THREE.AmbientLight(0x7894b5,.22));scene.add(new THREE.HemisphereLight(0x9fc9ff,0x080b16,.24));const sun=new THREE.DirectionalLight(0xfff0d8,4.0);sun.position.set(-7,4,8);scene.add(sun);
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:"high-performance"});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.22;host.appendChild(renderer.domElement);
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.055;controls.minDistance=.24;controls.maxDistance=200000;controls.enablePan=false;controls.rotateSpeed=.48;controls.zoomSpeed=.9;
+scene.add(new THREE.AmbientLight(0x7894b5,.28));scene.add(new THREE.HemisphereLight(0x9fc9ff,0x080b16,.30));const sun=new THREE.DirectionalLight(0xfff0d8,5.0);sun.position.set(-7,4,8);scene.add(sun);
 const loader=new THREE.TextureLoader();loader.setCrossOrigin("anonymous");
 function tex(url){const t=loader.load(url,undefined,undefined,()=>toast("Some surface imagery could not load; procedural rendering remains available."));t.colorSpace=THREE.SRGBColorSpace;return t}
 const urls={earth:"https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg",earthNormal:"https://threejs.org/examples/textures/planets/earth_normal_2048.jpg",earthSpec:"https://threejs.org/examples/textures/planets/earth_specular_2048.jpg",cloud:"https://threejs.org/examples/textures/planets/earth_clouds_1024.png",moon:"https://threejs.org/examples/textures/planets/moon_1024.jpg",mercury:"https://threejs.org/examples/textures/planets/mercury.jpg",mars:"https://threejs.org/examples/textures/planets/mars_1k_color.jpg",venus:"https://threejs.org/examples/textures/planets/venus_surface.jpg",jupiter:"https://threejs.org/examples/textures/planets/jupiter.jpg",saturn:"https://threejs.org/examples/textures/planets/saturn.jpg",uranus:"https://threejs.org/examples/textures/planets/uranus.jpg",neptune:"https://threejs.org/examples/textures/planets/neptune.jpg"};
 const sphere=new THREE.SphereGeometry(1,96,64),objects={};
-function planet(name,radius,texture,position,opts={}){const material=new THREE.MeshStandardMaterial({map:texture?tex(texture):null,color:opts.color||0xffffff,roughness:opts.roughness??.9,metalness:0});const mesh=new THREE.Mesh(sphere,material);mesh.scale.setScalar(radius);mesh.position.set(...position);mesh.userData={name};scene.add(mesh);objects[name.toLowerCase()]=mesh;if(opts.glow){const glow=new THREE.Mesh(new THREE.SphereGeometry(radius*1.08,48,32),new THREE.MeshBasicMaterial({color:opts.glow,transparent:true,opacity:.09,side:THREE.BackSide}));mesh.add(glow)}return mesh}
-const earth=planet("Earth",1.2,urls.earth,[0,0,0],{glow:0x56b9ff});
+function planet(name,radius,texture,position,opts={}){const material=new THREE.MeshStandardMaterial({map:texture?tex(texture):null,color:opts.color||0xffffff,roughness:opts.roughness??.9,metalness:0});const mesh=new THREE.Mesh(sphere,material);mesh.scale.setScalar(radius);mesh.position.set(...position);mesh.userData={name};scene.add(mesh);objects[name.toLowerCase()]=mesh;if(opts.glow){const glow=new THREE.Mesh(new THREE.SphereGeometry(1.035,48,32),new THREE.MeshBasicMaterial({color:opts.glow,transparent:true,opacity:.075,side:THREE.BackSide,depthWrite:false}));mesh.add(glow)}if(opts.atmosphere){const rim=new THREE.Mesh(new THREE.SphereGeometry(1.045,48,32),new THREE.MeshBasicMaterial({color:opts.atmosphere.color,transparent:true,opacity:opts.atmosphere.opacity,side:THREE.BackSide,depthWrite:false}));rim.renderOrder=1;mesh.add(rim)}return mesh}
+const earth=planet("Earth",1.2,urls.earth,[0,0,0],{glow:0x56b9ff,atmosphere:{color:0x64bfff,opacity:.12}});
 if(earth.material.map){earth.material.normalMap=tex(urls.earthNormal);earth.material.normalScale.set(.45,.45);earth.material.roughness=.86}
 const cloud=new THREE.Mesh(sphere,new THREE.MeshLambertMaterial({map:tex(urls.cloud),transparent:true,opacity:.24,depthWrite:false}));cloud.scale.setScalar(1.009);earth.add(cloud);
 const atmosphere=new THREE.Mesh(new THREE.SphereGeometry(1.045,64,48),new THREE.MeshBasicMaterial({color:0x3a9fff,transparent:true,opacity:.10,side:THREE.BackSide}));earth.add(atmosphere);
 const moon=planet("Moon",.34,urls.moon,[2.8,.45,-1.2],{color:0xdde2e7});
-const mars=planet("Mars",.54,urls.mars,[-4.1,.5,-2.8],{color:0xf0a07a});
-const venus=planet("Venus",.72,urls.venus,[4.7,-.3,-3.7],{color:0xf0d39a});
-const jupiter=planet("Jupiter",1.08,urls.jupiter,[-7.8,1.5,-6.8],{color:0xf2d0a7});
-const saturn=planet("Saturn",.92,urls.saturn,[8.5,1.4,-8],{color:0xf1dfbd});
+const mars=planet("Mars",.54,urls.mars,[-4.1,.5,-2.8],{color:0xf0a07a,atmosphere:{color:0xc47c5c,opacity:.025}});
+const venus=planet("Venus",.72,urls.venus,[4.7,-.3,-3.7],{color:0xf0d39a,atmosphere:{color:0xf2d39b,opacity:.13}});
+const jupiter=planet("Jupiter",1.08,urls.jupiter,[-7.8,1.5,-6.8],{color:0xf2d0a7,atmosphere:{color:0xe8c69e,opacity:.045}});
+const saturn=planet("Saturn",.92,urls.saturn,[8.5,1.4,-8],{color:0xf1dfbd,atmosphere:{color:0xe9d7b1,opacity:.04}});
 const mercury=planet("Mercury",.29,urls.mercury,[3,0,-2],{color:0xd7d1c6});
-const uranus=planet("Uranus",.67,urls.uranus,[-9,0,-8],{color:0xc2f0ee});
-const neptune=planet("Neptune",.65,urls.neptune,[10,0,-12],{color:0x7296ff});
+const uranus=planet("Uranus",.67,urls.uranus,[-9,0,-8],{color:0xc2f0ee,atmosphere:{color:0x9ee9ee,opacity:.06}});
+const neptune=planet("Neptune",.65,urls.neptune,[10,0,-12],{color:0x7296ff,atmosphere:{color:0x719cff,opacity:.065}});
 const ring=new THREE.Mesh(new THREE.RingGeometry(.95,1.55,128),new THREE.MeshStandardMaterial({color:0xd2c5a6,side:THREE.DoubleSide,transparent:true,opacity:.66,roughness:1}));ring.rotation.x=Math.PI/2;saturn.add(ring);
 // Real all-sky background stars are loaded from Gaia DR3; no synthetic starfield is used.
 const gaiaSkyGroup=new THREE.Group();scene.add(gaiaSkyGroup);
@@ -136,26 +136,24 @@ for(const side of [-1,1]){
  shipPart(new THREE.SphereGeometry(.20,20,12),nacelleGlow,[side*2.35,.05,2.05],[1,.8,1]);
  shipPart(new THREE.BoxGeometry(.65,.07,.3),windowMat,[side*.55,.31,-.92],[1,1,1]);
 }
+enterprise.scale.setScalar(.00065); // The ship is intentionally tiny beside planets; this remains a visible educational model.
 const shipForward=new THREE.Vector3(0,0,-1),shipUp=new THREE.Vector3(0,1,0),flightKeys=new Set();
-let enterpriseMode=false,warpHeld=false,shipSpeed=0,shipYaw=0,shipPitch=0,shipRoll=0;
+let enterpriseMode=false,warpHeld=false,shipSpeed=0,shipYaw=0,shipPitch=0,shipRoll=0,lastCollisionToast=0;
 const warpStreaks=document.querySelector("#warpStreaks"),enterpriseHud=document.querySelector("#enterpriseHud"),flightPad=document.querySelector("#flightPad");
 const warpLinePositions=[];for(let i=0;i<140;i++){const x=(Math.random()-.5)*34,y=(Math.random()-.5)*20,z=-8-Math.random()*48;warpLinePositions.push(x,y,z,x*.72,y*.72,z-10-Math.random()*24);}
 const warpLineGeometry=new THREE.BufferGeometry();warpLineGeometry.setAttribute("position",new THREE.Float32BufferAttribute(warpLinePositions,3));
 const warpLineGroup=new THREE.LineSegments(warpLineGeometry,new THREE.LineBasicMaterial({color:0xb7f2ff,transparent:true,opacity:.72,depthWrite:false,depthTest:false}));warpLineGroup.visible=false;camera.add(warpLineGroup);
+function flightCollisionObjects(){if(navigationFrame==="solar"){const bodies=[earth,...Object.values(planetObjects),sunVisual].filter(body=>body&&body.visible);return bodies.map(body=>({object:body,name:body.userData.name||"celestial body",center:body.getWorldPosition(new THREE.Vector3()),radius:body===sunVisual?sunVisual.geometry.parameters.radius:body.scale.x}));}return stellarGroup.children.filter(group=>group.visible&&group.userData.stellar).map(group=>({object:group,name:group.userData.stellar.name,center:group.position.clone(),radius:group.userData.collisionRadius||.08}));}
+function flightCollision(from,to,ignoreObject=null){const segment=to.clone().sub(from),lengthSq=segment.lengthSq(),length=Math.sqrt(lengthSq);if(lengthSq<1e-12)return null;let nearest=null;for(const body of flightCollisionObjects()){if(body.object===ignoreObject)continue;const radius=body.radius+.012,startDistance=from.distanceTo(body.center),endDistance=to.distanceTo(body.center);if(startDistance<radius){if(endDistance<startDistance)return{name:body.name,t:0,point:from.clone(),safePosition:from.clone()};continue;}const t=THREE.MathUtils.clamp(body.center.clone().sub(from).dot(segment)/lengthSq,0,1),closest=from.clone().addScaledVector(segment,t);if(closest.distanceTo(body.center)<radius&&(!nearest||t<nearest.t))nearest={name:body.name,t,point:closest};}if(!nearest)return null;const safeT=Math.max(0,nearest.t-.02/Math.max(length,.02));nearest.safePosition=from.clone().lerp(to,safeT);return nearest;}
 function setEnterpriseMode(enabled){
  enterpriseMode=enabled;document.body.classList.toggle("enterprise-mode",enabled);enterprise.visible=enabled;controls.enabled=!enabled;
  document.querySelector("#enterpriseBtn").classList.toggle("active",enabled);document.querySelector("#enterpriseBtn").setAttribute("aria-pressed",String(enabled));
  enterpriseHud.hidden=!enabled;flightPad.hidden=!enabled||!matchMedia("(pointer:coarse)").matches;
  warpStreaks.classList.remove("active");warpHeld=false;shipSpeed=0;flightKeys.clear();
- if(enabled){const dir=new THREE.Vector3();camera.getWorldDirection(dir);enterprise.quaternion.setFromUnitVectors(shipForward,dir.clone().normalize());enterprise.position.copy(controls.target);shipYaw=0;shipPitch=0;shipRoll=0;updateFlightCamera(0);if(matchMedia("(pointer:coarse)").matches){document.querySelector("#toast").classList.remove("show");}else toast("Enterprise mode engaged. W/S fly · A/D turn · hold Space to warp.");}
- else{controls.target.copy(enterprise.position);camera.position.copy(enterprise.position.clone().add(new THREE.Vector3(0,2.2,8)));controls.update();toast("Returned to Observatory navigation.");}
+ if(enabled){const dir=new THREE.Vector3();camera.getWorldDirection(dir);enterprise.quaternion.setFromUnitVectors(shipForward,dir.clone().normalize());enterprise.position.copy(camera.position);shipYaw=0;shipPitch=0;shipRoll=0;updateFlightCamera(0);if(matchMedia("(pointer:coarse)").matches){document.querySelector("#toast").classList.remove("show");}else toast("Enterprise mode engaged · W/S thrust · A/D yaw · arrows pitch · hold SPACE to warp. Solid bodies block flight.");}
+ else{const forward=shipForward.clone().applyQuaternion(enterprise.quaternion).normalize(),up=shipUp.clone().applyQuaternion(enterprise.quaternion).normalize();controls.target.copy(enterprise.position);camera.position.copy(enterprise.position.clone().add(forward.clone().multiplyScalar(-.42)).add(up.multiplyScalar(.12)));controls.minDistance=.24;controls.update();toast("Returned to Observatory navigation.");}
 }
-function updateFlightCamera(dt){
- const forward=shipForward.clone().applyQuaternion(enterprise.quaternion).normalize(),up=shipUp.clone().applyQuaternion(enterprise.quaternion).normalize();
- const right=forward.clone().cross(up).normalize();
- const desired=enterprise.position.clone().add(forward.clone().multiplyScalar(-8)).add(up.clone().multiplyScalar(3.2)).add(right.multiplyScalar(4.2));
- camera.position.lerp(desired,Math.min(1,dt*5+0.08));camera.lookAt(enterprise.position.clone().add(forward.clone().multiplyScalar(2.8)));
-}
+function updateFlightCamera(dt){const forward=shipForward.clone().applyQuaternion(enterprise.quaternion).normalize(),up=shipUp.clone().applyQuaternion(enterprise.quaternion).normalize(),right=forward.clone().cross(up).normalize(),desired=enterprise.position.clone().add(forward.clone().multiplyScalar(-.075)).add(up.clone().multiplyScalar(.025)).add(right.multiplyScalar(.035));camera.position.lerp(desired,Math.min(1,dt*5+.08));camera.lookAt(enterprise.position.clone().add(forward.clone().multiplyScalar(.018)));}
 function setWarp(active){warpHeld=active&&enterpriseMode;warpStreaks.classList.toggle("active",warpHeld);document.querySelector("#flightSpeed").classList.toggle("warp-active",warpHeld);}
 document.querySelector("#enterpriseBtn").addEventListener("click",()=>setEnterpriseMode(!enterpriseMode));
 addEventListener("keydown",event=>{if(event.code==="Space"&&enterpriseMode){event.preventDefault();setWarp(true);return;}if(["KeyW","KeyA","KeyS","KeyD","ArrowUp","ArrowDown","ArrowLeft","ArrowRight","KeyQ","KeyE"].includes(event.code)&&enterpriseMode){event.preventDefault();flightKeys.add(event.code);}});
@@ -182,12 +180,23 @@ const planetObjects={Mercury:mercury,Venus:venus,Moon:moon,Mars:mars,Jupiter:jup
 // Planet radii share one common multiplier, preserving real relative diameters while remaining visible.
 // The multiplier is intentionally visual; it is not a claim of a 1:1 planet-to-orbit scale.
 const earthRadiusRatio={Mercury:.383,Venus:.949,Moon:.272,Mars:.532,Jupiter:10.97,Saturn:9.14,Uranus:3.98,Neptune:3.86};
-earth.scale.setScalar(earthVisualRadius/1.2); // Earth geometry is authored at radius 1.2; normalize it to the shared physical radius.
+earth.scale.setScalar(earthVisualRadius); // SphereGeometry is unit radius; use the same radius convention as the other planets.
 for(const [name,ratio] of Object.entries(earthRadiusRatio)){const body=planetObjects[name];if(body)body.scale.setScalar(earthVisualRadius*ratio);}
 
 // Axial tilts are shown relative to the scene reference plane; visual planet sizes and distances remain exaggerated/compressed.
 const axialTiltDeg={Earth:23.44,Moon:6.68,Mercury:0.034,Venus:177.4,Mars:25.19,Jupiter:3.13,Saturn:26.73,Uranus:97.77,Neptune:28.32};
 for(const [name,deg] of Object.entries(axialTiltDeg)){const body=name==="Earth"?earth:planetObjects[name];if(body)body.rotation.z=THREE.MathUtils.degToRad(deg);}
+
+const planetPointSources=[];
+const pointCanvas=document.createElement("canvas");pointCanvas.width=pointCanvas.height=64;
+const pointContext=pointCanvas.getContext("2d"),pointGradient=pointContext.createRadialGradient(32,32,0,32,32,32);
+pointGradient.addColorStop(0,"rgba(255,255,255,1)");pointGradient.addColorStop(.18,"rgba(255,255,255,.9)");pointGradient.addColorStop(.48,"rgba(255,255,255,.28)");pointGradient.addColorStop(1,"rgba(255,255,255,0)");
+pointContext.fillStyle=pointGradient;pointContext.fillRect(0,0,64,64);
+const planetPointTexture=new THREE.CanvasTexture(pointCanvas);
+function addPlanetPointSource(body,color){const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:planetPointTexture,color,transparent:true,opacity:0,depthWrite:false,depthTest:true,sizeAttenuation:false}));sprite.scale.set(11,11,1);sprite.renderOrder=3;sprite.visible=false;scene.add(sprite);planetPointSources.push({body,sprite});}
+addPlanetPointSource(earth,0xb8e6ff);
+for(const [name,body] of Object.entries(planetObjects)){const colors={Mercury:0xd8d0c2,Venus:0xffe4ad,Moon:0xe5e5e5,Mars:0xff9c75,Jupiter:0xf4d0a2,Saturn:0xf3dfb8,Uranus:0x9ce9e8,Neptune:0x8eabff};addPlanetPointSource(body,colors[name]||0xffffff);}
+function updatePlanetPointSources(){const towardCamera=new THREE.Vector3(),focalPixels=innerHeight/(2*Math.tan(THREE.MathUtils.degToRad(camera.fov*.5)));for(const item of planetPointSources){const body=item.body,sprite=item.sprite;if(!body.visible){sprite.visible=false;continue;}const radius=body.scale.x,distance=camera.position.distanceTo(body.position),angularRadius=radius/Math.max(.0001,distance)*focalPixels,opacity=THREE.MathUtils.clamp((4.8-angularRadius)/3.2,0,.58);sprite.visible=opacity>.015;if(!sprite.visible)continue;towardCamera.copy(camera.position).sub(body.position).normalize();sprite.position.copy(body.position).addScaledVector(towardCamera,radius*1.012);sprite.material.opacity=opacity;}}
 const AU_TO_SCENE=4225; // One shared physical scale for Earth radius, planetary radii and AU distances.
 const planetPositions={};
 let ephemerisUpdatedAt=null,solarDirection=new THREE.Vector3(-.5,.3,.8);
@@ -234,15 +243,15 @@ setNavigationFrame("solar");
 function moveTo(key){
  clearExtraDossier();
  let pos,cam,type,range,desc;
- if(key==="earth"){setNavigationFrame("solar");pos=new THREE.Vector3(0,0,0);cam=new THREE.Vector3(0,.25,.8);type="Terrestrial planet";range="Home position";desc="Our home world. A living planet seen from the quiet of space.";}
- else if(key==="deep"){setNavigationFrame("stellar");pos=new THREE.Vector3(0,0,0);cam=new THREE.Vector3(0,0,34);type="Interstellar view";range="Sky-direction layer";desc=destinations.deep.desc;}
+ if(key==="earth"){setNavigationFrame("solar");pos=new THREE.Vector3(0,0,0);cam=new THREE.Vector3(0,.25,.8);type="Terrestrial planet";range="Home position";desc="Our home world. A living planet seen from the quiet of space.";controls.minDistance=earth.scale.x*1.12;setCourse(earth,"Earth","solar",0);}
+ else if(key==="deep"){setNavigationFrame("stellar");pos=new THREE.Vector3(0,0,0);cam=new THREE.Vector3(0,0,34);type="Interstellar view";range="Sky-direction layer";desc=destinations.deep.desc;selectedCourse=null;courseButton.hidden=true;controls.minDistance=.24;}
  else{
   setNavigationFrame("solar");
   const meta=bodyMeta[key],mesh=meta&&planetObjects[meta.body],p=meta&&planetPositions[meta.body];
   if(!meta||!mesh||!p){toast("That destination is not available yet.");return;}
   pos=mesh.position.clone();const offset=Math.max(mesh.scale.x*3.6,.35);
   cam=pos.clone().add(p.direction.clone().multiplyScalar(offset)).add(new THREE.Vector3(0,mesh.scale.x*.55,0));
-  type=meta.type;range=formatDistance(p.distanceAU,meta.body);desc=meta.desc;
+  type=meta.type;range=formatDistance(p.distanceAU,meta.body);desc=meta.desc;controls.minDistance=mesh.scale.x*1.12;setCourse(mesh,meta.body,"solar",p.distanceAU/63241.077);
  }
  const destinationPC=key==="earth"?new THREE.Vector3(0,0,0):(key==="deep"?null:destinationPCFromAU(planetPositions[bodyMeta[key].body].direction,planetPositions[bodyMeta[key].body].distanceAU));if(fastTravelCamera(cam,pos,destinationPC,key[0].toUpperCase()+key.slice(1))){active=key;document.querySelectorAll("[data-dest]").forEach(b=>b.classList.toggle("active",b.dataset.dest===key));document.querySelector("#objectName").textContent=key==="deep"?"Deep space":key[0].toUpperCase()+key.slice(1);document.querySelector("#objectDesc").textContent=desc;document.querySelector("#objectProvenance").textContent="Planetary positions: Astronomy Engine geocentric ephemeris · UTC updated.";document.querySelector("#objectType").textContent=type;document.querySelector("#objectRange").textContent=range;return;}if(destinationPC){travelOriginPC.copy(destinationPC);travelOriginKnown=true;travelOriginLabel=key[0].toUpperCase()+key.slice(1);}active=key;document.querySelectorAll("[data-dest]").forEach(b=>b.classList.toggle("active",b.dataset.dest===key));
  document.querySelector("#objectName").textContent=key==="deep"?"Deep space":key[0].toUpperCase()+key.slice(1);
@@ -282,7 +291,7 @@ function addStellarWaypoint(star){const ra=Number(star.ra),dec=Number(star.dec),
  const sceneUnitsPerParsec=6,radial=pc*sceneUnitsPerParsec,group=new THREE.Group();group.position.copy(dir.clone().multiplyScalar(radial));group.lookAt(0,0,0);
  const radiusSolar=Number(star.radius_gspphot),coreRadius=Number.isFinite(radiusSolar)&&radiusSolar>0?THREE.MathUtils.clamp(radiusSolar*.12,.08,1.2):.28;
  const core=new THREE.Mesh(new THREE.SphereGeometry(coreRadius,16,12),new THREE.MeshBasicMaterial({color:0x8cecff}));const halo=new THREE.Mesh(new THREE.SphereGeometry(coreRadius*2.55,20,14),new THREE.MeshBasicMaterial({color:0x55cfff,transparent:true,opacity:.2}));group.add(core,halo);
- group.userData.stellar={name:star.designation||("Gaia DR3 "+star.source_id),source_id:star.source_id,ra,dec,parallax,parallax_error:error,snr,ruwe,pc,pcError,ly,mag:Number(star.phot_g_mean_mag),bp_rp:Number(star.bp_rp),radius_solar:radiusSolar,ref_epoch:Number(star.ref_epoch),pmra,pmdec,epochNow,sceneUnitsPerParsec};
+ group.userData.collisionRadius=Math.max(.08,coreRadius);group.userData.stellar={name:star.designation||("Gaia DR3 "+star.source_id),source_id:star.source_id,ra,dec,parallax,parallax_error:error,snr,ruwe,pc,pcError,ly,mag:Number(star.phot_g_mean_mag),bp_rp:Number(star.bp_rp),radius_solar:radiusSolar,ref_epoch:Number(star.ref_epoch),pmra,pmdec,epochNow,sceneUnitsPerParsec};
  stellarGroup.add(group);stellarTargets.push(group);
 }
 async function loadNearbyStars(){try{
@@ -435,26 +444,30 @@ const scanBeamGeometry=new THREE.BufferGeometry().setFromPoints([new THREE.Vecto
 const scanBeam=new THREE.Line(scanBeamGeometry,new THREE.LineBasicMaterial({color:0x8cecff,transparent:true,opacity:.9,depthWrite:false}));
 scanBeam.visible=false;scene.add(scanBeam);
 function setCourse(obj,label,kind,lightYears=null){
- selectedCourse={position:obj.position.clone(),label,kind,lightYears};
+ const safeRadius=kind==="solar"?(obj===sunVisual?sunVisual.geometry.parameters.radius:obj.scale.x):(kind==="physical"?(obj.userData.collisionRadius||.08):0);
+ selectedCourse={object:obj,position:obj.position.clone(),label,kind,lightYears,safeRadius};
  courseButton.hidden=false;courseButton.textContent=kind==="physical"?"Set course · "+label:"Set survey course · "+label;
 }
 function flySelectedCourse(){
  if(!selectedCourse||courseAutopilot)return;
  const course={...selectedCourse,position:selectedCourse.position.clone()};
  if(!enterpriseMode)setEnterpriseMode(true);
- const start=enterprise.position.clone(),end=course.position,delta=end.clone().sub(start),distance=delta.length();
+ const start=enterprise.position.clone(),approach=course.position.clone().sub(start).normalize();
+ const end=course.safeRadius>0?course.position.clone().addScaledVector(approach,course.safeRadius+.06):course.position.clone();
+ const delta=end.clone().sub(start),distance=delta.length();
  if(distance<.01){toast("Already at this navigation waypoint.");return;}
  enterprise.quaternion.setFromUnitVectors(shipForward,delta.clone().normalize());
- const duration=Math.max(2200,Math.min(7000,2100+Math.sqrt(distance)*170)),started=performance.now();
+ const duration=Math.max(1800,Math.min(7000,1500+Math.sqrt(distance)*85)),started=performance.now();
  courseAutopilot=true;flightKeys.clear();setWarp(true);scanStatus.textContent="WARP TRANSIT · "+course.label.toUpperCase();scanStatus.classList.add("visible");
  function transit(now){
-  const t=Math.min(1,(now-started)/duration),e=t*t*(3-2*t);
-  enterprise.position.lerpVectors(start,end,e);updateFlightCamera(1/60);
+  const t=Math.min(1,(now-started)/duration),e=t*t*(3-2*t),next=start.clone().lerp(end,e),obstruction=flightCollision(enterprise.position,next,course.object);
+  if(obstruction){enterprise.position.copy(obstruction.safePosition);courseAutopilot=false;setWarp(false);scanStatus.classList.remove("visible");updateFlightCamera(1/60);toast("COURSE BLOCKED BY "+obstruction.name.toUpperCase()+" · adjust the route and try again.");return;}
+  enterprise.position.copy(next);updateFlightCamera(1/60);
   if(t<1){requestAnimationFrame(transit);return;}
   courseAutopilot=false;setWarp(false);scanStatus.classList.remove("visible");
-  if(course.kind==="physical"&&Number.isFinite(course.lightYears)){
-   toast("ARRIVAL · "+course.label+" · Gaia distance estimate "+course.lightYears.toFixed(2)+" light-years.");
-  }else toast("ARRIVAL AT SURVEY VECTOR · "+course.label+" · physical distance unknown; this is a catalogue sky direction, not a confirmed stellar-system location.");
+  if(course.kind==="physical"&&Number.isFinite(course.lightYears))toast("ARRIVAL · "+course.label+" · Gaia distance estimate "+course.lightYears.toFixed(2)+" light-years.");
+  else if(course.kind==="solar"&&Number.isFinite(course.lightYears))toast("ARRIVAL · "+course.label+" · current ephemeris distance "+(course.lightYears*63241.077).toFixed(3)+" AU.");
+  else toast("ARRIVAL AT SURVEY VECTOR · "+course.label+" · physical distance unknown; this is a catalogue sky direction, not a confirmed stellar-system location.");
   document.querySelector("#objectName").textContent=course.label;
  }
  requestAnimationFrame(transit);
@@ -500,11 +513,11 @@ let last=0;function animate(now){requestAnimationFrame(animate);const dt=Math.mi
   const roll=(flightKeys.has("KeyQ")?1:0)-(flightKeys.has("KeyE")?1:0);
   let forward=(flightKeys.has("KeyW")?1:0)-(flightKeys.has("KeyS")?1:0);if(warpHeld&&forward===0)forward=1;
   const rate=1.15*dt;enterprise.rotateY(yaw*rate);enterprise.rotateX(pitch*rate);enterprise.rotateZ(roll*rate);
-  const speed=warpHeld?120:5.5;shipSpeed=forward*speed;const dir=shipForward.clone().applyQuaternion(enterprise.quaternion).normalize();enterprise.position.addScaledVector(dir,shipSpeed*dt);
+  const speed=warpHeld?(navigationFrame==="solar"?2200:2.8):(navigationFrame==="solar"?.8:.12);shipSpeed=forward*speed;const dir=shipForward.clone().applyQuaternion(enterprise.quaternion).normalize(),previous=enterprise.position.clone(),proposed=previous.clone().addScaledVector(dir,shipSpeed*dt),obstruction=flightCollision(previous,proposed);if(obstruction){enterprise.position.copy(obstruction.safePosition);shipSpeed=0;if(now-lastCollisionToast>900){lastCollisionToast=now;toast("FLIGHT HALTED · "+obstruction.name.toUpperCase()+" IS A SOLID OBJECT.");}}else enterprise.position.copy(proposed);
   warpLineGroup.visible=warpHeld;warpLineGroup.scale.z=warpHeld?1.0:0.001;updateFlightCamera(dt);document.querySelector("#flightSpeed").textContent=(warpHeld?"WARP · ":"CRUISE · ")+Math.abs(shipSpeed).toFixed(1)+" SCENE UNITS/S";
   }
  }else controls.update();
- gaiaSkyGroup.position.copy(camera.position);renderer.render(scene,camera)}requestAnimationFrame(animate);
+ updatePlanetPointSources();gaiaSkyGroup.position.copy(camera.position);renderer.render(scene,camera)}requestAnimationFrame(animate);
 addEventListener("resize",()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2))});
 </script>
 </body></html>
