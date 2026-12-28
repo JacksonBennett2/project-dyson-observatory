@@ -540,7 +540,7 @@ let last=0;function animate(now){requestAnimationFrame(animate);const dt=Math.mi
   const speed=warpHeld?(navigationFrame==="solar"?2200:2.8):(navigationFrame==="solar"?1.2:.12);shipSpeed=forward*speed;const dir=shipForward.clone().applyQuaternion(enterprise.quaternion).normalize(),previous=enterprise.position.clone(),proposed=previous.clone().addScaledVector(dir,shipSpeed*dt),obstruction=flightCollision(previous,proposed);if(obstruction){enterprise.position.copy(obstruction.safePosition);shipSpeed=0;if(now-lastCollisionToast>900){lastCollisionToast=now;toast("FLIGHT HALTED · "+obstruction.name.toUpperCase()+" IS A SOLID OBJECT.");}}else enterprise.position.copy(proposed);
   warpLineGroup.visible=warpHeld;warpLineGroup.scale.z=warpHeld?1.0:0.001;updateFlightCamera(dt);document.querySelector("#flightSpeed").textContent=(warpHeld?"WARP · ":"CRUISE · ")+Math.abs(shipSpeed).toFixed(1)+" SCENE UNITS/S";
   }
- }else controls.update();
+ }else if(controls.enabled)controls.update();else camera.lookAt(controls.target);
  updatePlanetPointSources();gaiaSkyGroup.position.copy(camera.position);milkyWayGroup.position.copy(camera.position);renderer.render(scene,camera)}requestAnimationFrame(animate);
 addEventListener("resize",()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2))});
 </script>
