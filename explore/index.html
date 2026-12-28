@@ -432,7 +432,7 @@ courseButton.addEventListener("click",flySelectedCourse);
 function scanAimTarget(){
  const direction=new THREE.Vector3();camera.getWorldDirection(direction);
  const origin=camera.getWorldPosition(new THREE.Vector3());
- const scanner=new THREE.Raycaster(origin,direction,0,1800);scanner.params.Points.threshold=1.5;
+ const scanner=new THREE.Raycaster(origin,direction,0,200000);scanner.params.Points.threshold=1.5;
  const roots=navigationFrame==="solar"?[earth,sunVisual,...Object.values(planetObjects)]:[...targetGroup.children,...stellarGroup.children,...resolvedGroup.children];
  const hits=scanner.intersectObjects(roots,true);
  for(const hit of hits){let obj=hit.object;while(obj.parent&&!obj.userData.row&&!obj.userData.stellar&&!obj.userData.resolved&&!obj.userData.name)obj=obj.parent;if(obj.userData.row||obj.userData.stellar||obj.userData.resolved||obj.userData.name)return {obj,hit};}
@@ -450,7 +450,7 @@ function finishScan(target){
 }
 function startScan(){
  if(scanActive)return;scanActive=true;const target=scanAimTarget();scanStarted=performance.now();scanReticle.classList.add("scanning");scanButton.classList.add("scanning");scanButton.textContent="◉ Scanning…";scanLabel.textContent="ANALYSING SPECTRUM";scanStatus.textContent=target?"LOCK ACQUIRED · ANALYSING OBJECT":"SWEEPING FIELD · SEARCHING CATALOGUES";scanStatus.classList.add("visible");
- const duration=2100;function tick(now){const elapsed=now-scanStarted,progress=Math.min(1,elapsed/duration);scanLabel.textContent=progress<.35?"ACQUIRING SIGNAL":progress<.78?"READING CATALOGUE":"VERIFYING DATA";if(progress<1){scanFrame=requestAnimationFrame(tick);return;}scanActive=false;scanReticle.classList.remove("scanning");scanButton.classList.remove("scanning");scanButton.textContent="◎ Scan";scanLabel.textContent="AIM AT OBJECT";scanStatus.classList.remove("visible");scanBeam.visible=false;finishScan(target);}scanFrame=requestAnimationFrame(tick);
+ const duration=2100;scanBeam.visible=!!target;scanBeam.frustumCulled=false;function tick(now){const elapsed=now-scanStarted,progress=Math.min(1,elapsed/duration);if(target){const beamStart=camera.getWorldPosition(new THREE.Vector3());scanBeamGeometry.setFromPoints([beamStart,target.hit.point]);scanBeamGeometry.computeBoundingSphere();}scanLabel.textContent=progress<.35?"ACQUIRING SIGNAL":progress<.78?"READING CATALOGUE":"VERIFYING DATA";if(progress<1){scanFrame=requestAnimationFrame(tick);return;}scanActive=false;scanReticle.classList.remove("scanning");scanButton.classList.remove("scanning");scanButton.textContent="◎ Scan";scanLabel.textContent="AIM AT OBJECT";scanStatus.classList.remove("visible");scanBeam.visible=false;finishScan(target);}scanFrame=requestAnimationFrame(tick);
 }
 scanButton.addEventListener("click",startScan);
 
