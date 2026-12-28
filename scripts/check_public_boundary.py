@@ -45,6 +45,7 @@ PUBLIC_PATHS = {
     "tests/test_build_ingestion_manifest.py",
     "tests/test_ingestion_manifest_contract.py",
     "tests/test_stage_gaia_preview.py",
+    "tests/observatory-browser.mjs",
 }
 ERRORS = []
 
