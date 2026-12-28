@@ -51,7 +51,7 @@ try {
 
   // Load the public catalogue and test target comparison plus investigation workflow.
   await page.locator("#researchCatalogBtn").click();
-  await page.waitForFunction(() => document.querySelector("#researchCatalogCount")?.textContent.includes("48"), { timeout: 30000 });
+  await page.waitForFunction(() => document.querySelector("#researchCatalogCount")?.textContent.includes("48"), null, { timeout: 30000 });
   const usablePicks = page.locator(".research-target-row .compare-pick:not(:disabled)");
   assert(await usablePicks.count() >= 2, "at least two public targets should have usable measured flux");
   await usablePicks.nth(0).click();
@@ -60,6 +60,7 @@ try {
   await page.locator("#comparisonLab").waitFor({ state: "visible" });
   assert.equal(await page.locator(".comparison-table tbody tr").count(), 2, "comparison lab should show two selected targets");
   await page.locator("#comparisonClose").click();
+  await page.locator("#researchCatalogBtn").click();
 
   await page.locator(".research-target-row > button:not(.compare-pick)").first().click();
   await page.waitForFunction(() => document.querySelector("#objectType")?.textContent.includes("AllWISE"));
