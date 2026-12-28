@@ -99,7 +99,7 @@ const galacticNorthRa=192.85948*Math.PI/180,galacticNorthDec=27.12825*Math.PI/18
 const galacticNorth=new THREE.Vector3(Math.cos(galacticNorthDec)*Math.cos(galacticNorthRa),Math.sin(galacticNorthDec),-Math.cos(galacticNorthDec)*Math.sin(galacticNorthRa)).set(galacticNorth.x,galacticNorth.z,-galacticNorth.y).normalize();
 const milkyWayMaterial=new THREE.ShaderMaterial({
   side:THREE.BackSide,transparent:true,depthWrite:false,depthTest:false,toneMapped:false,
-  vertexShader:`varying vec3 vSkyDirection;void main(){vSkyDirection=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`,
+  vertexShader:`varying vec3 vSkyDirection;void main(){vSkyDirection=normalize(mat3(modelMatrix)*position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`,
   fragmentShader:`varying vec3 vSkyDirection;
     float hash21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
     float noise21(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(hash21(i),hash21(i+vec2(1.0,0.0)),f.x),mix(hash21(i+vec2(0.0,1.0)),hash21(i+vec2(1.0,1.0)),f.x),f.y);}
@@ -268,7 +268,7 @@ function moveTo(key){
  clearExtraDossier();
  let pos,cam,type,range,desc;
  if(key==="earth"){setNavigationFrame("solar");pos=new THREE.Vector3(0,0,0);cam=new THREE.Vector3(0,.25,.8);type="Terrestrial planet";range="Home position";desc="Our home world. A living planet seen from the quiet of space.";controls.minDistance=earth.scale.x*1.12;setCourse(earth,"Earth","solar",0);}
- else if(key==="deep"){setNavigationFrame("stellar");pos=new THREE.Vector3(0,0,0);cam=new THREE.Vector3(0,0,34);type="Interstellar view";range="Sky-direction layer";desc=destinations.deep.desc;selectedCourse=null;courseButton.hidden=true;controls.minDistance=.24;}
+ else if(key==="deep"){pos=new THREE.Vector3(0,0,0);cam=new THREE.Vector3(0,0,34);type="Interstellar view";range="Sky-direction layer";desc=destinations.deep.desc;selectedCourse=null;courseButton.hidden=true;controls.minDistance=.24;}
  else{
   setNavigationFrame("solar");
   const meta=bodyMeta[key],mesh=meta&&planetObjects[meta.body],p=meta&&planetPositions[meta.body];
@@ -277,11 +277,11 @@ function moveTo(key){
   cam=pos.clone().add(p.direction.clone().multiplyScalar(offset)).add(new THREE.Vector3(0,mesh.scale.x*.55,0));
   type=meta.type;range=formatDistance(p.distanceAU,meta.body);desc=meta.desc;controls.minDistance=mesh.scale.x*1.12;setCourse(mesh,meta.body,"solar",p.distanceAU/63241.077);
  }
- const destinationPC=key==="earth"?new THREE.Vector3(0,0,0):(key==="deep"?null:destinationPCFromAU(planetPositions[bodyMeta[key].body].direction,planetPositions[bodyMeta[key].body].distanceAU));if(fastTravelCamera(cam,pos,destinationPC,key[0].toUpperCase()+key.slice(1))){active=key;document.querySelectorAll("[data-dest]").forEach(b=>b.classList.toggle("active",b.dataset.dest===key));document.querySelector("#objectName").textContent=key==="deep"?"Deep space":key[0].toUpperCase()+key.slice(1);document.querySelector("#objectDesc").textContent=desc;document.querySelector("#objectProvenance").textContent="Planetary positions: Astronomy Engine geocentric ephemeris · UTC updated.";document.querySelector("#objectType").textContent=type;document.querySelector("#objectRange").textContent=range;return;}if(destinationPC){travelOriginPC.copy(destinationPC);travelOriginKnown=true;travelOriginLabel=key[0].toUpperCase()+key.slice(1);}active=key;document.querySelectorAll("[data-dest]").forEach(b=>b.classList.toggle("active",b.dataset.dest===key));
+ const destinationPC=key==="earth"?new THREE.Vector3(0,0,0):(key==="deep"?null:destinationPCFromAU(planetPositions[bodyMeta[key].body].direction,planetPositions[bodyMeta[key].body].distanceAU));if(fastTravelCamera(cam,pos,destinationPC,key[0].toUpperCase()+key.slice(1))){active=key;document.querySelectorAll("[data-dest]").forEach(b=>b.classList.toggle("active",b.dataset.dest===key));document.querySelector("#objectName").textContent=key==="deep"?"Deep space":key[0].toUpperCase()+key.slice(1);document.querySelector("#objectDesc").textContent=desc;document.querySelector("#objectProvenance").textContent="Planetary positions: Astronomy Engine geocentric ephemeris · UTC updated.";document.querySelector("#objectType").textContent=type;document.querySelector("#objectRange").textContent=range;if(key==="deep")setNavigationFrame("stellar");return;}if(destinationPC){travelOriginPC.copy(destinationPC);travelOriginKnown=true;travelOriginLabel=key[0].toUpperCase()+key.slice(1);}active=key;document.querySelectorAll("[data-dest]").forEach(b=>b.classList.toggle("active",b.dataset.dest===key));
  document.querySelector("#objectName").textContent=key==="deep"?"Deep space":key[0].toUpperCase()+key.slice(1);
  document.querySelector("#objectDesc").textContent=desc;document.querySelector("#objectProvenance").textContent=key==="deep"?"Sky directions and measured distances are kept distinct.":"Planetary positions: Astronomy Engine geocentric ephemeris · UTC updated.";document.querySelector("#objectType").textContent=type;document.querySelector("#objectRange").textContent=range;
  const end=cam,start=camera.position.clone(),look=pos,lookStart=controls.target.clone(),t0=performance.now(),duration=1450;controls.enabled=false;
- function step(now){const t=Math.min(1,(now-t0)/duration),e=1-Math.pow(1-t,3);camera.position.lerpVectors(start,end,e);controls.target.lerpVectors(lookStart,look,e);if(t<1)requestAnimationFrame(step);else controls.enabled=true}requestAnimationFrame(step);
+ function step(now){const t=Math.min(1,(now-t0)/duration),e=1-Math.pow(1-t,3);camera.position.lerpVectors(start,end,e);controls.target.lerpVectors(lookStart,look,e);if(t<1)requestAnimationFrame(step);else{controls.enabled=true;if(key==="deep"){setNavigationFrame("stellar");toast("INTERSTELLAR TRANSIT COMPLETE · Nearby Gaia stars are now shown at measured parallax distances.");}}}requestAnimationFrame(step);
 }
 const missionStops=[
 {dest:"earth",title:"Earth · our point of departure",text:"Earth is the reference point for this journey. The planetary positions in this scene are recalculated from a live ephemeris; the scene spacing is compressed so you can explore comfortably.",source:"Position source: Astronomy Engine geocentric ephemeris · updated in UTC."},
