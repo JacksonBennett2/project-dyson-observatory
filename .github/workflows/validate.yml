@@ -122,6 +122,7 @@ jobs:
             if curl --silent --fail http://127.0.0.1:8000/explore/ >/dev/null; then break; fi
             sleep 1
           done
+          PLAYWRIGHT_MODULE=/tmp/observatory-playwright/node_modules/playwright/index.mjs node tests/observatory-homepage-smoke.mjs
           PLAYWRIGHT_MODULE=/tmp/observatory-playwright/node_modules/playwright/index.mjs node tests/observatory-browser.mjs
       - name: Upload flight-deck screenshots and review export
         if: always()
