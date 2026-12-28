@@ -446,7 +446,7 @@ scanBeam.visible=false;scene.add(scanBeam);
 function setCourse(obj,label,kind,lightYears=null){
  const safeRadius=kind==="solar"?(obj===sunVisual?sunVisual.geometry.parameters.radius:obj.scale.x):(kind==="physical"?(obj.userData.collisionRadius||.08):0);
  selectedCourse={object:obj,position:obj.position.clone(),label,kind,lightYears,safeRadius};
- courseButton.hidden=false;courseButton.textContent=kind==="physical"?"Set course · "+label:"Set survey course · "+label;
+ courseButton.hidden=false;courseButton.textContent=kind==="direction-only"?"Set survey course · "+label:"Set course · "+label;
 }
 function flySelectedCourse(){
  if(!selectedCourse||courseAutopilot)return;
