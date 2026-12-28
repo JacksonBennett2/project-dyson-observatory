@@ -66,9 +66,9 @@ import * as THREE from "three";
 import {OrbitControls} from "three/addons/controls/OrbitControls.js";
 const host=document.querySelector("#space");
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x020711);
-const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.01,3000);camera.position.set(0,1.3,5.5);
+const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.01,300000);camera.position.set(0,.25,.8);
 const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:"high-performance"});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;host.appendChild(renderer.domElement);
-const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.055;controls.minDistance=1.35;controls.maxDistance=320;controls.enablePan=false;controls.rotateSpeed=.48;controls.zoomSpeed=.75;
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.055;controls.minDistance=.24;controls.maxDistance=200000;controls.enablePan=false;controls.rotateSpeed=.48;controls.zoomSpeed=.75;
 scene.add(new THREE.AmbientLight(0x7894b5,.22));scene.add(new THREE.HemisphereLight(0x9fc9ff,0x080b16,.24));const sun=new THREE.DirectionalLight(0xfff0d8,4.0);sun.position.set(-7,4,8);scene.add(sun);
 const loader=new THREE.TextureLoader();loader.setCrossOrigin("anonymous");
 function tex(url){const t=loader.load(url,undefined,undefined,()=>toast("Some surface imagery could not load; procedural rendering remains available."));t.colorSpace=THREE.SRGBColorSpace;return t}
@@ -106,12 +106,12 @@ async function loadGaiaSky(){try{
  }
  const geometry=new THREE.BufferGeometry();geometry.setAttribute("position",new THREE.Float32BufferAttribute(positions,3));geometry.setAttribute("color",new THREE.Float32BufferAttribute(colors,3));
  const points=new THREE.Points(geometry,new THREE.PointsMaterial({size:1.65,sizeAttenuation:false,vertexColors:true,transparent:true,opacity:.95,depthWrite:false}));gaiaSkyGroup.add(points);gaiaSkyStatus.loaded=positions.length/3;
- document.querySelector("#objectProvenance").textContent="Background star positions: Gaia DR3 all-sky bright-star sample · up to 4,000 sources, projected by ICRS sky direction only. These background points do not encode distance.";
+ document.querySelector("#objectProvenance").textContent="Background star positions: Gaia DR3 all-sky bright-star sample · up to 4,000 sources, projected as a camera-following direction-only sky. These points do not encode distance.";
  document.querySelector("#starsBtn").textContent="Local stars · "+stellarTargets.length;
  toast("Real Gaia DR3 background loaded: "+gaiaSkyStatus.loaded.toLocaleString()+" stars.");
  }catch(error){gaiaSkyStatus.failed=true;console.error("Gaia DR3 all-sky background failed",error);toast("Gaia DR3 background stars are unavailable in this browser session; no synthetic stars are substituted.");}}
 
-sunGlow=new THREE.PointLight(0xffd9a0,3.2,100);scene.add(sunGlow);syncSunLighting();
+sunVisual=new THREE.Mesh(new THREE.SphereGeometry(earthVisualRadius*109.1,64,48),new THREE.MeshBasicMaterial({color:0xffd68a}));scene.add(sunVisual);syncSunLighting();
 
 // Optional starship piloting mode. The ship is a stylized original science-vessel silhouette.
 const enterprise=new THREE.Group();enterprise.visible=false;scene.add(enterprise);
@@ -183,14 +183,14 @@ for(const [name,deg] of Object.entries(axialTiltDeg)){const body=name==="Earth"?
 const planetPositions={};
 let ephemerisUpdatedAt=null;
 function sceneVector(v){return new THREE.Vector3(v.x,v.z,-v.y);}
-function compressedDistance(au){return 2.45+Math.log1p(au)*4.0;}
+function compressedDistance(au){return au*AU_TO_SCENE;}
 function formatDistance(au,body){if(body==="Moon")return Math.round(au*AU_KM).toLocaleString()+" km";return au<1?(au*AU_KM).toLocaleString(undefined,{maximumFractionDigits:0})+" km":au.toFixed(3)+" AU";}
 function updateEphemeris(){try{
  const now=new Date(),A=window.Astronomy;if(!A||!A.GeoVector)throw Error("Astronomy Engine did not load");
  for(const [name,mesh] of Object.entries(planetObjects)){
   const vector=A.GeoVector(A.Body[name],now,true),raw=sceneVector(vector),au=Math.hypot(vector.x,vector.y,vector.z);
   if(!Number.isFinite(au)||au<=0)continue;
-  const direction=raw.normalize(),position=direction.clone().multiplyScalar(compressedDistance(au));
+  const direction=raw.normalize(),position=direction.clone().multiplyScalar(au*AU_TO_SCENE);
   mesh.position.copy(position);planetPositions[name]={position,direction,distanceAU:au};
  }
  ephemerisUpdatedAt=now;
@@ -206,17 +206,27 @@ function destinationPCFromAU(direction,au){return direction.clone().multiplyScal
 function fastTravelCamera(cam,pos,destinationPC,label){const readout=document.querySelector("#fastTravelReadout"),dist=document.querySelector("#fastTravelDistance"),meaning=document.querySelector("#fastTravelMeaning"),foot=document.querySelector("#fastTravelFoot");if(!fastTravelEnabled)return false;if(travelOriginKnown&&destinationPC){const ly=travelOriginPC.distanceTo(destinationPC)*3.261563777;dist.textContent=ly<0.001?(ly*1000).toFixed(3)+" milli-light-years":ly.toFixed(4)+" light-years";meaning.textContent="Light from this destination takes about "+lightTimeText(ly)+" to cross that distance. Fast Travel moves only the camera; it is not a spacecraft journey.";foot.textContent="From "+travelOriginLabel+" to "+label+" · distance from available catalogue/ephemeris positions; light-travel time = distance ÷ speed of light.";}else{dist.textContent="Physical distance unavailable";meaning.textContent="At least one endpoint has no reliable 3D distance. The camera can jump to its plotted sky position, but no light-year figure is inferred.";foot.textContent="A sky direction alone does not establish depth or distance.";}camera.position.copy(cam);controls.target.copy(pos);controls.enabled=true;readout.classList.add("visible");if(destinationPC){travelOriginPC.copy(destinationPC);travelOriginKnown=true;travelOriginLabel=label;}else{travelOriginKnown=false;travelOriginLabel=label;}return true;}
 document.querySelector("#fastTravelBtn").addEventListener("click",()=>{fastTravelEnabled=!fastTravelEnabled;const b=document.querySelector("#fastTravelBtn");b.classList.toggle("active",fastTravelEnabled);b.setAttribute("aria-pressed",String(fastTravelEnabled));b.textContent=fastTravelEnabled?"Fast travel · ON":"Fast travel · OFF";toast(fastTravelEnabled?"Fast Travel enabled · next camera arrival is immediate; distance is reported only when known.":"Cinematic travel enabled.");});
 let active="earth",targetMode=true,targets=[],targetGroup=new THREE.Group();scene.add(targetGroup);
+let navigationFrame="solar";
+function setNavigationFrame(frame){
+ navigationFrame=frame;const solar=frame==="solar";
+ earth.visible=solar;if(sunVisual)sunVisual.visible=solar;
+ Object.values(planetObjects).forEach(body=>body.visible=solar);
+ stellarGroup.visible=!solar&&stellarMode;targetGroup.visible=!solar&&targetMode;resolvedGroup.visible=!solar;
+ gaiaSkyGroup.visible=true;
+ document.querySelector(".kicker").textContent=solar?"FLIGHT DECK / SOLAR SYSTEM · TRUE AU DISTANCES":"FLIGHT DECK / INTERSTELLAR SURVEY · PARSEC DISTANCES";
+ document.querySelector(".star-catalog-foot").textContent=solar?"Planet positions use live geocentric ephemerides at 1 AU = 4,225 scene units. Planet diameters use one common physical scale. Stars are shown as a direction-only sky background.":"Nearby Gaia stars use parallax-derived 3D positions at 6 scene units per parsec. Project Dyson AllWISE markers remain direction-only; their distances are not known.";
+}
 let resolvedObjects=[],resolvedGroup=new THREE.Group();scene.add(resolvedGroup);
 let stellarMode=true,stellarTargets=[],stellarGroup=new THREE.Group();scene.add(stellarGroup);
 function moveTo(key){
  clearExtraDossier();
  let pos,cam,type,range,desc;
- if(key==="earth"){pos=new THREE.Vector3(0,0,0);cam=new THREE.Vector3(0,1.2,4.1);type="Terrestrial planet";range="Home position";desc="Our home world. A living planet seen from the quiet of space.";}
- else if(key==="deep"){pos=new THREE.Vector3(0,0,0);cam=new THREE.Vector3(0,0,34);type="Interstellar view";range="Sky-direction layer";desc=destinations.deep.desc;}
+ if(key==="earth"){pos=new THREE.Vector3(0,0,0);cam=new THREE.Vector3(0,.25,.8);type="Terrestrial planet";range="Home position";desc="Our home world. A living planet seen from the quiet of space.";}
+ else if(key==="deep"){setNavigationFrame("stellar");pos=new THREE.Vector3(0,0,0);cam=new THREE.Vector3(0,0,34);type="Interstellar view";range="Sky-direction layer";desc=destinations.deep.desc;}
  else{
   const meta=bodyMeta[key],mesh=meta&&planetObjects[meta.body],p=meta&&planetPositions[meta.body];
   if(!meta||!mesh||!p){toast("That destination is not available yet.");return;}
-  pos=mesh.position.clone();const offset=Math.max(meta.radius*3.6,.9);
+  pos=mesh.position.clone();const offset=Math.max(mesh.scale.x*3.6,.35);
   cam=pos.clone().add(p.direction.clone().multiplyScalar(offset)).add(new THREE.Vector3(0,meta.radius*.55,0));
   type=meta.type;range=formatDistance(p.distanceAU,meta.body);desc=meta.desc;
  }
@@ -272,7 +282,7 @@ async function loadNearbyStars(){try{
  }catch(error){console.error("Gaia DR3 waypoint load failed",error);document.querySelector("#starsBtn").textContent="Nearby stars · unavailable";toast("Gaia DR3 could not be reached from this browser. Research markers and planets remain available.");}}
 loadNearbyStars();
 loadGaiaSky();
-document.querySelector("#starsBtn").addEventListener("click",()=>{stellarMode=!stellarMode;stellarGroup.visible=stellarMode;document.querySelector("#starsBtn").classList.toggle("active",stellarMode);toast(stellarMode?"Gaia DR3 3D stellar neighborhood visible.":"Gaia DR3 stellar neighborhood hidden.");});
+document.querySelector("#starsBtn").addEventListener("click",()=>{stellarMode=!stellarMode;stellarGroup.visible=stellarMode&&navigationFrame==="stellar";document.querySelector("#starsBtn").classList.toggle("active",stellarMode);toast(stellarMode?"Gaia DR3 3D stellar neighborhood visible.":"Gaia DR3 stellar neighborhood hidden.");});
 async function resolveNamedObject(query){
  const clean=query.trim();if(!clean)return;
  const button=document.querySelector("#nameSearch button");button.disabled=true;button.textContent="Searching…";
@@ -309,7 +319,7 @@ document.querySelector("#nameSearch").addEventListener("submit",event=>{event.pr
 
 async function loadTargets(){try{const r=await fetch("../data/dashboard.json",{cache:"no-store"});if(!r.ok)throw Error("catalogue unavailable");const data=await r.json();(data.sources||[]).forEach(markerFor);toast("Research layer loaded: "+targets.length+" sky-position markers. Distances are not assumed.");}catch(e){toast("Research catalogue could not be loaded. Solar System navigation is still available.");}}
 loadTargets();
-document.querySelector("#targetsBtn").addEventListener("click",()=>{targetMode=!targetMode;targetGroup.visible=targetMode;document.querySelector("#targetsBtn").classList.toggle("active",targetMode);toast(targetMode?"Project Dyson sky-position layer visible.":"Research markers hidden.");});
+document.querySelector("#targetsBtn").addEventListener("click",()=>{targetMode=!targetMode;targetGroup.visible=targetMode&&navigationFrame==="stellar";document.querySelector("#targetsBtn").classList.toggle("active",targetMode);toast(targetMode?"Project Dyson sky-position layer visible.":"Research markers hidden.");});
 let selectedUncertainty=null;
 function clearSelectedUncertainty(){if(!selectedUncertainty)return;scene.remove(selectedUncertainty);selectedUncertainty.traverse(node=>{if(node.geometry)node.geometry.dispose();if(node.material)node.material.dispose();});selectedUncertainty=null;}
 function drawSelectedUncertainty(star,obj){clearSelectedUncertainty();if(!obj||!Number.isFinite(star.pcError)||!Number.isFinite(star.sceneUnitsPerParsec))return;const direction=obj.position.clone().normalize(),low=Math.max(0,star.pc-star.pcError)*star.sceneUnitsPerParsec,high=(star.pc+star.pcError)*star.sceneUnitsPerParsec,geometry=new THREE.BufferGeometry().setFromPoints([direction.clone().multiplyScalar(low),direction.clone().multiplyScalar(high)]),line=new THREE.Line(geometry,new THREE.LineBasicMaterial({color:0xffd18a,transparent:true,opacity:.95})),group=new THREE.Group();group.add(line);[low,high].forEach(distance=>{const cap=new THREE.Mesh(new THREE.SphereGeometry(.11,8,6),new THREE.MeshBasicMaterial({color:0xffd18a}));cap.position.copy(direction.clone().multiplyScalar(distance));group.add(cap);});scene.add(group);selectedUncertainty=group;}
@@ -373,7 +383,7 @@ async function loadStellarSystem(star){
   console.warn("NASA Exoplanet Archive lookup unavailable",error);
  }
 }
-function showStellarDossier(star,obj){clearExtraDossier();document.querySelector("#objectName").textContent=star.name;document.querySelector("#objectDesc").textContent="Gaia DR3 nearby-star waypoint. Its 3D position is placed using inverse-parallax distance on a linear 6 scene-units-per-parsec map; uncertainty is propagated from catalogue parallax error. Direction propagated from Gaia reference epoch "+star.ref_epoch+" to "+star.epochNow.toFixed(2)+" using catalogue proper motion. Nearby-star positions use a linear 6 scene-units-per-parsec scale; the Solar System is separately compressed for navigation. This is not a Project Dyson candidate association.";document.querySelector("#objectProvenance").textContent="Source: Gaia DR3 "+star.source_id+" · parallax "+star.parallax.toFixed(2)+" ± "+star.parallax_error.toFixed(2)+" mas · RUWE "+star.ruwe.toFixed(2)+" · G "+(Number.isFinite(star.mag)?star.mag.toFixed(2):"n/a")+".";document.querySelector("#objectType").textContent="Gaia DR3 · parallax S/N "+star.snr.toFixed(1);document.querySelector("#objectRange").textContent=star.ly.toFixed(2)+" light-years ± "+(star.pcError*3.26156).toFixed(2)+" ly";document.querySelector("#stellarCoords").textContent=star.ra.toFixed(6)+"°, "+star.dec.toFixed(6)+"°";document.querySelector("#stellarMotion").textContent="RA* "+(Number.isFinite(star.pmra)?star.pmra.toFixed(2):"n/a")+" · Dec "+(Number.isFinite(star.pmdec)?star.pmdec.toFixed(2):"n/a");document.querySelector("#stellarEpoch").textContent=star.ref_epoch+" → "+star.epochNow.toFixed(2)+" (position propagation)";document.querySelector("#stellarColor").textContent=Number.isFinite(star.bp_rp)?star.bp_rp.toFixed(3):"Not available";document.querySelector("#stellarUncertainty").textContent="±"+(star.pcError*3.26156).toFixed(2)+" ly along radial direction; angular/covariance uncertainty not shown";drawSelectedUncertainty(star,obj);document.querySelector("#stellarDetails").hidden=false;showCoordinates(star.ra,star.dec,"ICRS @ Gaia ref_epoch "+star.ref_epoch);if(obj)flyToStellarWaypoint(star,obj);loadStellarSystem(star);toast("Gaia DR3 dossier · "+star.ly.toFixed(2)+" light-years · measured-distance 3D position.");}
+function showStellarDossier(star,obj){setNavigationFrame("stellar");clearExtraDossier();document.querySelector("#objectName").textContent=star.name;document.querySelector("#objectDesc").textContent="Gaia DR3 nearby-star waypoint. Its 3D position is placed using inverse-parallax distance on a linear 6 scene-units-per-parsec map; uncertainty is propagated from catalogue parallax error. Direction propagated from Gaia reference epoch "+star.ref_epoch+" to "+star.epochNow.toFixed(2)+" using catalogue proper motion. Nearby-star positions use a linear 6 scene-units-per-parsec scale; the Solar System is separately compressed for navigation. This is not a Project Dyson candidate association.";document.querySelector("#objectProvenance").textContent="Source: Gaia DR3 "+star.source_id+" · parallax "+star.parallax.toFixed(2)+" ± "+star.parallax_error.toFixed(2)+" mas · RUWE "+star.ruwe.toFixed(2)+" · G "+(Number.isFinite(star.mag)?star.mag.toFixed(2):"n/a")+".";document.querySelector("#objectType").textContent="Gaia DR3 · parallax S/N "+star.snr.toFixed(1);document.querySelector("#objectRange").textContent=star.ly.toFixed(2)+" light-years ± "+(star.pcError*3.26156).toFixed(2)+" ly";document.querySelector("#stellarCoords").textContent=star.ra.toFixed(6)+"°, "+star.dec.toFixed(6)+"°";document.querySelector("#stellarMotion").textContent="RA* "+(Number.isFinite(star.pmra)?star.pmra.toFixed(2):"n/a")+" · Dec "+(Number.isFinite(star.pmdec)?star.pmdec.toFixed(2):"n/a");document.querySelector("#stellarEpoch").textContent=star.ref_epoch+" → "+star.epochNow.toFixed(2)+" (position propagation)";document.querySelector("#stellarColor").textContent=Number.isFinite(star.bp_rp)?star.bp_rp.toFixed(3):"Not available";document.querySelector("#stellarUncertainty").textContent="±"+(star.pcError*3.26156).toFixed(2)+" ly along radial direction; angular/covariance uncertainty not shown";drawSelectedUncertainty(star,obj);document.querySelector("#stellarDetails").hidden=false;showCoordinates(star.ra,star.dec,"ICRS @ Gaia ref_epoch "+star.ref_epoch);if(obj)flyToStellarWaypoint(star,obj);loadStellarSystem(star);toast("Gaia DR3 dossier · "+star.ly.toFixed(2)+" light-years · measured-distance 3D position.");}
 function searchLoadedGaiaStar(query){const q=query.trim().toLowerCase(),digits=q.replace(/^gaia(?:\s+dr3)?\s*/,"");const match=stellarTargets.find(g=>{const star=g.userData.stellar;return q===String(star.source_id).toLowerCase()||q===String(star.name).toLowerCase()||digits===String(star.source_id).toLowerCase();});if(!match)return false;showStellarDossier(match.userData.stellar,match);return true;}
 function renderStarCatalog(filter=""){const list=document.querySelector("#starCatalogList"),count=document.querySelector("#starCatalogCount"),q=filter.trim().toLowerCase();list.replaceChildren();const rows=stellarTargets.map(g=>({group:g,star:g.userData.stellar})).sort((a,b)=>a.star.pc-b.star.pc).filter(({star})=>!q||star.name.toLowerCase().includes(q)||String(star.source_id).includes(q));count.textContent=stellarTargets.length+" Gaia DR3 waypoints · "+rows.length+" shown · sorted by distance";if(!rows.length){const empty=document.createElement("p");empty.textContent=stellarTargets.length?"No loaded stars match that filter.":"Gaia DR3 has not returned any stars in this browser session.";empty.style.cssText="padding:8px;color:#9bb4c5;font-size:9px";list.append(empty);return;}rows.forEach(({group,star})=>{const button=document.createElement("button");button.type="button";button.setAttribute("role","listitem");button.setAttribute("aria-label","Travel to "+star.name+", "+star.ly.toFixed(2)+" light-years away");const name=document.createElement("span"),distance=document.createElement("span");name.textContent=star.name;distance.textContent=star.ly.toFixed(2)+" ly";button.append(name,distance);button.addEventListener("click",()=>{stellarGroup.visible=true;stellarMode=true;document.querySelector("#starsBtn").classList.add("active");showStellarDossier(star,group);});list.append(button);});}
 const starCatalog=document.querySelector("#starCatalog"),starCatalogBtn=document.querySelector("#starCatalogBtn");
@@ -452,7 +462,7 @@ let last=0;function animate(now){requestAnimationFrame(animate);const dt=Math.mi
   const speed=warpHeld?120:5.5;shipSpeed=forward*speed;const dir=shipForward.clone().applyQuaternion(enterprise.quaternion).normalize();enterprise.position.addScaledVector(dir,shipSpeed*dt);
   warpLineGroup.visible=warpHeld;warpLineGroup.scale.z=warpHeld?1.0:0.001;updateFlightCamera(dt);document.querySelector("#flightSpeed").textContent=(warpHeld?"WARP · ":"CRUISE · ")+Math.abs(shipSpeed).toFixed(1)+" SCENE UNITS/S";
  }else controls.update();
- renderer.render(scene,camera)}requestAnimationFrame(animate);
+ gaiaSkyGroup.position.copy(camera.position);renderer.render(scene,camera)}requestAnimationFrame(animate);
 addEventListener("resize",()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2))});
 </script>
 </body></html>
