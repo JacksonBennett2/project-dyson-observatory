@@ -453,7 +453,7 @@ function flySelectedCourse(){
  const course={...selectedCourse,position:selectedCourse.position.clone()};
  if(!enterpriseMode)setEnterpriseMode(true);
  const start=enterprise.position.clone(),approach=course.position.clone().sub(start).normalize();
- const end=course.safeRadius>0?course.position.clone().addScaledVector(approach,course.safeRadius+.06):course.position.clone();
+ const end=course.safeRadius>0?course.position.clone().addScaledVector(approach,-(course.safeRadius+.06)):course.position.clone();
  const delta=end.clone().sub(start),distance=delta.length();
  if(distance<.01){toast("Already at this navigation waypoint.");return;}
  enterprise.quaternion.setFromUnitVectors(shipForward,delta.clone().normalize());
