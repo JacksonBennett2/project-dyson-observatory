@@ -63,6 +63,7 @@ try {
   const headingDelta = Math.abs(((headingAfterDeg - headingBeforeDeg + 540) % 360) - 180);
   assert(headingDelta > 2, "dragging the flight view should steer the ship heading");
   await page.keyboard.down("ArrowUp");
+  await page.waitForFunction(() => document.querySelector("#flightAttitude")?.dataset.keys.includes("ArrowUp"), null, { timeout: 2000 });
   await page.waitForTimeout(700);
   const pitchWhileHeldText = await page.locator("#flightAttitude").textContent();
   const pitchWhileHeld = Number(pitchWhileHeldText.match(/PITCH (-?\d+)/)[1]);
@@ -160,6 +161,7 @@ try {
   assert(mobileHeadingDelta > 2, "touch-dragging the flight view should steer the ship heading");
   const pitchUp = mobile.locator('[data-flight="pitchUp"]');
   await pitchUp.evaluate(el => el.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, cancelable: true, pointerType: "touch", pointerId: 45 })));
+  await mobile.waitForFunction(() => document.querySelector("#flightAttitude")?.dataset.keys.includes("ArrowUpPitch"), null, { timeout: 2000 });
   await mobile.waitForTimeout(700);
   const mobilePitchText = await mobile.locator("#flightAttitude").textContent();
   const mobilePitch = Number(mobilePitchText.match(/PITCH (-?\d+)/)[1]);
