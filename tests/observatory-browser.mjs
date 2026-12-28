@@ -111,6 +111,7 @@ try {
   await mobile.locator(".toolbar").evaluate(el => { el.scrollLeft = el.scrollWidth; });
   await mobile.locator("#enterpriseBtn").click();
   await mobile.locator("#flightPad").waitFor({ state: "visible", timeout: 10000 });
+  assert.equal(await mobile.locator("#toast").evaluate(el => el.classList.contains("show")), false, "mobile flight HUD should not be covered by a duplicate toast");
   const padBox = await mobile.locator("#flightPad").boundingBox();
   assert(padBox && padBox.x >= 0 && padBox.y >= 0 && padBox.x + padBox.width <= 390 && padBox.y + padBox.height <= 844, "touch flight pad should remain inside the mobile viewport");
   assert.equal(await mobile.locator(".hero").isVisible(), false, "mobile flight mode should clear the hero from the flight deck");
