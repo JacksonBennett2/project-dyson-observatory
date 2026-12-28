@@ -1,0 +1,117 @@
+import assert from "node:assert/strict";
+import fs from "node:fs/promises";
+import path from "node:path";
+const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || "playwright");
+await fs.mkdir("artifacts", { recursive: true });
+const browser = await chromium.launch({ headless: true, args: ["--no-sandbox", "--enable-webgl", "--ignore-gpu-blocklist", "--use-gl=angle", "--use-angle=swiftshader"] });
+const failures = [];
+const recordErrors = page => {
+  page.on("pageerror", error => failures.push(error.message));
+};
+try {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 960 }, acceptDownloads: true });
+  recordErrors(page);
+  await page.goto("http://127.0.0.1:8000/explore/", { waitUntil: "domcontentloaded", timeout: 60000 });
+  await page.locator("#space canvas").waitFor({ state: "visible", timeout: 45000 });
+  await page.waitForTimeout(3500);
+  const canvasBox = await page.locator("#space canvas").boundingBox();
+  assert(canvasBox && canvasBox.width > 1000 && canvasBox.height > 700, "desktop WebGL canvas should fill the flight deck");
+  assert.equal((await page.locator("#objectName").textContent()).trim(), "Earth", "explorer should begin at Earth");
+  await page.screenshot({ path: "artifacts/desktop-earth.png", fullPage: false });
+
+  // Check destination frame transitions and ordinary orbit/zoom input.
+  await page.locator('[data-dest="deep"]').click();
+  await page.waitForFunction(() => document.querySelector(".kicker")?.textContent.includes("INTERSTELLAR"));
+  await page.locator('[data-dest="earth"]').click();
+  await page.waitForFunction(() => document.querySelector(".kicker")?.textContent.includes("SOLAR SYSTEM"));
+  const canvas = page.locator("#space canvas");
+  await canvas.hover({ position: { x: 600, y: 420 } });
+  await page.mouse.down();
+  await page.mouse.move(710, 470, { steps: 8 });
+  await page.mouse.up();
+  await page.mouse.wheel(0, -220);
+  await page.waitForTimeout(500);
+  await page.screenshot({ path: "artifacts/desktop-orbit.png", fullPage: false });
+
+  // Test starship mode, forward thrust, warp hold/release, and return to normal navigation.
+  await page.locator("#enterpriseBtn").click();
+  await page.locator("#enterpriseHud").waitFor({ state: "visible" });
+  await page.keyboard.down("w");
+  await page.waitForTimeout(450);
+  const cruise = await page.locator("#flightSpeed").textContent();
+  assert.match(cruise, /CRUISE · [1-9]/, "W should produce forward cruise movement");
+  await page.keyboard.down("Space");
+  await page.waitForFunction(() => document.querySelector("#warpStreaks")?.classList.contains("active"));
+  await page.screenshot({ path: "artifacts/desktop-warp.png", fullPage: false });
+  await page.keyboard.up("Space");
+  await page.waitForFunction(() => !document.querySelector("#warpStreaks")?.classList.contains("active"));
+  await page.keyboard.up("w");
+  await page.locator("#enterpriseBtn").click();
+  await page.locator("#enterpriseHud").waitFor({ state: "hidden" });
+
+  // Load the public catalogue and test target comparison plus investigation workflow.
+  await page.locator("#researchCatalogBtn").click();
+  await page.waitForFunction(() => document.querySelector("#researchCatalogCount")?.textContent.includes("48"), { timeout: 30000 });
+  const usablePicks = page.locator(".research-target-row .compare-pick:not(:disabled)");
+  assert(await usablePicks.count() >= 2, "at least two public targets should have usable measured flux");
+  await usablePicks.nth(0).click();
+  await usablePicks.nth(1).click();
+  await page.locator("#comparisonLabBtn").click();
+  await page.locator("#comparisonLab").waitFor({ state: "visible" });
+  assert.equal(await page.locator(".comparison-table tbody tr").count(), 2, "comparison lab should show two selected targets");
+  await page.locator("#comparisonClose").click();
+
+  await page.locator(".research-target-row > button:not(.compare-pick)").first().click();
+  await page.waitForFunction(() => document.querySelector("#objectType")?.textContent.includes("AllWISE"));
+  await page.locator("#investigationBtn").click();
+  await page.locator("#investigationPanel").waitFor({ state: "visible" });
+  await page.locator("#investigationWorkspace").waitFor({ state: "visible" });
+  assert.equal(await page.locator("#investigationBands .investigation-band").count(), 4, "investigation mode should show all four WISE bands");
+  const checks = page.locator("[data-review]");
+  assert.equal(await checks.count(), 4, "investigation should provide four evidence checks");
+  await checks.check({ force: true });
+  assert.match(await page.locator("#investigationProgressLabel").textContent(), /4 of 4/);
+  const [download] = await Promise.all([
+    page.waitForEvent("download"),
+    page.locator("#investigationExport").click()
+  ]);
+  const exportPath = path.join("artifacts", download.suggestedFilename());
+  await download.saveAs(exportPath);
+  const review = JSON.parse(await fs.readFile(exportPath, "utf8"));
+  assert.equal(review.record_type, "Project Dyson Observatory local investigation review");
+  assert.equal(review.source.physical_distance, "unknown");
+  assert.equal(review.evidence_checks.photometry, true);
+  assert(review.interpretation_guardrails.some(item => item.includes("physical association")));
+  await page.screenshot({ path: "artifacts/desktop-investigation.png", fullPage: false });
+
+  // Mobile viewport: ensure the ship's touch controls fit and actually thrust/warp.
+  const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, acceptDownloads: true });
+  recordErrors(mobile);
+  await mobile.goto("http://127.0.0.1:8000/explore/", { waitUntil: "domcontentloaded", timeout: 60000 });
+  await mobile.locator("#space canvas").waitFor({ state: "visible", timeout: 45000 });
+  await mobile.waitForTimeout(2500);
+  const mobileCanvas = await mobile.locator("#space canvas").boundingBox();
+  assert(mobileCanvas && mobileCanvas.width >= 380, "mobile canvas should fill the viewport width");
+  await mobile.locator("#enterpriseBtn").click();
+  await mobile.locator("#flightPad").waitFor({ state: "visible", timeout: 10000 });
+  const padBox = await mobile.locator("#flightPad").boundingBox();
+  assert(padBox && padBox.x >= 0 && padBox.y >= 0 && padBox.x + padBox.width <= 390 && padBox.y + padBox.height <= 844, "touch flight pad should remain inside the mobile viewport");
+  const forward = mobile.locator('[data-flight="forward"]');
+  await forward.evaluate(el => el.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, cancelable: true, pointerType: "touch", pointerId: 1 })));
+  await mobile.waitForTimeout(400);
+  assert.match(await mobile.locator("#flightSpeed").textContent(), /CRUISE · [1-9]/, "touch forward should accelerate the ship");
+  await forward.evaluate(el => el.dispatchEvent(new PointerEvent("pointerup", { bubbles: true, cancelable: true, pointerType: "touch", pointerId: 1 })));
+  const warp = mobile.locator('[data-flight="warp"]');
+  await warp.evaluate(el => el.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, cancelable: true, pointerType: "touch", pointerId: 2 })));
+  await mobile.waitForFunction(() => document.querySelector("#warpStreaks")?.classList.contains("active"));
+  await mobile.screenshot({ path: "artifacts/mobile-flight.png", fullPage: false });
+  await warp.evaluate(el => el.dispatchEvent(new PointerEvent("pointerup", { bubbles: true, cancelable: true, pointerType: "touch", pointerId: 2 })));
+  await mobile.locator("#enterpriseBtn").click();
+  await mobile.screenshot({ path: "artifacts/mobile-earth.png", fullPage: false });
+
+  assert.deepEqual(failures, [], "browser should not raise uncaught JavaScript errors");
+  console.log("PASS: Earth-first render, solar/interstellar frame switching, orbit/zoom input, desktop flight, warp hold/release, target comparison, evidence review/export, mobile touch flight and viewport fit.");
+  console.log("Screenshots and exported review JSON saved in artifacts/.");
+} finally {
+  await browser.close();
+}
