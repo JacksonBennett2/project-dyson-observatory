@@ -113,7 +113,7 @@ try {
   // Mobile viewport: ensure the ship's touch controls fit and actually thrust/warp.
   const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, acceptDownloads: true });
   recordErrors(mobile);
-  await mobile.goto("http://127.0.0.1:8000/explore/", { waitUntil: "domcontentloaded", timeout: 60000 });
+  await mobile.goto("http://127.0.0.1:8000/explore/", { waitUntil: "commit", timeout: 60000 });
   await mobile.locator("#space canvas").waitFor({ state: "visible", timeout: 45000 });
   await mobile.waitForTimeout(2500);
   const mobileCanvas = await mobile.locator("#space canvas").boundingBox();
