@@ -70,7 +70,10 @@ jobs:
           assert len(manifest["result"]["payload_sha256"]) == 64
           print("Manifest provenance and publication safeguards validated.")
           PY
-      - name: Stage integrity-passed batch in quarantine\n        run: |\n          python scripts/stage_gaia_preview.py gaia-dr3-preview.json gaia-ingestion-manifest.json --output-dir staging\n      - name: Summarize preview metadata
+      - name: Stage integrity-passed batch in quarantine
+        run: |
+          python scripts/stage_gaia_preview.py gaia-dr3-preview.json gaia-ingestion-manifest.json --output-dir staging
+      - name: Summarize preview metadata
         run: |
           python - <<'PY'
           import json
