@@ -81,7 +81,7 @@ try {
   assert.equal(await page.locator("#investigationBands .investigation-band").count(), 4, "investigation mode should show all four WISE bands");
   const checks = page.locator("[data-review]");
   assert.equal(await checks.count(), 4, "investigation should provide four evidence checks");
-  await checks.check({ force: true });
+  for (let index = 0; index < await checks.count(); index++) await checks.nth(index).check({ force: true });
   assert.match(await page.locator("#investigationProgressLabel").textContent(), /4 of 4/);
   const [download] = await Promise.all([
     page.waitForEvent("download"),
@@ -121,6 +121,16 @@ try {
   await warp.evaluate(el => el.dispatchEvent(new PointerEvent("pointerup", { bubbles: true, cancelable: true, pointerType: "touch", pointerId: 2 })));
   await mobile.locator("#enterpriseBtn").click();
   await mobile.screenshot({ path: "artifacts/mobile-earth.png", fullPage: false });
+  await mobile.locator(".toolbar").evaluate(el => { el.scrollLeft = 0; });
+  await mobile.locator("#researchCatalogBtn").click();
+  await mobile.waitForFunction(() => document.querySelector("#researchCatalogCount")?.textContent.includes("48"), null, { timeout: 30000 });
+  await mobile.locator(".research-target-row > button:not(.compare-pick)").first().click();
+  await mobile.waitForFunction(() => document.querySelector("#objectType")?.textContent.includes("AllWISE"));
+  await mobile.locator("#investigationBtn").click();
+  await mobile.locator("#investigationPanel").waitFor({ state: "visible" });
+  const investigationBox = await mobile.locator("#investigationPanel").boundingBox();
+  assert(investigationBox && investigationBox.x >= 0 && investigationBox.y >= 0 && investigationBox.x + investigationBox.width <= 390 && investigationBox.y + investigationBox.height <= 844, "mobile investigation workbench should fit the viewport");
+  await mobile.screenshot({ path: "artifacts/mobile-investigation.png", fullPage: false });
 
   assert.deepEqual(failures, [], "browser should not raise uncaught JavaScript errors");
   console.log("PASS: Earth-first render, solar/interstellar frame switching, orbit/zoom input, desktop flight, warp hold/release, target comparison, evidence review/export, mobile touch flight and viewport fit.");
