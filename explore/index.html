@@ -120,8 +120,8 @@ sunVisual=new THREE.Mesh(new THREE.SphereGeometry(earthVisualRadius*109.1,64,48)
 
 // Optional starship piloting mode. The ship is a stylized original science-vessel silhouette.
 const enterprise=new THREE.Group();enterprise.visible=false;scene.add(enterprise);
-const hullMat=new THREE.MeshStandardMaterial({color:0xc8d5dc,metalness:.48,roughness:.38});
-const hullDark=new THREE.MeshStandardMaterial({color:0x536d7c,metalness:.55,roughness:.4});
+const hullMat=new THREE.MeshStandardMaterial({color:0xc8d5dc,metalness:.38,roughness:.42,emissive:0x263c4a,emissiveIntensity:.38});
+const hullDark=new THREE.MeshStandardMaterial({color:0x536d7c,metalness:.42,roughness:.45,emissive:0x10232d,emissiveIntensity:.24});
 const windowMat=new THREE.MeshBasicMaterial({color:0x72dfff});
 const nacelleGlow=new THREE.MeshBasicMaterial({color:0x63dfff,transparent:true,opacity:.88});
 function shipPart(geometry,material,position,scale,rotation){const m=new THREE.Mesh(geometry,material);m.position.set(...position);m.scale.set(...scale);if(rotation)m.rotation.set(...rotation);enterprise.add(m);return m;}
@@ -136,7 +136,7 @@ for(const side of [-1,1]){
  shipPart(new THREE.SphereGeometry(.20,20,12),nacelleGlow,[side*2.35,.05,2.05],[1,.8,1]);
  shipPart(new THREE.BoxGeometry(.65,.07,.3),windowMat,[side*.55,.31,-.92],[1,1,1]);
 }
-enterprise.scale.setScalar(.00065); // The ship is intentionally tiny beside planets; this remains a visible educational model.
+enterprise.scale.setScalar(.0024); // The ship is intentionally tiny beside planets; this remains a visible educational model.
 const shipForward=new THREE.Vector3(0,0,-1),shipUp=new THREE.Vector3(0,1,0),flightKeys=new Set();
 let enterpriseMode=false,warpHeld=false,shipSpeed=0,shipYaw=0,shipPitch=0,shipRoll=0,lastCollisionToast=0;
 const warpStreaks=document.querySelector("#warpStreaks"),enterpriseHud=document.querySelector("#enterpriseHud"),flightPad=document.querySelector("#flightPad");
@@ -153,7 +153,7 @@ function setEnterpriseMode(enabled){
  if(enabled){const dir=new THREE.Vector3();camera.getWorldDirection(dir);enterprise.quaternion.setFromUnitVectors(shipForward,dir.clone().normalize());const spawnRadial=camera.position.clone().sub(controls.target);if(spawnRadial.lengthSq()<.0001)spawnRadial.copy(dir).negate();spawnRadial.normalize();enterprise.position.copy(camera.position).addScaledVector(spawnRadial,.6);shipYaw=0;shipPitch=0;shipRoll=0;updateFlightCamera(0);if(matchMedia("(pointer:coarse)").matches){document.querySelector("#toast").classList.remove("show");}else toast("Enterprise mode engaged · W/S thrust · A/D yaw · arrows pitch · hold SPACE to warp. Solid bodies block flight.");}
  else{const forward=shipForward.clone().applyQuaternion(enterprise.quaternion).normalize(),up=shipUp.clone().applyQuaternion(enterprise.quaternion).normalize();controls.target.copy(enterprise.position);camera.position.copy(enterprise.position.clone().add(forward.clone().multiplyScalar(-.42)).add(up.multiplyScalar(.12)));controls.minDistance=selectedCourse?.safeRadius>0?selectedCourse.safeRadius*1.12:.24;controls.update();toast("Returned to Observatory navigation.");}
 }
-function updateFlightCamera(dt){const forward=shipForward.clone().applyQuaternion(enterprise.quaternion).normalize(),up=shipUp.clone().applyQuaternion(enterprise.quaternion).normalize(),right=forward.clone().cross(up).normalize(),desired=enterprise.position.clone().add(forward.clone().multiplyScalar(-.075)).add(up.clone().multiplyScalar(.025)).add(right.multiplyScalar(.035));camera.position.lerp(desired,Math.min(1,dt*5+.08));camera.lookAt(enterprise.position.clone().add(forward.clone().multiplyScalar(.002)));}
+function updateFlightCamera(dt){const forward=shipForward.clone().applyQuaternion(enterprise.quaternion).normalize(),up=shipUp.clone().applyQuaternion(enterprise.quaternion).normalize(),right=forward.clone().cross(up).normalize(),desired=enterprise.position.clone().add(forward.clone().multiplyScalar(-.12)).add(up.clone().multiplyScalar(.035)).add(right.multiplyScalar(.05));camera.position.lerp(desired,Math.min(1,dt*5+.08));camera.lookAt(enterprise.position.clone().add(forward.clone().multiplyScalar(.004)));}
 function setWarp(active){warpHeld=active&&enterpriseMode;warpStreaks.classList.toggle("active",warpHeld);document.querySelector("#flightSpeed").classList.toggle("warp-active",warpHeld);}
 document.querySelector("#enterpriseBtn").addEventListener("click",()=>setEnterpriseMode(!enterpriseMode));
 addEventListener("keydown",event=>{if(event.code==="Space"&&enterpriseMode){event.preventDefault();setWarp(true);return;}if(event.code==="KeyC"&&enterpriseMode&&selectedCourse){event.preventDefault();flySelectedCourse();return;}if(["KeyW","KeyA","KeyS","KeyD","ArrowUp","ArrowDown","ArrowLeft","ArrowRight","KeyQ","KeyE"].includes(event.code)&&enterpriseMode){event.preventDefault();flightKeys.add(event.code);}});
