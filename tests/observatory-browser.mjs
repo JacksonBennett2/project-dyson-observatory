@@ -67,7 +67,7 @@ try {
   await page.keyboard.up("ArrowUp");
   await page.waitForTimeout(150);
   const pitchAfter = Number((await page.locator("#flightAttitude").textContent()).match(/PITCH (-?\d+)/)[1]);
-  assert(pitchAfter > -1, "ArrowUp should pitch the ship upward rather than downward");
+  assert(pitchAfter > 2, "ArrowUp should pitch the ship upward rather than downward");
   await page.keyboard.down("w");
   await page.waitForTimeout(1200);
   const cruise = await page.locator("#flightSpeed").textContent();
