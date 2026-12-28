@@ -79,7 +79,7 @@ const urls={earth:"https://threejs.org/examples/textures/planets/earth_atmos_204
 const sphere=new THREE.SphereGeometry(1,96,64),objects={};
 function planet(name,radius,texture,position,opts={}){const material=new THREE.MeshStandardMaterial({map:texture?tex(texture):null,color:opts.color||0xffffff,roughness:opts.roughness??.9,metalness:0});const mesh=new THREE.Mesh(sphere,material);mesh.scale.setScalar(radius);mesh.position.set(...position);mesh.userData={name};scene.add(mesh);objects[name.toLowerCase()]=mesh;if(opts.glow){const glow=new THREE.Mesh(new THREE.SphereGeometry(radius*1.08,48,32),new THREE.MeshBasicMaterial({color:opts.glow,transparent:true,opacity:.09,side:THREE.BackSide}));mesh.add(glow)}return mesh}
 const earth=planet("Earth",1.2,urls.earth,[0,0,0],{glow:0x56b9ff});
-if(earth.material.map){earth.material.normalMap=tex(urls.earthNormal);earth.material.normalScale.set(.45,.45);earth.material.specularMap=tex(urls.earthSpec);earth.material.roughness=.86}
+if(earth.material.map){earth.material.normalMap=tex(urls.earthNormal);earth.material.normalScale.set(.45,.45);earth.material.roughness=.86}
 const cloud=new THREE.Mesh(sphere,new THREE.MeshLambertMaterial({map:tex(urls.cloud),transparent:true,opacity:.24,depthWrite:false}));cloud.scale.setScalar(1.009);earth.add(cloud);
 const atmosphere=new THREE.Mesh(new THREE.SphereGeometry(1.045,64,48),new THREE.MeshBasicMaterial({color:0x3a9fff,transparent:true,opacity:.10,side:THREE.BackSide}));earth.add(atmosphere);
 const moon=planet("Moon",.34,urls.moon,[2.8,.45,-1.2],{color:0xdde2e7});
@@ -179,7 +179,7 @@ const planetObjects={Mercury:mercury,Venus:venus,Moon:moon,Mars:mars,Jupiter:jup
 // Planet radii share one common multiplier, preserving real relative diameters while remaining visible.
 // The multiplier is intentionally visual; it is not a claim of a 1:1 planet-to-orbit scale.
 const earthRadiusRatio={Mercury:.383,Venus:.949,Moon:.272,Mars:.532,Jupiter:10.97,Saturn:9.14,Uranus:3.98,Neptune:3.86};
-earth.scale.setScalar(earthVisualRadius);
+earth.scale.setScalar(earthVisualRadius/1.2); // Earth geometry is authored at radius 1.2; normalize it to the shared physical radius.
 for(const [name,ratio] of Object.entries(earthRadiusRatio)){const body=planetObjects[name];if(body)body.scale.setScalar(earthVisualRadius*ratio);}
 
 // Axial tilts are shown relative to the scene reference plane; visual planet sizes and distances remain exaggerated/compressed.
