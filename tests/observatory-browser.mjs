@@ -86,6 +86,7 @@ try {
 
   await page.locator(".research-target-row > button:not(.compare-pick)").first().click();
   await page.waitForFunction(() => document.querySelector("#objectType")?.textContent.includes("AllWISE"));
+  await page.waitForTimeout(1700); // Allow the selected AllWISE sky-direction camera flight to finish before opening the workbench.
   await page.locator("#investigationBtn").click();
   await page.locator("#investigationPanel").waitFor({ state: "visible" });
   await page.locator("#investigationWorkspace").waitFor({ state: "visible" });
@@ -109,11 +110,12 @@ try {
   const heroDesktopBox = await page.locator(".hero").boundingBox();
   assert(investigationDesktopBox && heroDesktopBox && investigationDesktopBox.y >= heroDesktopBox.y + heroDesktopBox.height, "desktop investigation panel should not cover the hero copy");
   await page.screenshot({ path: "artifacts/desktop-investigation.png", fullPage: false });
+  await page.close(); // Release the desktop WebGL context before creating the mobile flight-deck page.
 
   // Mobile viewport: ensure the ship's touch controls fit and actually thrust/warp.
   const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, acceptDownloads: true });
   recordErrors(mobile);
-  await mobile.goto("http://127.0.0.1:8000/explore/", { waitUntil: "domcontentloaded", timeout: 60000 });
+  await mobile.goto("http://127.0.0.1:8000/explore/", { waitUntil: "commit", timeout: 60000 });
   await mobile.locator("#space canvas").waitFor({ state: "visible", timeout: 45000 });
   await mobile.waitForTimeout(2500);
   const mobileCanvas = await mobile.locator("#space canvas").boundingBox();
