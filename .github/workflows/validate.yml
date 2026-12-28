@@ -71,6 +71,17 @@ jobs:
           Path("/tmp/comparison-lab.js").write_text("\n".join(scripts), encoding="utf-8")
           PY
           node --check /tmp/comparison-lab.js
+      - name: Check Science Companion JavaScript syntax
+        run: |
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          html = Path("companion/index.html").read_text(encoding="utf-8")
+          scripts = re.findall(r'<script>(.*?)</script>', html, re.S)
+          assert scripts, "Science Companion script not found"
+          Path("/tmp/science-companion.js").write_text("\n".join(scripts), encoding="utf-8")
+          PY
+          node --check /tmp/science-companion.js
       - name: Validate object registry schema JSON
         run: |
           python - <<'PY'

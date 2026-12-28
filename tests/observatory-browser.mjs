@@ -76,6 +76,24 @@ try {
 
   await page.locator(".research-target-row > button:not(.compare-pick)").first().click();
   await page.waitForFunction(() => document.querySelector("#objectType")?.textContent.includes("AllWISE"));
+  await page.waitForFunction(() => {
+    const link = document.querySelector("#companionLink");
+    return link && new URL(link.href).searchParams.get("name") === document.querySelector("#objectName")?.textContent.trim();
+  }, null, { timeout: 5000 });
+  const companionHref = await page.locator("#companionLink").getAttribute("href");
+  const companionUrl = new URL(companionHref, page.url());
+  assert.equal(companionUrl.searchParams.get("name"), (await page.locator("#objectName").textContent()).trim(), "Science Companion link should carry the selected AllWISE object name");
+  assert.match(companionUrl.searchParams.get("provenance") || "", /AllWISE/, "Science Companion link should carry public catalogue provenance");
+  const companionPage = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  recordErrors(companionPage);
+  await companionPage.goto(companionUrl.toString(), { waitUntil: "domcontentloaded" });
+  await companionPage.locator(".chat #object-context").waitFor({ state: "visible" });
+  assert.equal((await companionPage.locator("#object-context p").nth(0).textContent()).trim(), (await page.locator("#objectName").textContent()).trim(), "companion should display the selected object context");
+  await companionPage.locator("#question").fill("Why look at infrared light for this object?");
+  await companionPage.locator("#ask button").click();
+  await companionPage.waitForFunction(() => document.querySelector("#messages")?.textContent.includes("Object in view:"));
+  assert((await companionPage.locator("#messages").textContent()).includes((await page.locator("#objectName").textContent()).trim()), "companion explanation should retain the selected object name");
+  await companionPage.close();
   await page.locator("#investigationBtn").click();
   await page.locator("#investigationPanel").waitFor({ state: "visible" });
   await page.locator("#investigationWorkspace").waitFor({ state: "visible" });
