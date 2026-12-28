@@ -38,6 +38,17 @@ jobs:
           Path("/tmp/observatory.mjs").write_text(match.group(1), encoding="utf-8")
           PY
           node --check /tmp/observatory.mjs
+      - name: Check 3D explorer JavaScript syntax
+        run: |
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          html = Path("explore/index.html").read_text(encoding="utf-8")
+          match = re.search(r'<script type="module">(.*?)</script>', html, re.S)
+          assert match, "3D explorer module script not found"
+          Path("/tmp/explore.mjs").write_text(match.group(1), encoding="utf-8")
+          PY
+          node --check /tmp/explore.mjs
       - name: Check object record JavaScript syntax
         run: |
           python - <<'PY'
