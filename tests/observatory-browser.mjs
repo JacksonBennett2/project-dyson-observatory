@@ -57,6 +57,16 @@ try {
   await page.keyboard.up("Space");
   await page.waitForFunction(() => !document.querySelector("#warpStreaks")?.classList.contains("active"));
   await page.keyboard.up("w");
+  await page.waitForFunction(() => document.querySelector("#toast")?.textContent.includes("FLIGHT HALTED") && document.querySelector("#toast")?.textContent.includes("EARTH"), null, { timeout: 5000 }).catch(() => { throw new Error("Warp flight should stop at Earth's solid surface instead of passing through it. Toast=" + document.querySelector("#toast")?.textContent); });
+  await page.locator("#enterpriseBtn").click();
+  await page.locator("#enterpriseHud").waitFor({ state: "hidden" });
+  await page.locator('[data-dest="moon"]').click();
+  await page.waitForFunction(() => document.querySelector("#objectName")?.textContent === "Moon");
+  await page.locator("#courseBtn").click();
+  await page.waitForFunction(() => document.querySelector("#toast")?.textContent.includes("ARRIVAL · Moon"), null, { timeout: 9000 }).catch(() => { throw new Error("Selected Solar System destination should be reachable with Set course. Toast=" + document.querySelector("#toast")?.textContent); });
+  await page.keyboard.down("w");
+  await page.waitForFunction(() => document.querySelector("#toast")?.textContent.includes("FLIGHT HALTED") && document.querySelector("#toast")?.textContent.includes("MOON"), null, { timeout: 3000 }).catch(() => { throw new Error("Autopilot should stop at a safe standoff outside the Moon. Toast=" + document.querySelector("#toast")?.textContent); });
+  await page.keyboard.up("w");
   await page.locator("#enterpriseBtn").click();
   await page.locator("#enterpriseHud").waitFor({ state: "hidden" });
   await page.locator(".toolbar").evaluate(el => { el.scrollLeft = 0; });
