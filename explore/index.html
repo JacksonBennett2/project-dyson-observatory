@@ -579,7 +579,7 @@ let last=0;function animate(now){requestAnimationFrame(animate);const dt=Math.mi
  if(now-scanLockTimer>180&&!scanActive){scanLockTimer=now;const lock=scanAimTarget();if(lock){const obj=lock.obj,name=obj.userData.stellar?.name||obj.userData.row?.id||obj.userData.resolved?.name||obj.userData.name||"CATALOGUE OBJECT";scanLabel.textContent="LOCK · "+String(name).slice(0,30).toUpperCase();}else scanLabel.textContent="AIM AT OBJECT";}earth.rotation.y+=dt*.025;cloud.rotation.y+=dt*.03;Object.values(planetObjects).forEach((body,i)=>body.rotation.y+=dt*(.006+i*.0015));
  if(enterpriseMode){
   if(courseAutopilot){warpLineGroup.visible=true;document.querySelector("#flightSpeed").textContent="WARP TRANSIT · AUTO COURSE";}else{
-  const yaw=THREE.MathUtils.clamp(((flightKeys.has("KeyA")||flightKeys.has("ArrowLeft"))?1:0)-((flightKeys.has("KeyD")||flightKeys.has("ArrowRight"))?1:0)+flightPointer.yaw,-1,1);
+  if(!flightPointer.active){const pointerDamping=Math.exp(-dt*7);flightPointer.yaw*=pointerDamping;flightPointer.pitch*=pointerDamping;}const yaw=THREE.MathUtils.clamp(((flightKeys.has("KeyA")||flightKeys.has("ArrowLeft"))?1:0)-((flightKeys.has("KeyD")||flightKeys.has("ArrowRight"))?1:0)+flightPointer.yaw,-1,1);
   const pitch=THREE.MathUtils.clamp(((flightKeys.has("ArrowUp")||flightKeys.has("ArrowUpPitch"))?1:0)-((flightKeys.has("ArrowDown")||flightKeys.has("ArrowDownPitch"))?1:0)+flightPointer.pitch,-1,1);
   const roll=(flightKeys.has("KeyQ")?1:0)-(flightKeys.has("KeyE")?1:0);
   let forward=(flightKeys.has("KeyW")?1:0)-(flightKeys.has("KeyS")?1:0);if(warpHeld&&forward===0)forward=1;
