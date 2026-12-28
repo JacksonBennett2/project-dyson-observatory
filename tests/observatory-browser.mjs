@@ -5,8 +5,10 @@ const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || "playwright")
 await fs.mkdir("artifacts", { recursive: true });
 const browser = await chromium.launch({ headless: true, args: ["--no-sandbox", "--enable-webgl", "--ignore-gpu-blocklist", "--use-gl=angle", "--use-angle=swiftshader"] });
 const failures = [];
+const consoleErrors = [];
 const recordErrors = page => {
   page.on("pageerror", error => failures.push(error.message));
+  page.on("console", message => { if (message.type() === "error") consoleErrors.push(message.text()); });
 };
 try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 960 }, acceptDownloads: true });
@@ -14,6 +16,7 @@ try {
   await page.goto("http://127.0.0.1:8000/explore/", { waitUntil: "domcontentloaded", timeout: 60000 });
   await page.locator("#space canvas").waitFor({ state: "visible", timeout: 45000 });
   await page.waitForTimeout(3500);
+  if (failures.length) throw new Error("Explorer initialization JavaScript errors: " + failures.join(" | ") + " · console: " + consoleErrors.join(" | "));
   const canvasBox = await page.locator("#space canvas").boundingBox();
   assert(canvasBox && canvasBox.width > 1000 && canvasBox.height > 700, "desktop WebGL canvas should fill the flight deck");
   assert.equal((await page.locator("#objectName").textContent()).trim(), "Earth", "explorer should begin at Earth");
@@ -21,7 +24,7 @@ try {
 
   // Check destination frame transitions and ordinary orbit/zoom input.
   await page.locator('[data-dest="deep"]').click();
-  await page.waitForFunction(() => document.querySelector(".kicker")?.textContent.includes("INTERSTELLAR"));
+  await page.waitForFunction(() => document.querySelector(".kicker")?.textContent.includes("INTERSTELLAR"), null, { timeout: 5000 }).catch(() => { throw new Error("Deep-space destination click did not switch frames. Kicker=" + document.querySelector(".kicker")?.textContent + " · object=" + document.querySelector("#objectName")?.textContent + " · page errors=" + failures.join(" | ") + " · console=" + consoleErrors.join(" | ")); });
   await page.locator('[data-dest="earth"]').click();
   await page.waitForFunction(() => document.querySelector(".kicker")?.textContent.includes("SOLAR SYSTEM"));
   const canvas = page.locator("#space canvas");
