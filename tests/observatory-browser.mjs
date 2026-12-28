@@ -63,11 +63,12 @@ try {
   const headingDelta = Math.abs(((headingAfterDeg - headingBeforeDeg + 540) % 360) - 180);
   assert(headingDelta > 2, "dragging the flight view should steer the ship heading");
   await page.keyboard.down("ArrowUp");
-  await page.waitForTimeout(450);
+  await page.waitForTimeout(700);
+  const pitchWhileHeldText = await page.locator("#flightAttitude").textContent();
+  const pitchWhileHeld = Number(pitchWhileHeldText.match(/PITCH (-?\d+)/)[1]);
+  assert(pitchWhileHeld > 2, "ArrowUp should pitch the ship upward; observed " + pitchWhileHeldText);
   await page.keyboard.up("ArrowUp");
   await page.waitForTimeout(150);
-  const pitchAfter = Number((await page.locator("#flightAttitude").textContent()).match(/PITCH (-?\d+)/)[1]);
-  assert(pitchAfter > 2, "ArrowUp should pitch the ship upward rather than downward");
   await page.keyboard.down("w");
   await page.waitForTimeout(1200);
   const cruise = await page.locator("#flightSpeed").textContent();
