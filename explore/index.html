@@ -245,7 +245,7 @@ async function loadStellarSystem(star){
  const panel=document.querySelector("#systemDossier"),status=document.querySelector("#systemStatus"),list=document.querySelector("#systemPlanets"),link=document.querySelector("#systemArchiveLink"),foot=document.querySelector("#systemFoot");
  const requestId=++systemLookupSequence,gaiaId=String(star.source_id);
  panel.hidden=false;list.replaceChildren();status.textContent="Querying NASA Exoplanet Archive for this exact Gaia DR3 host identifier…";foot.textContent="Source: NASA Exoplanet Archive · Planetary Systems Composite Parameters (PSCompPars). Lookup time: "+new Date().toISOString()+".";
- const query="select pl_name,hostname,disc_year,discoverymethod,pl_orbper,pl_rade,pl_bmasse,pl_orbsmax,sy_snum,sy_pnum from pscomppars where gaia_dr3_id = '"+gaiaId+"' and pl_controv_flag = 0";
+ const query="select pl_name,hostname,disc_year,discoverymethod,pl_orbper,pl_rade,pl_bmasse,pl_orbsmax,sy_snum,sy_pnum from pscomppars where gaia_dr3_id like '%"+gaiaId+"' and pl_controv_flag = 0";
  const endpoint="https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query="+encodeURIComponent(query)+"&format=json";
  link.href=endpoint;
  try{
@@ -261,7 +261,7 @@ async function loadStellarSystem(star){
    const title=document.createElement("strong");title.textContent=row.pl_name||"Unnamed planet record";
    const detail=document.createElement("span");
    const fields=[];
-   if(row.disc_year!==null&&row.disc_year!==undefined)fields.push("Discovery "+row.disc_year);
+   if(row.hostname)fields.push("Host "+row.hostname);\n   if(row.disc_year!==null&&row.disc_year!==undefined)fields.push("Discovery "+row.disc_year);
    if(row.discoverymethod)fields.push(String(row.discoverymethod));
    if(row.pl_orbper!==null&&row.pl_orbper!==undefined)fields.push("Period "+row.pl_orbper+" days");
    if(row.pl_rade!==null&&row.pl_rade!==undefined)fields.push("Radius "+row.pl_rade+" Earth radii");
