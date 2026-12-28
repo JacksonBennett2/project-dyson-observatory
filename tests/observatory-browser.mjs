@@ -7,7 +7,7 @@ const browser = await chromium.launch({ headless: true, args: ["--no-sandbox", "
 const failures = [];
 const consoleErrors = [];
 const recordErrors = page => {
-  page.on("pageerror", error => failures.push(error.message));
+  page.on("pageerror", error => failures.push(error.stack || error.message));
   page.on("console", message => { if (message.type() === "error") consoleErrors.push(message.text()); });
 };
 try {
@@ -16,6 +16,7 @@ try {
   await page.goto("http://127.0.0.1:8000/explore/", { waitUntil: "domcontentloaded", timeout: 60000 });
   await page.locator("#space canvas").waitFor({ state: "visible", timeout: 45000 });
   await page.waitForTimeout(3500);
+  await page.screenshot({ path: "artifacts/desktop-init-diagnostic.png", fullPage: false });
   if (failures.length) throw new Error("Explorer initialization JavaScript errors: " + failures.join(" | ") + " · console: " + consoleErrors.join(" | "));
   const canvasBox = await page.locator("#space canvas").boundingBox();
   assert(canvasBox && canvasBox.width > 1000 && canvasBox.height > 700, "desktop WebGL canvas should fill the flight deck");
