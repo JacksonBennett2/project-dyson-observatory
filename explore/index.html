@@ -111,7 +111,7 @@ async function loadGaiaSky(){try{
  toast("Real Gaia DR3 background loaded: "+gaiaSkyStatus.loaded.toLocaleString()+" stars.");
  }catch(error){gaiaSkyStatus.failed=true;console.error("Gaia DR3 all-sky background failed",error);toast("Gaia DR3 background stars are unavailable in this browser session; no synthetic stars are substituted.");}}
 
-sunVisual=new THREE.Mesh(new THREE.SphereGeometry(earthVisualRadius*109.1,64,48),new THREE.MeshBasicMaterial({color:0xffd68a}));scene.add(sunVisual);syncSunLighting();
+sunVisual=new THREE.Mesh(new THREE.SphereGeometry(earthVisualRadius*109.1,64,48),new THREE.MeshBasicMaterial({color:0xffd68a}));sunVisual.userData={name:"Sun"};scene.add(sunVisual);syncSunLighting();
 
 // Optional starship piloting mode. The ship is a stylized original science-vessel silhouette.
 const enterprise=new THREE.Group();enterprise.visible=false;scene.add(enterprise);
@@ -433,7 +433,7 @@ function scanAimTarget(){
  const direction=new THREE.Vector3();camera.getWorldDirection(direction);
  const origin=camera.getWorldPosition(new THREE.Vector3());
  const scanner=new THREE.Raycaster(origin,direction,0,1800);scanner.params.Points.threshold=1.5;
- const roots=navigationFrame==="solar"?[earth,...Object.values(planetObjects)]:[...targetGroup.children,...stellarGroup.children,...resolvedGroup.children];
+ const roots=navigationFrame==="solar"?[earth,sunVisual,...Object.values(planetObjects)]:[...targetGroup.children,...stellarGroup.children,...resolvedGroup.children];
  const hits=scanner.intersectObjects(roots,true);
  for(const hit of hits){let obj=hit.object;while(obj.parent&&!obj.userData.row&&!obj.userData.stellar&&!obj.userData.resolved&&!obj.userData.name)obj=obj.parent;if(obj.userData.row||obj.userData.stellar||obj.userData.resolved||obj.userData.name)return {obj,hit};}
  return null;
