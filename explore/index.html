@@ -160,14 +160,14 @@ document.querySelectorAll("[data-flight]").forEach(button=>{
 });
 
 const bodyMeta={
- mercury:{body:"Mercury",type:"Terrestrial planet",radius:.29,desc:"Mercury: a small, cratered world racing around the Sun."},
- venus:{body:"Venus",type:"Terrestrial planet",radius:.72,desc:"Venus: a rocky world beneath a dense atmosphere and extreme greenhouse conditions."},
- moon:{body:"Moon",type:"Natural satellite",radius:.34,desc:"Earth's Moon. A nearby world with ancient impact scars and a long human story."},
- mars:{body:"Mars",type:"Terrestrial planet",radius:.54,desc:"Mars: a cold desert world with a geologic record of water and a rich exploration history."},
- jupiter:{body:"Jupiter",type:"Gas giant",radius:1.08,desc:"Jupiter: the giant planet, with immense storms and a family of remarkable moons."},
- saturn:{body:"Saturn",type:"Gas giant",radius:.92,desc:"Saturn: a gas giant surrounded by a broad, bright system of icy rings."},
- uranus:{body:"Uranus",type:"Ice giant",radius:.67,desc:"Uranus: an ice giant whose extreme axial tilt gives it unusual seasons."},
- neptune:{body:"Neptune",type:"Ice giant",radius:.65,desc:"Neptune: a distant blue ice giant with powerful winds."}
+ mercury:{body:"Mercury",type:"Terrestrial planet",radius:.06894,desc:"Mercury: a small, cratered world racing around the Sun."},
+ venus:{body:"Venus",type:"Terrestrial planet",radius:.17082,desc:"Venus: a rocky world beneath a dense atmosphere and extreme greenhouse conditions."},
+ moon:{body:"Moon",type:"Natural satellite",radius:.04896,desc:"Earth's Moon. A nearby world with ancient impact scars and a long human story."},
+ mars:{body:"Mars",type:"Terrestrial planet",radius:.09576,desc:"Mars: a cold desert world with a geologic record of water and a rich exploration history."},
+ jupiter:{body:"Jupiter",type:"Gas giant",radius:1.9746,desc:"Jupiter: the giant planet, with immense storms and a family of remarkable moons."},
+ saturn:{body:"Saturn",type:"Gas giant",radius:1.6452,desc:"Saturn: a gas giant surrounded by a broad, bright system of icy rings."},
+ uranus:{body:"Uranus",type:"Ice giant",radius:.7164,desc:"Uranus: an ice giant whose extreme axial tilt gives it unusual seasons."},
+ neptune:{body:"Neptune",type:"Ice giant",radius:.6948,desc:"Neptune: a distant blue ice giant with powerful winds."}
 };
 const AU_KM=149597870.7;
 const planetObjects={Mercury:mercury,Venus:venus,Moon:moon,Mars:mars,Jupiter:jupiter,Saturn:saturn,Uranus:uranus,Neptune:neptune};
@@ -232,7 +232,7 @@ function moveTo(key){
   const meta=bodyMeta[key],mesh=meta&&planetObjects[meta.body],p=meta&&planetPositions[meta.body];
   if(!meta||!mesh||!p){toast("That destination is not available yet.");return;}
   pos=mesh.position.clone();const offset=Math.max(mesh.scale.x*3.6,.35);
-  cam=pos.clone().add(p.direction.clone().multiplyScalar(offset)).add(new THREE.Vector3(0,meta.radius*.55,0));
+  cam=pos.clone().add(p.direction.clone().multiplyScalar(offset)).add(new THREE.Vector3(0,mesh.scale.x*.55,0));
   type=meta.type;range=formatDistance(p.distanceAU,meta.body);desc=meta.desc;
  }
  const destinationPC=key==="earth"?new THREE.Vector3(0,0,0):(key==="deep"?null:destinationPCFromAU(planetPositions[bodyMeta[key].body].direction,planetPositions[bodyMeta[key].body].distanceAU));if(fastTravelCamera(cam,pos,destinationPC,key[0].toUpperCase()+key.slice(1))){active=key;document.querySelectorAll("[data-dest]").forEach(b=>b.classList.toggle("active",b.dataset.dest===key));document.querySelector("#objectName").textContent=key==="deep"?"Deep space":key[0].toUpperCase()+key.slice(1);document.querySelector("#objectDesc").textContent=desc;document.querySelector("#objectProvenance").textContent="Planetary positions: Astronomy Engine geocentric ephemeris · UTC updated.";document.querySelector("#objectType").textContent=type;document.querySelector("#objectRange").textContent=range;return;}if(destinationPC){travelOriginPC.copy(destinationPC);travelOriginKnown=true;travelOriginLabel=key[0].toUpperCase()+key.slice(1);}active=key;document.querySelectorAll("[data-dest]").forEach(b=>b.classList.toggle("active",b.dataset.dest===key));
@@ -305,6 +305,7 @@ async function resolveNamedObject(query){
   const canonical=readTag("oname")||readTag("name")||clean;
   const phi=(90-dec)*Math.PI/180,theta=ra*Math.PI/180;
   const direction=new THREE.Vector3(Math.sin(phi)*Math.cos(theta),Math.cos(phi),-Math.sin(phi)*Math.sin(theta)).normalize();
+  setNavigationFrame("stellar");
   const marker=new THREE.Group();marker.position.copy(direction.clone().multiplyScalar(76));marker.lookAt(0,0,0);
   const core=new THREE.Mesh(new THREE.SphereGeometry(.42,14,10),new THREE.MeshBasicMaterial({color:0xffe2a8}));
   const halo=new THREE.Mesh(new THREE.SphereGeometry(1.05,16,12),new THREE.MeshBasicMaterial({color:0xffd08a,transparent:true,opacity:.24}));
