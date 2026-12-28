@@ -232,7 +232,7 @@ async function copyDossierCoordinates(){const button=document.querySelector("#co
 document.querySelector("#copyCoordinates").addEventListener("click",copyDossierCoordinates);
 function flyToStellarWaypoint(star,obj){
  if(!obj)return;
- const destination=obj.position.clone(),direction=destination.clone().normalize();const starPC=destination.clone().divideScalar(star.sceneUnitsPerParsec);const starCam=destination.clone().add(direction.clone().multiplyScalar(Math.max(2.2,Math.min(5,star.pc*.18)))).add(new THREE.Vector3(0,.8,0));if(fastTravelCamera(starCam,destination,starPC,star.name)){document.querySelector("#transitNotice").classList.remove("visible");return;}
+ const destination=obj.position.clone(),direction=destination.clone().normalize();const starPC=destination.clone().divideScalar(star.sceneUnitsPerParsec);const starCam=destination.clone().add(direction.clone().multiplyScalar(Math.max(2.2,Math.min(5,star.pc*.18)))).add(new THREE.Vector3(0,.8,0));if(fastTravelCamera(starCam,destination,starPC,star.name)){document.querySelector("#transitNotice").classList.remove("visible");return;}travelOriginPC.copy(starPC);travelOriginKnown=true;travelOriginLabel=star.name;
  const camEnd=destination.clone().add(direction.multiplyScalar(Math.max(2.2,Math.min(5,star.pc*.18)))).add(new THREE.Vector3(0,.8,0));
  const camStart=camera.position.clone(),lookStart=controls.target.clone(),distance=camStart.distanceTo(camEnd);
  const duration=Math.max(2200,Math.min(4200,1700+distance*13)),arcHeight=Math.max(1.2,Math.min(8,distance*.055)),started=performance.now();
