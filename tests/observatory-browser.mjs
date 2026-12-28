@@ -52,6 +52,7 @@ try {
   assert.match(cruise, /CRUISE · [1-9]/, "W should produce forward cruise movement");
   await page.keyboard.down("Space");
   await page.waitForFunction(() => document.querySelector("#warpStreaks")?.classList.contains("active"));
+  await page.waitForTimeout(350);
   await page.screenshot({ path: "artifacts/desktop-warp.png", fullPage: false });
   await page.keyboard.up("Space");
   await page.waitForFunction(() => !document.querySelector("#warpStreaks")?.classList.contains("active"));
@@ -117,6 +118,7 @@ try {
   const warp = mobile.locator('[data-flight="warp"]');
   await warp.evaluate(el => el.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, cancelable: true, pointerType: "touch", pointerId: 2 })));
   await mobile.waitForFunction(() => document.querySelector("#warpStreaks")?.classList.contains("active"));
+  await mobile.waitForTimeout(350);
   await mobile.screenshot({ path: "artifacts/mobile-flight.png", fullPage: false });
   await warp.evaluate(el => el.dispatchEvent(new PointerEvent("pointerup", { bubbles: true, cancelable: true, pointerType: "touch", pointerId: 2 })));
   await mobile.locator("#enterpriseBtn").click();
