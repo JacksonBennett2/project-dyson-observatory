@@ -45,9 +45,11 @@ Project Dyson has three inseparable pillars:
 ## Initial implementation milestone
 The first public prototype at `/companion/` is deliberately self-contained and uses a small reviewed astronomy knowledge set. It demonstrates progressive explanation levels, suggested questions, and evidence vocabulary. It does **not** connect to a live AI model, external API, private research data, or literature retrieval. The interface must disclose this limitation clearly until a real, approved model/retrieval architecture is implemented.
 
+## Implemented follow-on milestone: Observatory object context
+The companion can be opened from the 3D Explorer's current-object dossier. The link passes a bounded set of visible dossier fields (object name, type, description, provenance, navigation range, optional coordinates, and displayed AllWISE photometry) in the URL. The companion renders those fields as an explicit context card and includes them in its reviewed educational explanations. This is a context handoff, not live AI reasoning, independent catalogue retrieval, or a new scientific analysis. Only public dossier information is passed; no private research records are included.
+
 ## Future milestones
-1. Context-aware explanations for the currently selected Observatory object.
-2. Retrieval from reviewed public datasets and official documentation with visible source citations.
-3. Guided learning journeys with interactive checks for understanding.
-4. Investigation coaching that helps users formulate hypotheses, identify controls, and interpret uncertainty.
-5. Optional model-provider integration only after privacy, cost, security, provenance, and fallback decisions are approved.
+1. Retrieval from reviewed public datasets and official documentation with visible source citations.
+2. Guided learning journeys with interactive checks for understanding.
+3. Investigation coaching that helps users formulate hypotheses, identify controls, and interpret uncertainty.
+4. Optional model-provider integration only after privacy, cost, security, provenance, and fallback decisions are approved.
