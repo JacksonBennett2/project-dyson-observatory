@@ -118,6 +118,7 @@ try {
   assert.equal(await mobile.locator(".hint").isVisible(), false, "mobile flight mode should hide the non-flight navigation hint");
   const mobileReadoutBox = await mobile.locator(".readout").boundingBox();
   assert(mobileReadoutBox && mobileReadoutBox.y + mobileReadoutBox.height <= padBox.y, "mobile destination readout should not overlap the touch flight pad");
+  assert(mobileReadoutBox.x + mobileReadoutBox.width <= 220 && mobileReadoutBox.y + mobileReadoutBox.height < 420, "mobile destination readout should stay in the upper-left flight-deck margin rather than cover the ship");
   const forward = mobile.locator('[data-flight="forward"]');
   await forward.evaluate(el => el.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, cancelable: true, pointerType: "touch", pointerId: 1 })));
   await mobile.waitForTimeout(400);
