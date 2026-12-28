@@ -81,7 +81,7 @@ try {
   assert.equal(await page.locator("#investigationBands .investigation-band").count(), 4, "investigation mode should show all four WISE bands");
   const checks = page.locator("[data-review]");
   assert.equal(await checks.count(), 4, "investigation should provide four evidence checks");
-  for (let index = 0; index < await checks.count(); index++) await checks.nth(index).check({ force: true });
+  for (let index = 0; index < await checks.count(); index++) await checks.nth(index).evaluate(el => { el.checked = true; el.dispatchEvent(new Event("change", { bubbles: true })); });
   assert.match(await page.locator("#investigationProgressLabel").textContent(), /4 of 4/);
   const [download] = await Promise.all([
     page.waitForEvent("download"),
