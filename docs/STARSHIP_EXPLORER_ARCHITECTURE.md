@@ -67,7 +67,17 @@ A first, deliberately bounded ESA Gaia Archive TAP adapter is implemented in `sc
 
 The adapter is dry-run by default; an operator must explicitly pass `--fetch` before it contacts the archive. It writes only a local file marked `unreviewed_preview_not_for_publication`. CI tests the query bounds and normalization offline; CI does not contact Gaia. See `docs/GAIA_DR3_PREVIEW_ADAPTER.md` for use and interpretation limits.
 
-**Important:** this is not yet a production ingestion pipeline and has not created a public Gaia layer. It does not calculate distances from inverse parallax, apply a scientific quality cut, modify the public dashboard, or promote research candidates. A distance-aware 3D layer still requires a separately reviewed uncertainty-aware distance method, validation, scientific QC, and publication approval.
+**Important:** the adapter remains a separate, offline-by-default ingestion tool and does not publish data or promote research candidates. The browser-side Gaia waypoint layer described above is a separate exploratory visualization, not an approved catalogue ingestion or scientific result. Its simplified distance estimates and quality filters require further scientific review before they could be reused in research analysis.
+
+### Gaia DR3 stellar navigation prototype (draft PR #8)
+
+The unmerged `explore/index.html` prototype adds a browser-side nearby-star waypoint layer. It queries the public Gaia DR3 `gaiadr3.gaia_source` table for up to 250 sources with parallax above 50 mas, parallax signal-to-noise at least 10, RUWE below 1.4, G magnitude below 12, and a five-parameter astrometric solution (`astrometric_params_solved = 31`). These are explicit prototype display filters, not a validated Project Dyson scientific selection function.
+
+For each waypoint, the prototype estimates distance as inverse parallax and propagates the formal parallax uncertainty with first-order error propagation. It propagates the catalogue ICRS position from the Gaia reference epoch to the current epoch using the reported proper-motion components. Gaia documents the astrometric reference epoch, parallax, and proper-motion fields in the DR3 source model. This simplified propagation does not apply a full space-motion model, radial-velocity perspective acceleration, or the full astrometric covariance matrix. Distances and positions are therefore navigation estimates, not precision astrometry.
+
+Scene distances are logarithmically compressed for usability; the displayed light-year estimate is kept separate from scene geometry. AllWISE markers remain direction-only and are not cross-matched to Gaia by proximity. A Gaia waypoint is not a Project Dyson candidate and carries no claim of infrared excess or artificial activity. The layer is browser-fetched from ESA's public TAP endpoint; if the endpoint or browser CORS is unavailable, it degrades without disabling the Solar System explorer.
+
+This is a prototype in draft PR #8, not part of the live public site. It has passed repository CI, including a dedicated JavaScript syntax check for the explorer. Browser rendering and live Gaia endpoint behavior still require manual visual/runtime validation before merge or publication.
 
 ## Catalogue ingestion manifest and reproducibility contract
 
