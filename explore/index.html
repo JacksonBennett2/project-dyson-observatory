@@ -128,6 +128,9 @@ for(const side of [-1,1]){
 const shipForward=new THREE.Vector3(0,0,-1),shipUp=new THREE.Vector3(0,1,0),flightKeys=new Set();
 let enterpriseMode=false,warpHeld=false,shipSpeed=0,shipYaw=0,shipPitch=0,shipRoll=0;
 const warpStreaks=document.querySelector("#warpStreaks"),enterpriseHud=document.querySelector("#enterpriseHud"),flightPad=document.querySelector("#flightPad");
+const warpLinePositions=[];for(let i=0;i<140;i++){const x=(Math.random()-.5)*34,y=(Math.random()-.5)*20,z=-8-Math.random()*48;warpLinePositions.push(x,y,z,x*.72,y*.72,z-10-Math.random()*24);}
+const warpLineGeometry=new THREE.BufferGeometry();warpLineGeometry.setAttribute("position",new THREE.Float32BufferAttribute(warpLinePositions,3));
+const warpLineGroup=new THREE.LineSegments(warpLineGeometry,new THREE.LineBasicMaterial({color:0x9beaff,transparent:true,opacity:.48,depthWrite:false}));warpLineGroup.visible=false;camera.add(warpLineGroup);
 function setEnterpriseMode(enabled){
  enterpriseMode=enabled;enterprise.visible=enabled;controls.enabled=!enabled;
  document.querySelector("#enterpriseBtn").classList.toggle("active",enabled);document.querySelector("#enterpriseBtn").setAttribute("aria-pressed",String(enabled));
@@ -376,10 +379,10 @@ let last=0;function animate(now){requestAnimationFrame(animate);const dt=Math.mi
   const yaw=((flightKeys.has("KeyA")||flightKeys.has("ArrowLeft"))?1:0)-((flightKeys.has("KeyD")||flightKeys.has("ArrowRight"))?1:0);
   const pitch=((flightKeys.has("ArrowDown")||flightKeys.has("ArrowDownPitch"))?1:0)-((flightKeys.has("ArrowUp")||flightKeys.has("ArrowUpPitch"))?1:0);
   const roll=(flightKeys.has("KeyQ")?1:0)-(flightKeys.has("KeyE")?1:0);
-  const forward=(flightKeys.has("KeyW")?1:0)-(flightKeys.has("KeyS")?1:0);
+  let forward=(flightKeys.has("KeyW")?1:0)-(flightKeys.has("KeyS")?1:0);if(warpHeld&&forward===0)forward=1;
   const rate=1.15*dt;enterprise.rotateY(yaw*rate);enterprise.rotateX(pitch*rate);enterprise.rotateZ(roll*rate);
-  const speed=warpHeld?42:5.5;shipSpeed=forward*speed;const dir=shipForward.clone().applyQuaternion(enterprise.quaternion).normalize();enterprise.position.addScaledVector(dir,shipSpeed*dt);
-  updateFlightCamera(dt);document.querySelector("#flightSpeed").textContent=(warpHeld?"WARP · ":"CRUISE · ")+Math.abs(shipSpeed).toFixed(1)+" SCENE UNITS/S";
+  const speed=warpHeld?120:5.5;shipSpeed=forward*speed;const dir=shipForward.clone().applyQuaternion(enterprise.quaternion).normalize();enterprise.position.addScaledVector(dir,shipSpeed*dt);
+  warpLineGroup.visible=warpHeld;warpLineGroup.scale.z=warpHeld?1.0:0.001;updateFlightCamera(dt);document.querySelector("#flightSpeed").textContent=(warpHeld?"WARP · ":"CRUISE · ")+Math.abs(shipSpeed).toFixed(1)+" SCENE UNITS/S";
  }else controls.update();
  renderer.render(scene,camera)}requestAnimationFrame(animate);
 addEventListener("resize",()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2))});
