@@ -115,7 +115,8 @@ async function loadGaiaSky(){try{
  }catch(error){gaiaSkyStatus.failed=true;console.error("Gaia DR3 all-sky background failed",error);toast("Gaia DR3 background stars are unavailable in this browser session; no synthetic stars are substituted.");}}
 
 const earthVisualRadius=.18;
-sunVisual=new THREE.Mesh(new THREE.SphereGeometry(earthVisualRadius*109.1,64,48),new THREE.MeshBasicMaterial({color:0xffd68a}));sunVisual.userData={name:"Sun"};scene.add(sunVisual);syncSunLighting();
+let sunVisual=null;
+sunVisual=new THREE.Mesh(new THREE.SphereGeometry(earthVisualRadius*109.1,64,48),new THREE.MeshBasicMaterial({color:0xffd68a}));sunVisual.userData={name:"Sun"};scene.add(sunVisual);
 
 // Optional starship piloting mode. The ship is a stylized original science-vessel silhouette.
 const enterprise=new THREE.Group();enterprise.visible=false;scene.add(enterprise);
@@ -186,8 +187,9 @@ const axialTiltDeg={Earth:23.44,Moon:6.68,Mercury:0.034,Venus:177.4,Mars:25.19,J
 for(const [name,deg] of Object.entries(axialTiltDeg)){const body=name==="Earth"?earth:planetObjects[name];if(body)body.rotation.z=THREE.MathUtils.degToRad(deg);}
 const AU_TO_SCENE=4225; // One shared physical scale for Earth radius, planetary radii and AU distances.
 const planetPositions={};
-let ephemerisUpdatedAt=null,solarDirection=new THREE.Vector3(-.5,.3,.8),sunVisual=null;
+let ephemerisUpdatedAt=null,solarDirection=new THREE.Vector3(-.5,.3,.8);
 function syncSunLighting(){sun.position.copy(solarDirection.clone().multiplyScalar(100));if(sunVisual)sunVisual.position.copy(solarDirection.clone().multiplyScalar(AU_TO_SCENE));}
+syncSunLighting();
 function sceneVector(v){return new THREE.Vector3(v.x,v.z,-v.y);}
 function compressedDistance(au){return au*AU_TO_SCENE;}
 function formatDistance(au,body){if(body==="Moon")return Math.round(au*AU_KM).toLocaleString()+" km";return au<1?(au*AU_KM).toLocaleString(undefined,{maximumFractionDigits:0})+" km":au.toFixed(3)+" AU";}
